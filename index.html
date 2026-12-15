@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>دليل خدمات غزة | خدمات موثقة وإعلانات حية</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
@@ -34,8 +34,9 @@
       --badge-text: #e2e8f0;
     }
 
-    html, body { min-height: 100vh; overscroll-behavior-y: none; }* { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 85px; transition: background 0.25s, color 0.25s; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    html { background: #111827; height: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--text); min-height: 100dvh; padding-bottom: 85px; transition: background 0.25s, color 0.25s; }
 
     /* ===== شاشة الترحيب الافتتاحية ===== */
     .welcome-screen {
@@ -219,7 +220,7 @@
     .btn-edit { background: #dbeafe; color: #1e40af; }
     .btn-del { background: #fee2e2; color: #b91c1c; }
 
-    .bottom-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #111827; padding: 10px 14px; display: flex; gap: 10px; z-index: 30; border-top: 1px solid #374151; }
+    .bottom-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #111827; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); display: flex; gap: 10px; z-index: 30; border-top: 1px solid #374151; }
     .bottom-bar a { flex: 1; background: #16a34a; color: #fff; text-align: center; padding: 11px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 0.9rem; }
     .bottom-bar button { background: #374151; color: #d1d5db; border: none; padding: 0 14px; border-radius: 8px; font-size: 0.82rem; cursor: pointer; }
     .empty { text-align: center; color: var(--muted); padding: 18px; font-size: 0.9rem; }
@@ -773,7 +774,6 @@
     if (!details) return alert('يرجى كتابة تفاصيل الخدمة والعنوان.');
     if (!normalizedPhone) return alert('رقم الجوال غير صحيح! يجب أن يبدأ بـ 059 أو 056 (10 أرقام) أو بمقدمة الواتساب +970 / +972.');
 
-    // توليد رمز سري من 6 أرقام يرسله البوت للمستخدم بعد مشاركة رقمه
     const secretOtpPin = String(Math.floor(100000 + Math.random() * 900000));
 
     const btn = document.getElementById('saveBtn');
@@ -1027,7 +1027,6 @@
     const q = document.getElementById('searchInput').value.trim().toLowerCase();
     const area = document.getElementById('areaFilter').value;
 
-    // 1. عرض الطلبات المعلقة في لوحة الإدارة (يتم توثيقها آلياً عبر تيليجرام ويمكن للمدير متابعتها أو حذفها)
     const pendingOtpBox = document.getElementById('pendingOtpBox');
     const unverifiedItems = allListings.filter(i => i.is_active === false);
     if (unverifiedItems.length) {
@@ -1050,7 +1049,6 @@
       pendingOtpBox.innerHTML = '<span style="font-size:0.82rem; color:#9ca3af;">لا توجد إعلانات بانتظار التفعيل حالياً.</span>';
     }
 
-    // 2. طلبات الدفع المعلقة
     const pendingBox = document.getElementById('pendingPaymentsBox');
     const pendingItems = allListings.filter(i => i.payment_status === 'pending_jpay');
     if (pendingItems.length) {
@@ -1066,7 +1064,6 @@
       pendingBox.innerHTML = '<span style="font-size:0.82rem; color:#9ca3af;">لا توجد طلبات تحويل معلقة حالياً.</span>';
     }
 
-    // 3. عرض الإعلانات المفعلة فقط للجمهور
     const activeListings = allListings.filter(i => i.is_active !== false);
 
     const featured = activeListings.filter(i => i.is_featured);
