@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دليل خدمات غزة | خدمات وإعلانات حية</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --primary: #0f6b46;
+      --primary-dark: #094a30;
+      --gold: #d97706;
+      --gold-bg: #fffbeb;
+      --gold-border: #fcd34d;
+      --bg: #f3f4f6;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 85px; }
+    header { background: var(--primary); color: #fff; padding: 16px; text-align: center; position: sticky; top: 0; z-index: 20; box-shadow: 0 2px 6px rgba(0,0,0,0.12); }
+    header h1 { margin: 0; font-size: 1.35rem; }
+    header p { margin: 4px 0 0; font-size: 0.82rem; opacity: 0.9; }
+    .container { max-width: 720px; margin: 0 auto; padding: 14px; }
+
+    /* لوحة الإدارة السريعة (تظهر للمدير فقط) */
+    .admin-panel { display: none; background: #1f2937; color: #fff; border-radius: 12px; padding: 14px; margin-bottom: 16px; border: 2px solid #f59e0b; }
+    .admin-panel.visible { display: block; }
+    .admin-panel h3 { margin: 0 0 10px; font-size: 1rem; color: #fbbf24; }
+    .admin-cat-form { display: flex; gap: 8px; margin-bottom: 10px; }
+    .admin-cat-form input { flex: 1; padding: 9px; border-radius: 8px; border: none; font-size: 0.9rem; }
+    .admin-cat-form button { background: #f59e0b; color: #111827; border: none; padding: 0 14px; border-radius: 8px; font-weight: bold; cursor: pointer; }
+    .admin-cat-list { display: flex; flex-wrap: wrap; gap: 6px; }
+    .admin-cat-tag { background: #374151; padding: 5px 10px; border-radius: 20px; font-size: 0.82rem; display: flex; align-items: center; gap: 6px; }
+    .admin-cat-tag button { background: #ef4444; color: #fff; border: none; border-radius: 50%; width: 18px; height: 18px; font-size: 0.72rem; cursor: pointer; line-height: 1; }
+
+    /* الشريط الذهبي المدفوع */
+    .featured-box { background: var(--gold-bg); border: 2px solid var(--gold-border); border-radius: 12px; padding: 14px; margin-bottom: 16px; }
+    .featured-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .featured-header h2 { margin: 0; font-size: 1.05rem; color: #b45309; }
+    .btn-gold { background: var(--gold); color: #fff; border: none; padding: 7px 12px; border-radius: 8px; font-weight: bold; font-size: 0.85rem; text-decoration: none; cursor: pointer; }
+    
+    /* أدوات البحث والفلترة */
+    .controls { background: var(--card); padding: 12px; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); margin-bottom: 14px; }
+    .controls input, .controls select { width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 0.95rem; margin-bottom: 10px; }
+    .cats { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; }
+    .cat-btn { background: #f3f4f6; border: 1px solid #e5e7eb; padding: 6px 12px; border-radius: 20px; font-size: 0.85rem; white-space: nowrap; cursor: pointer; }
+    .cat-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); font-weight: bold; }
+
+    /* البطاقات */
+    .section-title { display: flex; justify-content: space-between; align-items: center; margin: 12px 0; }
+    .section-title h3 { margin: 0; font-size: 1.05rem; }
+    .btn-add { background: var(--primary); color: #fff; border: none; padding: 8px 14px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 0.9rem; }
+    .card { background: var(--card); border-radius: 12px; padding: 14px; margin-bottom: 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.07); border-right: 4px solid var(--primary); }
+    .card.is-featured { border-right-color: var(--gold); background: #fffdf5; }
+    .card-title { font-weight: bold; font-size: 1.05rem; margin: 0 0 6px; }
+    .badges { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+    .badge { background: #e5e7eb; color: #374151; padding: 3px 8px; border-radius: 6px; font-size: 0.78rem; }
+    .badge-area { background: #dcfce7; color: #166534; }
+    .card-details { margin: 0 0 12px; font-size: 0.92rem; line-height: 1.5; color: #374151; white-space: pre-line; }
+    .btn-wa { display: block; text-align: center; background: #16a34a; color: #fff; text-decoration: none; padding: 9px; border-radius: 8px; font-weight: bold; font-size: 0.92rem; }
+    
+    /* أزرار الإدارة */
+    .admin-actions { display: flex; gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px dashed #d1d5db; }
+    .btn-sm { flex: 1; padding: 6px; border: none; border-radius: 6px; font-size: 0.82rem; font-weight: bold; cursor: pointer; }
+    .btn-feat-toggle { background: #fef3c7; color: #b45309; }
+    .btn-del { background: #fee2e2; color: #b91c1c; }
+
+    /* الشريط السفلي */
+    .bottom-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #111827; padding: 10px 14px; display: flex; gap: 10px; z-index: 30; }
+    .bottom-bar a { flex: 1; background: #16a34a; color: #fff; text-align: center; padding: 11px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 0.92rem; }
+    .bottom-bar button { background: #374151; color: #d1d5db; border: none; padding: 0 14px; border-radius: 8px; font-size: 0.82rem; cursor: pointer; }
+
+    /* النوافذ المنبثقة */
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 50; align-items: center; justify-content: center; padding: 16px; }
+    .modal.open { display: flex; }
+    .modal-box { background: #fff; width: 100%; max-width: 440px; border-radius: 14px; padding: 18px; max-height: 90vh; overflow-y: auto; }
+    .modal-box h3 { margin: 0 0 12px; }
+    .modal-box input, .modal-box select, .modal-box textarea { width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 0.95rem; }
+    .modal-btns { display: flex; gap: 8px; }
+    .modal-btns button { flex: 1; padding: 10px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; }
+    .empty { text-align: center; color: var(--muted); padding: 18px; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>دليل خدمات غزة 🇵🇸</h1>
+  <p>خدمات وإعلانات حية بدون تسجيل — مصمم لأبطأ شبكات الإنترنت</p>
+</header>
+
+<div class="container">
+  <!-- لوحة تحكم المدير لإضافة/حذف الخانات والتصنيفات -->
+  <div class="admin-panel" id="adminPanel">
+    <h3>👑 لوحة المدير: إدارة الخانات والتصنيفات</h3>
+    <div class="admin-cat-form">
+      <input type="text" id="newCatInput" placeholder="اكتب اسم خانة جديدة (مثال: عقارات وإيجار، صيانة هواتف...)" />
+      <button onclick="addNewCategory()">+ إضافة خانة</button>
+    </div>
+    <div class="admin-cat-list" id="adminCatList"></div>
+  </div>
+
+  <!-- قسم الإعلانات المميزة (مصدر الربح) -->
+  <div class="featured-box">
+    <div class="featured-header">
+      <h2>⭐ إعلانات مميزة</h2>
+      <a class="btn-gold" href="https://wa.me/970595571070?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%AB%D8%A8%D9%8A%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%D9%8A%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%B4%D8%B1%D9%8A%D8%B7%20%D8%A7%D9%84%D8%B0%D9%87%D8%A8%D9%8A%20%D8%A7%D9%84%D9%85%D9%85%D9%8A%D8%B2%20%D9%81%D9%8A%20%D8%AF%D9%84%D9%8A%D9%84%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D8%BA%D8%B2%D8%A9" target="_blank">★ ميّز إعلانك هنا</a>
+    </div>
+    <div id="featured-list"><div class="empty">جاري التحميل...</div></div>
+  </div>
+
+  <!-- البحث والتصنيفات -->
+  <div class="controls">
+    <input type="text" id="searchInput" placeholder="🔍 ابحث: شحن كهرباء، إنترنت، طحين، صيدلية..." oninput="renderListings()" />
+    <select id="areaFilter" onchange="renderListings()">
+      <option value="">جميع المناطق</option>
+      <option value="شمال غزة">شمال غزة</option>
+      <option value="مدينة غزة">مدينة غزة</option>
+      <option value="الوسطى (دير البلح / النصيرات)">الوسطى (دير البلح / النصيرات)</option>
+      <option value="خانيونس">خانيونس</option>
+      <option value="رفح">رفح</option>
+    </select>
+    <div class="cats" id="catFilters"></div>
+  </div>
+
+  <!-- قائمة الإعلانات -->
+  <div class="section-title">
+    <h3 id="listCount">أحدث الإعلانات</h3>
+    <button class="btn-add" onclick="openAddModal()">+ أضف إعلان مجاني</button>
+  </div>
+  <div id="regular-list"><div class="empty">جاري تحميل الإعلانات...</div></div>
+</div>
+
+<!-- الشريط السفلي -->
+<div class="bottom-bar">
+  <a href="https://wa.me/970595571070?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20%D8%A7%D9%84%D9%85%D9%85%D9%8A%D8%B2%20%D9%81%D9%8A%20%D8%AF%D9%84%D9%8A%D9%84%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D8%BA%D8%B2%D8%A9" target="_blank">💬 تواصل مع الإدارة للإعلان</a>
+  <button id="adminBtn" onclick="handleAdminAuth()">🔒 الإدارة</button>
+</div>
+
+<!-- نافذة إضافة إعلان -->
+<div class="modal" id="addModal">
+  <div class="modal-box">
+    <h3>إضافة خدمة أو إعلان مجاني</h3>
+    <input type="text" id="fTitle" placeholder="عنوان الخدمة (مثال: نقطة شحن الأمل)" required />
+    <select id="fCat"></select>
+    <select id="fArea">
+      <option value="مدينة غزة">مدينة غزة</option>
+      <option value="شمال غزة">شمال غزة</option>
+      <option value="الوسطى (دير البلح / النصيرات)">الوسطى (دير البلح / النصيرات)</option>
+      <option value="خانيونس">خانيونس</option>
+      <option value="رفح">رفح</option>
+    </select>
+    <textarea id="fDetails" rows="3" placeholder="التفاصيل والعنوان الدقيق والأسعار..."></textarea>
+    <input type="tel" id="fWa" placeholder="رقم الواتساب (مثال: 0599123456)" />
+    <div class="modal-btns">
+      <button style="background:var(--primary);color:#fff" id="saveBtn" onclick="submitListing()">نشر الإعلان</button>
+      <button style="background:#e5e7eb" onclick="closeAddModal()">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const SUPABASE_URL = 'https://erbxplknolkjcbtdtklm.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_QqCIJ4FIrgr29-BKMriE9A_Kg-JbzfP';
+  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  let allListings = [];
+  let allCategories = [];
+  let selectedCat = '';
+  let adminPin = localStorage.getItem('gaza_admin_pin') || '';
+
+  function updateAdminUI() {
+    const btn = document.getElementById('adminBtn');
+    const panel = document.getElementById('adminPanel');
+    if (adminPin === 'abod77abod*') {
+      btn.textContent = '🔓 خروج الإدارة';
+      btn.style.background = '#b45309';
+      btn.style.color = '#fff';
+      panel.classList.add('visible');
+    } else {
+      btn.textContent = '🔒 الإدارة';
+      btn.style.background = '#374151';
+      btn.style.color = '#d1d5db';
+      panel.classList.remove('visible');
+    }
+  }
+
+  function handleAdminAuth() {
+    if (adminPin === 'abod77abod*') {
+      localStorage.removeItem('gaza_admin_pin');
+      adminPin = '';
+      updateAdminUI();
+      renderListings();
+      return;
+    }
+    const pin = prompt('أدخل الرمز السري للإدارة:');
+    if (pin === 'abod77abod*') {
+      adminPin = pin;
+      localStorage.setItem('gaza_admin_pin', pin);
+      updateAdminUI();
+      renderCategories();
+      renderListings();
+    } else if (pin !== null) {
+      alert('الرمز السري غير صحيح!');
+    }
+  }
+
+  async function loadCategories() {
+    const { data, error } = await db.from('categories').select('*').order('created_at', { ascending: true });
+    if (!error && data) {
+      allCategories = data;
+    } else {
+      allCategories = [
+        { id: '1', name: 'نقاط الشحن والإنترنت' },
+        { id: '2', name: 'المواد الغذائية والأسعار' },
+        { id: '3', name: 'الصحة والصيدليات' },
+        { id: '4', name: 'خدمات عامة ونقل' }
+      ];
+    }
+    renderCategories();
+  }
+
+  function renderCategories() {
+    // 1. أزرار الفلترة للزوار
+    const filtersEl = document.getElementById('catFilters');
+    filtersEl.innerHTML = `<button class="cat-btn ${selectedCat === '' ? 'active' : ''}" onclick="setCat('')">الكل</button>` +
+      allCategories.map(c => `<button class="cat-btn ${selectedCat === c.name ? 'active' : ''}" onclick="setCat('${escapeHTML(c.name)}')">${escapeHTML(c.name)}</button>`).join('');
+
+    // 2. القائمة المنسدلة في نافذة إضافة إعلان
+    const selectEl = document.getElementById('fCat');
+    selectEl.innerHTML = allCategories.map(c => `<option value="${escapeHTML(c.name)}">${escapeHTML(c.name)}</option>`).join('');
+
+    // 3. قائمة إدارة الخانات في لوحة المدير
+    const adminListEl = document.getElementById('adminCatList');
+    adminListEl.innerHTML = allCategories.map(c => `
+      <span class="admin-cat-tag">
+        ${escapeHTML(c.name)}
+        <button title="حذف الخانة" onclick="deleteCategory('${c.id}', '${escapeHTML(c.name)}')">×</button>
+      </span>
+    `).join('');
+  }
+
+  async function addNewCategory() {
+    const input = document.getElementById('newCatInput');
+    const name = input.value.trim();
+    if (!name) return alert('اكتب اسم الخانة الجديدة أولاً.');
+
+    const { error } = await db.rpc('admin_add_category', { cat_name: name, pin: adminPin });
+    if (error) {
+      alert('تعذر إضافة الخانة (تأكد أن الاسم غير مكرر وأنك مسجل كمدير).');
+      return;
+    }
+    input.value = '';
+    await loadCategories();
+  }
+
+  async function deleteCategory(id, name) {
+    if (!confirm(`هل تريد حذف خانة "${name}"؟`)) return;
+    const { error } = await db.rpc('admin_delete_category', { cat_id: id, pin: adminPin });
+    if (error) {
+      alert('تعذر حذف الخانة.');
+      return;
+    }
+    if (selectedCat === name) selectedCat = '';
+    await loadCategories();
+    renderListings();
+  }
+
+  async function loadListings() {
+    const { data, error } = await db.from('listings').select('*').order('created_at', { ascending: false });
+    if (error) {
+      document.getElementById('regular-list').innerHTML = '<div class="empty">تعذر تحميل الإعلانات. تحقق من الاتصال وحدّث الصفحة.</div>';
+      return;
+    }
+    allListings = data || [];
+    renderListings();
+  }
+
+  function setCat(cat) {
+    selectedCat = cat;
+    renderCategories();
+    renderListings();
+  }
+
+  function formatWa(num) {
+    let clean = num.replace(/\D/g, '');
+    if (clean.startsWith('05')) clean = '970' + clean.substring(1);
+    return clean;
+  }
+
+  function createCardHTML(item) {
+    const isAdmin = adminPin === 'abod77abod*';
+    const waNum = formatWa(item.whatsapp);
+    const msg = encodeURIComponent(`مرحباً، رأيت إعلانك "${item.title}" في دليل خدمات غزة`);
+    return `
+      <div class="card ${item.is_featured ? 'is-featured' : ''}">
+        <h4 class="card-title">${escapeHTML(item.title)}</h4>
+        <div class="badges">
+          <span class="badge badge-area">📍 ${escapeHTML(item.area)}</span>
+          <span class="badge">🏷️ ${escapeHTML(item.category)}</span>
+        </div>
+        <p class="card-details">${escapeHTML(item.details)}</p>
+        <a class="btn-wa" href="https://wa.me/${waNum}?text=${msg}" target="_blank">تواصل عبر واتساب (${escapeHTML(item.whatsapp)})</a>
+        ${isAdmin ? `
+          <div class="admin-actions">
+            <button class="btn-sm btn-feat-toggle" onclick="toggleFeatured('${item.id}')">
+              ${item.is_featured ? '⬇️ إلغاء التمييز' : '⭐ ترقية للشريط الذهبي'}
+            </button>
+            <button class="btn-sm btn-del" onclick="deleteListing('${item.id}')">🗑️ حذف</button>
+          </div>
+        ` : ''}
+      </div>
+    `;
+  }
+
+  function escapeHTML(str) {
+    return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+  }
+
+  function renderListings() {
+    const q = document.getElementById('searchInput').value.trim().toLowerCase();
+    const area = document.getElementById('areaFilter').value;
+
+    const featured = allListings.filter(i => i.is_featured);
+    document.getElementById('featured-list').innerHTML = featured.length
+      ? featured.map(createCardHTML).join('')
+      : '<div class="empty">☆ لا توجد إعلانات مميزة حالياً — مكانك هنا!</div>';
+
+    const filtered = allListings.filter(i => {
+      const matchQ = !q || i.title.toLowerCase().includes(q) || i.details.toLowerCase().includes(q);
+      const matchA = !area || i.area === area;
+      const matchC = !selectedCat || i.category === selectedCat;
+      return matchQ && matchA && matchC;
+    });
+
+    document.getElementById('listCount').textContent = `أحدث الإعلانات (${filtered.length})`;
+    document.getElementById('regular-list').innerHTML = filtered.length
+      ? filtered.map(createCardHTML).join('')
+      : '<div class="empty">لا توجد إعلانات مطابقة حالياً. كن أول من يضيف!</div>';
+  }
+
+  function openAddModal() { document.getElementById('addModal').classList.add('open'); }
+  function closeAddModal() { document.getElementById('addModal').classList.remove('open'); }
+
+  async function submitListing() {
+    const title = document.getElementById('fTitle').value.trim();
+    const category = document.getElementById('fCat').value;
+    const area = document.getElementById('fArea').value;
+    const details = document.getElementById('fDetails').value.trim();
+    const whatsapp = document.getElementById('fWa').value.trim();
+
+    if (!title || !details || !whatsapp) {
+      alert('يرجى تعبئة العنوان والتفاصيل ورقم الواتساب.');
+      return;
+    }
+
+    const btn = document.getElementById('saveBtn');
+    btn.disabled = true; btn.textContent = 'جاري النشر...';
+
+    const { error } = await db.from('listings').insert([{
+      title, category, area, details, whatsapp, is_featured: false
+    }]);
+
+    btn.disabled = false; btn.textContent = 'نشر الإعلان';
+    if (error) {
+      alert('حدث خطأ أثناء النشر، حاول مرة أخرى.');
+      return;
+    }
+
+    document.getElementById('fTitle').value = '';
+    document.getElementById('fDetails').value = '';
+    document.getElementById('fWa').value = '';
+    closeAddModal();
+    loadListings();
+  }
+
+  async function toggleFeatured(id) {
+    const { error } = await db.rpc('admin_toggle_featured', { row_id: id, pin: adminPin });
+    if (error) alert('فشلت العملية: تأكد من صلاحيات الإدارة.');
+    else loadListings();
+  }
+
+  async function deleteListing(id) {
+    if (!confirm('هل أنت متأكد من حذف هذا الإعلان نهائياً؟')) return;
+    const { error } = await db.rpc('admin_delete_listing', { row_id: id, pin: adminPin });
+    if (error) alert('فشل الحذف: تأكد من صلاحيات الإدارة.');
+    else loadListings();
+  }
+
+  updateAdminUI();
+  loadCategories();
+  loadListings();
+</script>
+</body>
+</html>
