@@ -132,4 +132,919 @@
     .admin-row { display: flex; gap: 8px; align-items: center; }
     .admin-row input { flex: 1; padding: 8px 10px; border-radius: 8px; border: none; font-size: 0.88rem; margin-bottom: 0; background: #fff; color: #111827; }
     .admin-row button { background: #f59e0b; color: #111827; border: none; padding: 9px 12px; border-radius: 8px; font-weight: bold; cursor: pointer; white-space: nowrap; font-size: 0.84rem; }
-    .color-swatches { display: flex; gap: 8px; flex-wrap: wrap; align-items
+    .color-swatches { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 6px; }
+    .swatch-btn { width: 32px; height: 32px; border-radius: 50%; border: 2px solid #fff; cursor: pointer; }
+    .admin-cat-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .admin-cat-tag { background: #374151; padding: 5px 10px; border-radius: 20px; font-size: 0.82rem; display: flex; align-items: center; gap: 6px; }
+    .admin-cat-tag button { background: #ef4444; color: #fff; border: none; border-radius: 50%; width: 18px; height: 18px; font-size: 0.72rem; cursor: pointer; line-height: 1; }
+    .pending-item { border-bottom: 1px solid #374151; padding: 8px 0; font-size: 0.85rem; }
+    .pending-item:last-child { border-bottom: none; }
+
+    /* الشريط الذهبي المدفوع */
+    .featured-box { background: var(--gold-bg); border: 2px solid var(--gold-border); border-radius: 12px; padding: 14px; margin-bottom: 16px; }
+    .featured-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .featured-header h2 { margin: 0; font-size: 1.05rem; color: #d97706; }
+    body.dark-mode .featured-header h2 { color: #fbbf24; }
+    .btn-gold { background: var(--gold); color: #fff; border: none; padding: 7px 12px; border-radius: 8px; font-weight: bold; font-size: 0.85rem; cursor: pointer; }
+
+    /* البحث والفلترة */
+    .controls { background: var(--card); padding: 12px; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); margin-bottom: 14px; }
+    .controls input, .controls select { width: 100%; padding: 10px; border: 1px solid var(--border); background: var(--input-bg); color: var(--text); border-radius: 8px; font-size: 0.95rem; margin-bottom: 10px; }
+    .cats { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; }
+    .cat-btn { background: var(--badge-bg); color: var(--badge-text); border: 1px solid var(--border); padding: 6px 12px; border-radius: 20px; font-size: 0.85rem; white-space: nowrap; cursor: pointer; }
+    .cat-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); font-weight: bold; }
+
+    /* البطاقات */
+    .section-title { display: flex; justify-content: space-between; align-items: center; margin: 12px 0; }
+    .section-title h3 { margin: 0; font-size: 1.05rem; }
+    .btn-add { background: var(--primary); color: #fff; border: none; padding: 8px 14px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 0.9rem; }
+    .card { background: var(--card); border-radius: 12px; padding: 14px; margin-bottom: 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border-right: 4px solid var(--primary); }
+    .card.is-featured { border-right-color: var(--gold); }
+    .card-title { font-weight: bold; font-size: 1.05rem; margin: 0 0 6px; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .verified-tag { background: #dcfce7; color: #15803d; font-size: 0.72rem; padding: 2px 7px; border-radius: 12px; font-weight: bold; white-space: nowrap; }
+    .badges { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+    .badge { background: var(--badge-bg); color: var(--badge-text); padding: 3px 8px; border-radius: 6px; font-size: 0.78rem; }
+    .badge-area { background: #dcfce7; color: #166534; }
+    .badge-time { background: #e0f2fe; color: #0369a1; font-weight: 600; }
+    .card-details { margin: 0 0 12px; font-size: 0.92rem; line-height: 1.5; color: var(--text); opacity: 0.92; white-space: pre-line; }
+    .btn-wa { display: block; text-align: center; background: #16a34a; color: #fff; text-decoration: none; padding: 9px; border-radius: 8px; font-weight: bold; font-size: 0.92rem; }
+
+    /* النماذج والصفحات الداخلية */
+    .form-card { background: var(--card); border-radius: 14px; padding: 18px; box-shadow: 0 1px 4px rgba(0,0,0,0.1); margin-bottom: 14px; }
+    .form-card h2 { margin: 0 0 8px; font-size: 1.15rem; color: var(--primary); }
+    body.dark-mode .form-card h2 { color: #34d399; }
+    .form-card p.sub { margin: 0 0 14px; font-size: 0.85rem; color: var(--muted); line-height: 1.5; }
+    label { display: block; font-size: 0.85rem; font-weight: bold; margin-bottom: 5px; color: var(--text); }
+    input, select, textarea { width: 100%; padding: 10px; margin-bottom: 12px; border: 1px solid var(--border); background: var(--input-bg); color: var(--text); border-radius: 8px; font-size: 0.95rem; }
+    .hint-text { font-size: 0.78rem; color: var(--muted); margin-top: -8px; margin-bottom: 12px; }
+
+    /* صندوق كود التفعيل */
+    .otp-box { background: #f0fdf4; border: 1.5px dashed #16a34a; border-radius: 10px; padding: 12px; margin-bottom: 12px; color: #166534; }
+    body.dark-mode .otp-box { background: #064e3b; color: #dcfce7; }
+    .otp-code-display { font-size: 1.4rem; font-weight: bold; letter-spacing: 4px; color: #0f6b46; background: #fff; padding: 6px 14px; border-radius: 8px; display: inline-block; border: 1px solid #bbf7d0; margin: 6px 0; }
+
+    /* أزرار اختيار وسيلة التحويل */
+    .pay-methods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .pay-method-btn {
+      background: var(--input-bg);
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 6px;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: bold;
+      cursor: pointer;
+      color: var(--text);
+    }
+    .pay-method-btn.active {
+      background: #eff6ff;
+      border-color: #2563eb;
+      color: #1d4ed8;
+    }
+
+    /* صندوق بيانات التحويل */
+    .jpay-box { background: #eff6ff; border: 2px solid #93c5fd; border-radius: 12px; padding: 14px; margin-bottom: 14px; color: #1e3a8a; }
+    body.dark-mode .jpay-box { background: #172554; border-color: #3b82f6; color: #dbeafe; }
+    .jpay-num { display: flex; justify-content: space-between; align-items: center; background: #fff; padding: 10px 12px; border-radius: 8px; border: 1px solid #bfdbfe; margin: 8px 0; }
+    .jpay-num strong { font-size: 1.1rem; color: #1d4ed8; letter-spacing: 0.5px; }
+    .btn-copy { background: #2563eb; color: #fff; border: none; padding: 6px 12px; border-radius: 6px; font-size: 0.82rem; font-weight: bold; cursor: pointer; }
+    .price-summary { background: #fef3c7; color: #92400e; padding: 10px; border-radius: 8px; font-weight: bold; text-align: center; margin-bottom: 12px; font-size: 1rem; }
+
+    /* أزرار الإدارة والمستخدم */
+    .admin-actions { display: flex; gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); }
+    .btn-sm { flex: 1; padding: 8px; border: none; border-radius: 6px; font-size: 0.84rem; font-weight: bold; cursor: pointer; }
+    .btn-feat-toggle { background: #fef3c7; color: #b45309; }
+    .btn-edit { background: #dbeafe; color: #1e40af; }
+    .btn-del { background: #fee2e2; color: #b91c1c; }
+
+    /* الشريط السفلي */
+    .bottom-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #111827; padding: 10px 14px; display: flex; gap: 10px; z-index: 30; border-top: 1px solid #374151; }
+    .bottom-bar a { flex: 1; background: #16a34a; color: #fff; text-align: center; padding: 11px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 0.9rem; }
+    .bottom-bar button { background: #374151; color: #d1d5db; border: none; padding: 0 14px; border-radius: 8px; font-size: 0.82rem; cursor: pointer; }
+    .empty { text-align: center; color: var(--muted); padding: 18px; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+
+<!-- ==================== شاشة الترحيب الافتتاحية ولوحة غزة الفنية ==================== -->
+<div class="welcome-screen" id="welcomeScreen">
+  <div class="welcome-card">
+    <h1>أهلاً بك في دليل خدمات غزة 🇵🇸</h1>
+    <p>منصتك الشاملة للوصول السريع إلى نقاط الشحن، الإنترنت، المواد الغذائية، الصيدليات، والخدمات الحية في جميع محافظات قطاع غزة.</p>
+
+    <div class="gaza-art-box">
+      <svg viewBox="0 0 400 220" width="100%" height="205" xmlns="http://www.w3.org/2000/svg" style="display:block;">
+        <defs>
+          <linearGradient id="gazaSunset" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1e3a8a"/>
+            <stop offset="40%" stop-color="#b45309"/>
+            <stop offset="75%" stop-color="#f59e0b"/>
+            <stop offset="100%" stop-color="#fde68a"/>
+          </linearGradient>
+          <linearGradient id="gazaSea" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0284c7"/>
+            <stop offset="100%" stop-color="#0f766e"/>
+          </linearGradient>
+        </defs>
+        <rect x="0" y="0" width="400" height="145" fill="url(#gazaSunset)" />
+        <circle cx="200" cy="118" r="34" fill="#fef08a" opacity="0.92" />
+        <circle cx="200" cy="118" r="46" fill="#fde047" opacity="0.25" />
+        <path d="M 110 55 Q 116 48 122 55 Q 128 48 134 55" fill="none" stroke="#fff" stroke-width="2" opacity="0.8"/>
+        <path d="M 270 42 Q 275 36 280 42 Q 285 36 290 42" fill="none" stroke="#fff" stroke-width="1.8" opacity="0.75"/>
+        <rect x="0" y="138" width="400" height="52" fill="url(#gazaSea)" />
+        <ellipse cx="200" cy="146" rx="30" ry="3" fill="#fef08a" opacity="0.7" />
+        <ellipse cx="200" cy="156" rx="22" ry="2.5" fill="#fef08a" opacity="0.5" />
+        <ellipse cx="200" cy="166" rx="14" ry="2" fill="#fef08a" opacity="0.35" />
+        <path d="M 0 182 Q 200 172 400 185 L 400 220 L 0 220 Z" fill="#064e3b" />
+        <g fill="#022c22">
+          <path d="M 295 145 Q 315 120 335 145 Z" />
+          <rect x="292" y="145" width="46" height="38" />
+          <rect x="344" y="105" width="8" height="78" />
+          <polygon points="342,105 354,105 348,90" />
+          <circle cx="315" cy="126" r="2.5" fill="#fbbf24" />
+        </g>
+        <g fill="#022c22">
+          <path d="M 55 186 Q 62 140 50 98 L 57 98 Q 69 140 63 186 Z" />
+          <path d="M 53 100 Q 25 90 15 112 Q 35 102 53 103 Z" />
+          <path d="M 53 100 Q 32 75 18 82 Q 38 86 53 101 Z" />
+          <path d="M 54 100 Q 75 75 92 84 Q 72 88 54 101 Z" />
+          <path d="M 54 100 Q 82 92 94 114 Q 74 103 54 103 Z" />
+        </g>
+        <rect x="0" y="192" width="400" height="28" fill="rgba(0,0,0,0.45)" />
+        <text x="200" y="210" text-anchor="middle" fill="#fde68a" font-size="12.5" font-weight="bold">غزة العزّة — بحرها، نخيلها، وأهلها الطيبون 🇵🇸</text>
+      </svg>
+    </div>
+
+    <button type="button" class="btn-next-welcome" onclick="document.getElementById('welcomeScreen').style.display='none';">التالي — دخول الدليل ⬅️</button>
+  </div>
+</div>
+
+<!-- ==================== الهيدر والساعة وزر الوضع الليلي ==================== -->
+<header>
+  <div class="header-top">
+    <h1>دليل خدمات غزة 🇵🇸</h1>
+    <div class="header-tools">
+      <button type="button" class="dark-toggle-btn" id="darkToggleBtn" onclick="toggleDarkMode()">🌙 ليلي</button>
+      <div class="live-clock">
+        <strong id="clockTime">--:--:--</strong>
+        <span id="clockDate">جاري ضبط الوقت...</span>
+      </div>
+    </div>
+  </div>
+  <p>منصة خدمات موثقة وإعلانات حية لأهلنا في قطاع غزة</p>
+  <div class="nav-tabs">
+    <button class="nav-tab active" id="tab-home" onclick="switchPage('home')">🏠 الدليل</button>
+    <button class="nav-tab" id="tab-add" onclick="switchPage('add')">➕ أضف إعلان</button>
+    <button class="nav-tab" id="tab-myads" onclick="switchPage('myads')">👤 إعلاناتي</button>
+    <button class="nav-tab" id="tab-vip" onclick="switchPage('vip')">💳 مكان التحويل</button>
+  </div>
+</header>
+
+<div class="container">
+  <!-- ==================== لوحة تحكم المدير ==================== -->
+  <div class="admin-panel" id="adminPanel">
+    <h3>👑 لوحة تحكم المدير</h3>
+
+    <div class="admin-section">
+      <span class="admin-section-title">🎨 تغيير لون الموقع الأساسي (يُحفظ لجميع الزوار):</span>
+      <div class="color-swatches">
+        <button class="swatch-btn" style="background:#0f6b46" title="أخضر فلسطيني" onclick="saveThemeColor('#0f6b46')"></button>
+        <button class="swatch-btn" style="background:#1d4ed8" title="أزرق ملكي" onclick="saveThemeColor('#1d4ed8')"></button>
+        <button class="swatch-btn" style="background:#b91c1c" title="أحمر قاني" onclick="saveThemeColor('#b91c1c')"></button>
+        <button class="swatch-btn" style="background:#6d28d9" title="بنفسجي" onclick="saveThemeColor('#6d28d9')"></button>
+        <button class="swatch-btn" style="background:#0f766e" title="تركوازي" onclick="saveThemeColor('#0f766e')"></button>
+        <button class="swatch-btn" style="background:#1f2937" title="داكن أنيق" onclick="saveThemeColor('#1f2937')"></button>
+        <input type="color" id="customColorPicker" value="#0f6b46" style="width:42px; height:32px; padding:0; margin:0; border:none; cursor:pointer;" onchange="saveThemeColor(this.value)" />
+      </div>
+    </div>
+
+    <div class="admin-section">
+      <span class="admin-section-title">🔑 تغيير كلمة مرور الإدارة:</span>
+      <div class="admin-row">
+        <input type="password" id="newAdminPinInput" placeholder="اكتب كلمة المرور الجديدة (6 أحرف/أرقام على الأقل)..." />
+        <button onclick="changeAdminPassword()">حفظ كلمة المرور</button>
+      </div>
+    </div>
+
+    <div class="admin-section">
+      <span class="admin-section-title">🏷️ إدارة الخانات والتصنيفات:</span>
+      <div class="admin-row">
+        <input type="text" id="newCatInput" placeholder="اكتب اسم خانة جديدة..." />
+        <button onclick="addNewCategory()">+ إضافة خانة</button>
+      </div>
+      <div class="admin-cat-list" id="adminCatList"></div>
+    </div>
+
+    <div class="admin-section" id="pendingPaymentsBox"></div>
+  </div>
+
+  <!-- ==================== الصفحة 1: الدليل الرئيسي ==================== -->
+  <div class="page-view active" id="page-home">
+    <div class="featured-box">
+      <div class="featured-header">
+        <h2>⭐ إعلانات مميزة (الشريط الذهبي)</h2>
+        <button class="btn-gold" onclick="switchPage('vip')">★ ميّز إعلانك (1₪/يوم)</button>
+      </div>
+      <div id="featured-list"><div class="empty">جاري التحميل...</div></div>
+    </div>
+
+    <div class="controls">
+      <input type="text" id="searchInput" placeholder="🔍 ابحث: شحن كهرباء، إنترنت، طحين، صيدلية..." oninput="renderListings()" />
+      <select id="areaFilter" onchange="renderListings()">
+        <option value="">جميع المناطق</option>
+        <option value="شمال غزة">شمال غزة</option>
+        <option value="مدينة غزة">مدينة غزة</option>
+        <option value="الوسطى (دير البلح / النصيرات)">الوسطى (دير البلح / النصيرات)</option>
+        <option value="خانيونس">خانيونس</option>
+        <option value="رفح">رفح</option>
+      </select>
+      <div class="cats" id="catFilters"></div>
+    </div>
+
+    <div class="section-title">
+      <h3 id="listCount">أحدث الإعلانات</h3>
+      <button class="btn-add" onclick="switchPage('add')">+ أضف إعلان مجاني</button>
+    </div>
+    <div id="regular-list"><div class="empty">جاري تحميل الإعلانات...</div></div>
+  </div>
+
+  <!-- ==================== الصفحة 2: إضافة إعلان وتحديد أوقات العمل ==================== -->
+  <div class="page-view" id="page-add">
+    <div class="form-card">
+      <h2>➕ نشر خدمة أو إعلان مجاني موثق</h2>
+      <p class="sub">حدد أوقات تواجدك أو عملك بدقة، وأكد رقم جوالك الشخصي ليظهر إعلانك بمصداقية عالية.</p>
+
+      <label>عنوان الخدمة أو الإعلان *</label>
+      <input type="text" id="fTitle" placeholder="مثال: نقطة شحن الأمل - شحن جوالات وبطاريات" />
+
+      <label>التصنيف (الخانة) *</label>
+      <select id="fCat"></select>
+
+      <label>المنطقة *</label>
+      <select id="fArea">
+        <option value="مدينة غزة">مدينة غزة</option>
+        <option value="شمال غزة">شمال غزة</option>
+        <option value="الوسطى (دير البلح / النصيرات)">الوسطى (دير البلح / النصيرات)</option>
+        <option value="خانيونس">خانيونس</option>
+        <option value="رفح">رفح</option>
+      </select>
+
+      <label>⏰ أوقات العمل / متى تكون متاحاً أو فاتحاً؟ *</label>
+      <select id="fWorkHoursSelect" onchange="toggleCustomHours('f')">
+        <option value="متاح 24 ساعة">متاح 24 ساعة</option>
+        <option value="يومياً من 8:00 صباحاً حتى 10:00 مساءً" selected>يومياً من 8:00 صباحاً حتى 10:00 مساءً</option>
+        <option value="فترة صباحية (8:00 ص - 3:00 م)">فترة صباحية (8:00 ص - 3:00 م)</option>
+        <option value="فترة مسائية (3:00 م - 11:00 م)">فترة مسائية (3:00 م - 11:00 م)</option>
+        <option value="custom">تحديد وقت مخصص...</option>
+      </select>
+      <input type="text" id="fWorkHoursCustom" style="display:none;" placeholder="اكتب أوقات تواجدك (مثال: من 9 صباحاً حتى 6 مساءً عدا الجمعة)" />
+
+      <label>التفاصيل والعنوان الدقيق والأسعار *</label>
+      <textarea id="fDetails" rows="3" placeholder="اكتب العنوان بالتفصيل، المعالم القريبة، والأسعار..."></textarea>
+
+      <label>رقم الجوال الشخصي (واتساب) *</label>
+      <div style="display:flex; gap:8px; margin-bottom:10px;">
+        <input type="tel" id="fWa" dir="ltr" placeholder="0595571070 أو +970595571070" style="margin-bottom:0; text-align:right;" oninput="resetOtpState()" />
+        <button type="button" class="btn-add" style="white-space:nowrap;" onclick="generatePhoneOtp()">إرسال كود التحقق</button>
+      </div>
+      <div class="hint-text">يقبل الأرقام التي تبدأ بـ 059 أو 056 (10 أرقام) أو بمقدمة الواتساب +970 / +972 (12-13 رقماً).</div>
+
+      <div class="otp-box" id="otpSection" style="display:none;">
+        <div style="font-size:0.88rem;">
+          <strong>🔐 خطوة تأكيد الجوال للمصداقية:</strong><br/>
+          1. اضغط على الزر الأخضر لتأكيد رقمك عبر واتساب بكود التفعيل، أو أدخل الكود الظاهر أدناه:
+        </div>
+        <div style="text-align:center;">
+          <div class="otp-code-display" id="generatedOtpText">----</div>
+        </div>
+        <a id="waVerifyLink" href="#" target="_blank" class="btn-wa" style="margin-bottom:10px; background:#0f6b46;">📲 تأكيد ملكية الرقم عبر واتساب</a>
+        <label>أدخل كود التحقق المكون من 4 أرقام لتفعيل النشر:</label>
+        <input type="number" id="fOtpInput" placeholder="اكتب الكود هنا..." />
+      </div>
+
+      <label>اختر رمزاً سرياً لإعلانك (4 أرقام) — لتعديل أو حذف إعلانك لاحقاً *</label>
+      <input type="password" id="fOwnerPin" maxlength="6" placeholder="مثال: 1234" />
+
+      <button class="btn-add" style="width:100%; padding:12px; font-size:1rem;" id="saveBtn" onclick="submitListing()">✅ تأكيد ونشر الإعلان الآن</button>
+    </div>
+  </div>
+
+  <!-- ==================== الصفحة 3: إعلاناتي ==================== -->
+  <div class="page-view" id="page-myads">
+    <div class="form-card">
+      <h2>👤 إدارة إعلاناتي (تعديل أو حذف)</h2>
+      <p class="sub">أدخل رقم جوالك الشخصي والرمز السري الذي اخترته عند نشر الإعلان لتتمكن من تعديل بياناته أو حذفه نهائياً.</p>
+      <label>رقم الجوال المسجل في الإعلان</label>
+      <input type="tel" id="myPhoneInput" dir="ltr" style="text-align:right;" placeholder="0595571070 أو +970595571070" />
+      <label>الرمز السري للإعلان</label>
+      <input type="password" id="myPinInput" placeholder="أدخل الرمز السري..." />
+      <button class="btn-add" style="width:100%; padding:11px;" onclick="searchMyAds()">🔍 عرض إعلاناتي</button>
+    </div>
+    <div id="myAdsResults"></div>
+  </div>
+
+  <!-- ==================== الصفحة 4: مكان التحويل ==================== -->
+  <div class="page-view" id="page-vip">
+    <div class="form-card">
+      <h2>💳 مكان التحويل — تثبيت إعلان في الشريط الذهبي</h2>
+      <p class="sub">اجعل إعلانك يظهر في أعلى الصفحة الرئيسية أمام جميع زوار غزة بتكلفة رمزية: <strong>1 شيكل فقط لليوم الواحد!</strong></p>
+
+      <label>اختر وسيلة التحويل المتاحة لديك:</label>
+      <div class="pay-methods">
+        <div class="pay-method-btn active" id="pm-jpay" onclick="selectPayMethod('Jawwal Pay')">📱 جوال باي<br/><small>Jawwal Pay</small></div>
+        <div class="pay-method-btn" id="pm-bop" onclick="selectPayMethod('بنك فلسطين')">🏦 بنك فلسطين<br/><small>تطبيق بنكي</small></div>
+        <div class="pay-method-btn" id="pm-palpay" onclick="selectPayMethod('PalPay بال باي')">💳 بال باي<br/><small>PalPay محفظتي</small></div>
+      </div>
+
+      <div class="jpay-box">
+        <div style="font-weight:bold; margin-bottom:6px;" id="payMethodTitle">📱 بيانات التحويل عبر محفظة Jawwal Pay:</div>
+        <div style="font-size:0.88rem; line-height:1.5;" id="payMethodDesc">
+          1. حدد عدد الأيام المطلوبة بالأسفل.<br/>
+          2. حوّل المبلغ الإجمالي عبر <strong>جوال باي</strong> إلى الرقم التالي:
+        </div>
+        <div class="jpay-num">
+          <strong id="jpayWalletNum">0595571070</strong>
+          <button class="btn-copy" onclick="copyWalletNumber()">📋 نسخ الرقم</button>
+        </div>
+        <div style="font-size:0.82rem;">3. أدخل بيانات إعلانك ورقم الحوالة بالأسفل وسيتم تفعيله فوراً.</div>
+      </div>
+
+      <label>عدد أيام التثبيت في الشريط الذهبي (1 شيكل / يوم)</label>
+      <input type="number" id="vipDays" value="3" min="1" max="60" oninput="updateVipPrice()" />
+      <div class="price-summary" id="vipPriceDisplay">المبلغ المطلوب تحويله: 3 شيكل (لمدة 3 أيام)</div>
+
+      <label>عنوان الإعلان المميز *</label>
+      <input type="text" id="vipTitle" placeholder="مثال: شركة النور للصرافة والكاش" />
+
+      <label>التصنيف والمنطقة *</label>
+      <div style="display:flex; gap:8px;">
+        <select id="vipCat"></select>
+        <select id="vipArea">
+          <option value="مدينة غزة">مدينة غزة</option>
+          <option value="شمال غزة">شمال غزة</option>
+          <option value="الوسطى (دير البلح / النصيرات)">الوسطى</option>
+          <option value="خانيونس">خانيونس</option>
+          <option value="رفح">رفح</option>
+        </select>
+      </div>
+
+      <label>⏰ أوقات العمل / التواجد *</label>
+      <select id="vipWorkHoursSelect" onchange="toggleCustomHours('vip')">
+        <option value="متاح 24 ساعة">متاح 24 ساعة</option>
+        <option value="يومياً من 8:00 صباحاً حتى 10:00 مساءً" selected>يومياً من 8:00 صباحاً حتى 10:00 مساءً</option>
+        <option value="فترة صباحية (8:00 ص - 3:00 م)">فترة صباحية (8:00 ص - 3:00 م)</option>
+        <option value="فترة مسائية (3:00 م - 11:00 م)">فترة مسائية (3:00 م - 11:00 م)</option>
+        <option value="custom">تحديد وقت مخصص...</option>
+      </select>
+      <input type="text" id="vipWorkHoursCustom" style="display:none;" placeholder="اكتب أوقات العمل بالتفصيل..." />
+
+      <label>تفاصيل الإعلان *</label>
+      <textarea id="vipDetails" rows="3" placeholder="اكتب تفاصيل العرض، العنوان، والأسعار..."></textarea>
+
+      <label>رقم جوالك (للتواصل وللتحقق من الحوالة) *</label>
+      <input type="tel" id="vipPhone" dir="ltr" style="text-align:right;" placeholder="0595571070 أو +970595571070" />
+
+      <label>رقم الحوالة المرجعي (أو اسم/رقم الحساب المحوِّل) *</label>
+      <input type="text" id="vipRef" placeholder="مثال: رقم العملية 84920 أو محوّل من 0599..." />
+
+      <label>رمز سري لإعلانك (لتعديله أو حذفه لاحقاً) *</label>
+      <input type="password" id="vipPin" placeholder="مثال: 1234" />
+
+      <button class="btn-gold" style="width:100%; padding:13px; font-size:1rem; margin-bottom:10px;" id="vipSubmitBtn" onclick="submitVipPayment()">✅ تأكيد التحويل وإرسال الإعلان للتثبيت</button>
+
+      <a class="btn-wa" style="background:#374151;" href="https://wa.me/970595571070?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%AD%D9%88%D9%91%D9%84%D8%AA%20%D9%84%D8%AA%D8%AB%D8%A8%D9%8A%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20%D9%85%D9%85%D9%8A%D8%B2%20%D9%88%D9%88%D8%A7%D8%AC%D9%87%D8%AA%20%D8%AE%D9%84%D9%84%D8%A7%D9%8B%20/%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%AA%D9%81%D8%B9%D9%8A%D9%84" target="_blank">🛠️ واجهت خللاً في التحويل؟ تواصل مع الإدارة مباشرة</a>
+    </div>
+  </div>
+</div>
+
+<!-- الشريط السفلي -->
+<div class="bottom-bar">
+  <a href="https://wa.me/970595571070?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%85%D8%B9%D9%83%D9%85%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D8%AF%D9%84%D9%8A%D9%84%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D8%BA%D8%B2%D8%A9" target="_blank">💬 الدعم الفني واتساب</a>
+  <button id="adminBtn" onclick="handleAdminAuth()">🔒 الإدارة</button>
+</div>
+
+<script>
+  const SUPABASE_URL = 'https://erbxplknolkjcbtdtklm.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_QqCIJ4FIrgr29-BKMriE9A_Kg-JbzfP';
+  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  let allListings = [];
+  let allCategories = [];
+  let selectedCat = '';
+  let adminPin = localStorage.getItem('gaza_admin_pin') || '';
+  let isAdminAuthenticated = false;
+  let currentOtpCode = '';
+  let selectedPayMethod = 'Jawwal Pay';
+
+  /* ===== الوضع الليلي / النهاري حسب رغبة الزائر ===== */
+  function applySavedDarkMode() {
+    const isDark = localStorage.getItem('gaza_dark_mode') === '1';
+    document.body.classList.toggle('dark-mode', isDark);
+    const btn = document.getElementById('darkToggleBtn');
+    if (btn) btn.textContent = isDark ? '☀️ نهاري' : '🌙 ليلي';
+  }
+
+  function toggleDarkMode() {
+    const isDark = !document.body.classList.contains('dark-mode');
+    document.body.classList.toggle('dark-mode', isDark);
+    localStorage.setItem('gaza_dark_mode', isDark ? '1' : '0');
+    document.getElementById('darkToggleBtn').textContent = isDark ? '☀️ نهاري' : '🌙 ليلي';
+  }
+  applySavedDarkMode();
+
+  /* ===== الساعة الحية بتوقيت فلسطين/غزة ===== */
+  function updateLiveClock() {
+    const now = new Date();
+    const timeStr = now.toLocaleTimeString('en-US', {
+      timeZone: 'Asia/Gaza', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true
+    });
+    const dateStr = now.toLocaleDateString('ar-PS', {
+      timeZone: 'Asia/Gaza', weekday: 'short', day: 'numeric', month: 'short'
+    });
+    document.getElementById('clockTime').textContent = timeStr;
+    document.getElementById('clockDate').textContent = dateStr;
+  }
+  setInterval(updateLiveClock, 1000);
+  updateLiveClock();
+
+  function applyThemeColor(color) {
+    if (!color) return;
+    document.documentElement.style.setProperty('--primary', color);
+    const picker = document.getElementById('customColorPicker');
+    if (picker) picker.value = color;
+  }
+
+  async function loadAppSettings() {
+    const { data } = await db.from('app_settings').select('theme_color').eq('id', 1).single();
+    if (data && data.theme_color) applyThemeColor(data.theme_color);
+    if (adminPin) {
+      const { data: ok } = await db.rpc('verify_admin_pin', { p_pin: adminPin });
+      if (ok) {
+        isAdminAuthenticated = true;
+      } else {
+        localStorage.removeItem('gaza_admin_pin');
+        adminPin = '';
+        isAdminAuthenticated = false;
+      }
+      updateAdminUI();
+    }
+  }
+
+  async function saveThemeColor(newColor) {
+    applyThemeColor(newColor);
+    const { data, error } = await db.rpc('admin_change_theme', { pin: adminPin, new_color: newColor });
+    if (error || !data) alert('تعذر حفظ اللون في قاعدة البيانات.');
+  }
+
+  async function changeAdminPassword() {
+    const newPin = document.getElementById('newAdminPinInput').value.trim();
+    if (newPin.length < 6) return alert('يرجى إدخال كلمة مرور جديدة لا تقل عن 6 أحرف أو أرقام.');
+    const { data, error } = await db.rpc('admin_change_pin', { old_pin: adminPin, new_pin: newPin });
+    if (error || !data) return alert('تعذر تغيير كلمة المرور.');
+    adminPin = newPin;
+    localStorage.setItem('gaza_admin_pin', newPin);
+    document.getElementById('newAdminPinInput').value = '';
+    alert('تم تغيير كلمة مرور الإدارة بنجاح!');
+  }
+
+  function updateAdminUI() {
+    const btn = document.getElementById('adminBtn');
+    const panel = document.getElementById('adminPanel');
+    if (isAdminAuthenticated) {
+      btn.textContent = '🔓 خروج الإدارة';
+      btn.style.background = '#b45309';
+      btn.style.color = '#fff';
+      panel.classList.add('visible');
+    } else {
+      btn.textContent = '🔒 الإدارة';
+      btn.style.background = '#374151';
+      btn.style.color = '#d1d5db';
+      panel.classList.remove('visible');
+    }
+  }
+
+  async function handleAdminAuth() {
+    if (isAdminAuthenticated) {
+      localStorage.removeItem('gaza_admin_pin');
+      adminPin = '';
+      isAdminAuthenticated = false;
+      updateAdminUI();
+      renderListings();
+      return;
+    }
+    const pin = prompt('أدخل الرمز السري للإدارة:');
+    if (pin === null) return;
+    const { data: ok } = await db.rpc('verify_admin_pin', { p_pin: pin });
+    if (ok) {
+      adminPin = pin;
+      isAdminAuthenticated = true;
+      localStorage.setItem('gaza_admin_pin', pin);
+      updateAdminUI();
+      renderCategories();
+      renderListings();
+    } else {
+      alert('الرمز السري غير صحيح!');
+    }
+  }
+
+  function toggleCustomHours(prefix) {
+    const sel = document.getElementById(prefix + 'WorkHoursSelect').value;
+    document.getElementById(prefix + 'WorkHoursCustom').style.display = (sel === 'custom') ? 'block' : 'none';
+  }
+
+  function getSelectedWorkHours(prefix) {
+    const sel = document.getElementById(prefix + 'WorkHoursSelect').value;
+    if (sel === 'custom') return document.getElementById(prefix + 'WorkHoursCustom').value.trim() || 'غير محدد';
+    return sel;
+  }
+
+  function selectPayMethod(method) {
+    selectedPayMethod = method;
+    document.querySelectorAll('.pay-method-btn').forEach(b => b.classList.remove('active'));
+    const titleEl = document.getElementById('payMethodTitle');
+    const descEl = document.getElementById('payMethodDesc');
+    const numEl = document.getElementById('jpayWalletNum');
+
+    if (method === 'Jawwal Pay') {
+      document.getElementById('pm-jpay').classList.add('active');
+      titleEl.textContent = '📱 بيانات التحويل عبر محفظة Jawwal Pay:';
+      descEl.innerHTML = '1. حدد عدد الأيام المطلوبة بالأسفل.<br/>2. حوّل المبلغ الإجمالي عبر <strong>جوال باي</strong> إلى الرقم التالي:';
+      numEl.textContent = '0595571070';
+    } else if (method === 'بنك فلسطين') {
+      document.getElementById('pm-bop').classList.add('active');
+      titleEl.textContent = '🏦 بيانات التحويل عبر بنك فلسطين (تطبيق بنكي / صديق):';
+      descEl.innerHTML = '1. حدد عدد الأيام المطلوبة بالأسفل.<br/>2. حوّل المبلغ عبر خدمة <strong>تحويل لصديق / محفظة بنكي</strong> على الرقم التالي:';
+      numEl.textContent = '0595571070';
+    } else {
+      document.getElementById('pm-palpay').classList.add('active');
+      titleEl.textContent = '💳 بيانات التحويل عبر محفظة PalPay (بال باي / محفظتي):';
+      descEl.innerHTML = '1. حدد عدد الأيام المطلوبة بالأسفل.<br/>2. حوّل المبلغ عبر تطبيق <strong>PalPay محفظتي</strong> إلى الرقم التالي:';
+      numEl.textContent = '0595571070';
+    }
+  }
+
+  function copyWalletNumber() {
+    const num = document.getElementById('jpayWalletNum').textContent;
+    navigator.clipboard.writeText(num);
+    alert('تم نسخ رقم التحويل (' + selectedPayMethod + '): ' + num);
+  }
+
+  function validateAndNormalizePhone(rawInput) {
+    if (!rawInput) return null;
+    let digits = String(rawInput).replace(/\D/g, '');
+    if (/^05[69]\d{7}$/.test(digits)) return digits;
+    if (/^(970|972)5[69]\d{7}$/.test(digits)) return '0' + digits.slice(3);
+    if (/^(970|972)05[69]\d{7}$/.test(digits)) return digits.slice(3);
+    if (/^00(970|972)5[69]\d{7}$/.test(digits)) return '0' + digits.slice(5);
+    return null;
+  }
+
+  function switchPage(pageId) {
+    document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('page-' + pageId).classList.add('active');
+    document.getElementById('tab-' + pageId).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  async function loadCategories() {
+    const { data, error } = await db.from('categories').select('*').order('created_at', { ascending: true });
+    allCategories = (!error && data && data.length) ? data : [
+      { id: '1', name: 'نقاط الشحن والإنترنت' },
+      { id: '2', name: 'المواد الغذائية والأسعار' },
+      { id: '3', name: 'الصحة والصيدليات' },
+      { id: '4', name: 'خدمات عامة ونقل' }
+    ];
+    renderCategories();
+  }
+
+  function renderCategories() {
+    const filtersEl = document.getElementById('catFilters');
+    filtersEl.innerHTML = `<button class="cat-btn ${selectedCat === '' ? 'active' : ''}" onclick="setCat('')">الكل</button>` +
+      allCategories.map(c => `<button class="cat-btn ${selectedCat === c.name ? 'active' : ''}" onclick="setCat('${escapeHTML(c.name)}')">${escapeHTML(c.name)}</button>`).join('');
+
+    const optsHTML = allCategories.map(c => `<option value="${escapeHTML(c.name)}">${escapeHTML(c.name)}</option>`).join('');
+    document.getElementById('fCat').innerHTML = optsHTML;
+    document.getElementById('vipCat').innerHTML = optsHTML;
+
+    const adminListEl = document.getElementById('adminCatList');
+    adminListEl.innerHTML = allCategories.map(c => `
+      <span class="admin-cat-tag">
+        ${escapeHTML(c.name)}
+        <button title="حذف الخانة" onclick="deleteCategory('${c.id}', '${escapeHTML(c.name)}')">×</button>
+      </span>
+    `).join('');
+  }
+
+  async function addNewCategory() {
+    const input = document.getElementById('newCatInput');
+    const name = input.value.trim();
+    if (!name) return alert('اكتب اسم الخانة الجديدة أولاً.');
+    const { error } = await db.rpc('admin_add_category', { cat_name: name, pin: adminPin });
+    if (error) return alert('تعذر إضافة الخانة.');
+    input.value = '';
+    await loadCategories();
+  }
+
+  async function deleteCategory(id, name) {
+    if (!confirm(`هل تريد حذف خانة "${name}"؟`)) return;
+    const { error } = await db.rpc('admin_delete_category', { cat_id: id, pin: adminPin });
+    if (error) return alert('تعذر حذف الخانة.');
+    if (selectedCat === name) selectedCat = '';
+    await loadCategories();
+    renderListings();
+  }
+
+  function resetOtpState() {
+    currentOtpCode = '';
+    document.getElementById('otpSection').style.display = 'none';
+    document.getElementById('fOtpInput').value = '';
+  }
+
+  function generatePhoneOtp() {
+    const normalizedPhone = validateAndNormalizePhone(document.getElementById('fWa').value);
+    if (!normalizedPhone) {
+      alert('رقم الجوال غير صحيح!\nيجب أن يبدأ بـ 059 أو 056 (10 أرقام مثل 0595571070) أو بمقدمة الواتساب +970 / +972 (12-13 رقماً).');
+      return;
+    }
+    currentOtpCode = String(Math.floor(1000 + Math.random() * 9000));
+    document.getElementById('generatedOtpText').textContent = currentOtpCode;
+    const msg = encodeURIComponent(`تأكيد رقم الجوال (${normalizedPhone}) في دليل خدمات غزة — كود التفعيل: ${currentOtpCode}`);
+    document.getElementById('waVerifyLink').href = `https://wa.me/970595571070?text=${msg}`;
+    document.getElementById('otpSection').style.display = 'block';
+  }
+
+  async function submitListing() {
+    const title = document.getElementById('fTitle').value.trim();
+    const category = document.getElementById('fCat').value;
+    const area = document.getElementById('fArea').value;
+    const workHours = getSelectedWorkHours('f');
+    const details = document.getElementById('fDetails').value.trim();
+    const normalizedPhone = validateAndNormalizePhone(document.getElementById('fWa').value);
+    const enteredOtp = document.getElementById('fOtpInput').value.trim();
+    const ownerPin = document.getElementById('fOwnerPin').value.trim();
+
+    if (!title || !details) return alert('يرجى تعبئة عنوان الخدمة والتفاصيل.');
+    if (!normalizedPhone) return alert('رقم الجوال غير صحيح!');
+    if (!currentOtpCode) return alert('يرجى الضغط على زر "إرسال كود التحقق" أولاً.');
+    if (enteredOtp !== currentOtpCode) return alert('كود التحقق غير مطابق!');
+    if (ownerPin.length < 4) return alert('يرجى اختيار رمز سري من 4 أرقام على الأقل.');
+
+    const btn = document.getElementById('saveBtn');
+    btn.disabled = true; btn.textContent = 'جاري النشر...';
+
+    const { error } = await db.from('listings').insert([{
+      title, category, area, details,
+      work_hours: workHours,
+      whatsapp: normalizedPhone,
+      is_featured: false,
+      is_verified: true,
+      owner_pin: ownerPin,
+      payment_status: 'free'
+    }]);
+
+    btn.disabled = false; btn.textContent = '✅ تأكيد ونشر الإعلان الآن';
+    if (error) return alert('حدث خطأ أثناء النشر.');
+
+    alert('تم نشر إعلانك الموثق بنجاح! احفظ رقمك (' + normalizedPhone + ') ورمزك السري (' + ownerPin + ').');
+    document.getElementById('fTitle').value = '';
+    document.getElementById('fDetails').value = '';
+    document.getElementById('fWa').value = '';
+    document.getElementById('fOwnerPin').value = '';
+    resetOtpState();
+    await loadListings();
+    switchPage('home');
+  }
+
+  async function searchMyAds() {
+    const normalizedPhone = validateAndNormalizePhone(document.getElementById('myPhoneInput').value);
+    const pin = document.getElementById('myPinInput').value.trim();
+    const container = document.getElementById('myAdsResults');
+
+    if (!normalizedPhone) return alert('يرجى إدخال رقم جوال صحيح.');
+    if (!pin) return alert('أدخل الرمز السري للإعلان.');
+
+    const myAds = allListings.filter(item => validateAndNormalizePhone(item.whatsapp) === normalizedPhone && item.owner_pin === pin);
+    if (!myAds.length) {
+      container.innerHTML = '<div class="form-card empty">لم يتم العثور على إعلانات مطابقة لرقم الجوال والرمز السري المدخلين.</div>';
+      return;
+    }
+
+    container.innerHTML = myAds.map(item => `
+      <div class="form-card">
+        <h3 style="margin:0 0 10px; color:var(--primary);">✏️ تعديل إعلانك</h3>
+        <label>العنوان</label>
+        <input type="text" id="ed-title-${item.id}" value="${escapeHTML(item.title)}" />
+        <label>التصنيف</label>
+        <select id="ed-cat-${item.id}">
+          ${allCategories.map(c => `<option value="${escapeHTML(c.name)}" ${c.name === item.category ? 'selected' : ''}>${escapeHTML(c.name)}</option>`).join('')}
+        </select>
+        <label>المنطقة</label>
+        <select id="ed-area-${item.id}">
+          ${['مدينة غزة','شمال غزة','الوسطى (دير البلح / النصيرات)','خانيونس','رفح'].map(a => `<option value="${a}" ${a === item.area ? 'selected' : ''}>${a}</option>`).join('')}
+        </select>
+        <label>⏰ أوقات العمل / التواجد</label>
+        <input type="text" id="ed-hours-${item.id}" value="${escapeHTML(item.work_hours || 'متاح 24 ساعة')}" />
+        <label>التفاصيل</label>
+        <textarea id="ed-details-${item.id}" rows="3">${escapeHTML(item.details)}</textarea>
+        <div class="admin-actions">
+          <button class="btn-sm btn-edit" onclick="saveUserEdit('${item.id}', '${escapeHTML(item.whatsapp)}', '${pin}')">💾 حفظ التعديلات</button>
+          <button class="btn-sm btn-del" onclick="deleteUserAd('${item.id}', '${escapeHTML(item.whatsapp)}', '${pin}')">🗑️ حذف الإعلان نهائياً</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  async function saveUserEdit(id, phone, pin) {
+    const title = document.getElementById('ed-title-' + id).value.trim();
+    const category = document.getElementById('ed-cat-' + id).value;
+    const area = document.getElementById('ed-area-' + id).value;
+    const workHours = document.getElementById('ed-hours-' + id).value.trim() || 'غير محدد';
+    const details = document.getElementById('ed-details-' + id).value.trim();
+
+    if (!title || !details) return alert('لا يمكن ترك العنوان أو التفاصيل فارغة.');
+
+    const { data, error } = await db.rpc('user_update_listing', {
+      p_id: id, p_phone: phone, p_pin: pin,
+      p_title: title, p_category: category, p_area: area, p_details: details, p_work_hours: workHours
+    });
+
+    if (error || !data) return alert('تعذر حفظ التعديلات.');
+    alert('تم حفظ التعديلات وتحديث إعلانك بنجاح!');
+    await loadListings();
+  }
+
+  async function deleteUserAd(id, phone, pin) {
+    if (!confirm('هل أنت متأكد من حذف إعلانك نهائياً؟')) return;
+    const { data, error } = await db.rpc('user_delete_listing', { p_id: id, p_phone: phone, p_pin: pin });
+    if (error || !data) return alert('تعذر حذف الإعلان.');
+    alert('تم حذف إعلانك بنجاح.');
+    await loadListings();
+    searchMyAds();
+  }
+
+  function updateVipPrice() {
+    const days = Math.max(1, parseInt(document.getElementById('vipDays').value || '1', 10));
+    document.getElementById('vipPriceDisplay').textContent = `المبلغ المطلوب تحويله: ${days} شيكل (لمدة ${days} ${days === 1 ? 'يوم' : 'أيام'})`;
+  }
+
+  async function submitVipPayment() {
+    const days = Math.max(1, parseInt(document.getElementById('vipDays').value || '1', 10));
+    const title = document.getElementById('vipTitle').value.trim();
+    const category = document.getElementById('vipCat').value;
+    const area = document.getElementById('vipArea').value;
+    const workHours = getSelectedWorkHours('vip');
+    const details = document.getElementById('vipDetails').value.trim();
+    const normalizedPhone = validateAndNormalizePhone(document.getElementById('vipPhone').value);
+    const ref = document.getElementById('vipRef').value.trim();
+    const ownerPin = document.getElementById('vipPin').value.trim();
+
+    if (!title || !details || !ref || ownerPin.length < 4) {
+      return alert('يرجى تعبئة جميع البيانات ورقم الحوالة والرمز السري (4 أرقام على الأقل).');
+    }
+    if (!normalizedPhone) return alert('رقم الجوال غير صحيح!');
+
+    const btn = document.getElementById('vipSubmitBtn');
+    btn.disabled = true; btn.textContent = 'جاري تسجيل الطلب...';
+
+    const { error } = await db.from('listings').insert([{
+      title, category, area, details,
+      work_hours: workHours,
+      whatsapp: normalizedPhone,
+      is_featured: false,
+      is_verified: true,
+      owner_pin: ownerPin,
+      payment_status: 'pending_jpay',
+      payment_method: selectedPayMethod,
+      payment_days: days,
+      payment_amount: days,
+      payment_ref: ref
+    }]);
+
+    btn.disabled = false; btn.textContent = '✅ تأكيد التحويل وإرسال الإعلان للتثبيت';
+    if (error) return alert('حدث خطأ أثناء إرسال الطلب.');
+
+    alert('تم استلام طلب التحويل عبر (' + selectedPayMethod + ') بنجاح! سيظهر إعلانك في الشريط الذهبي فور مطابقة الحوالة.');
+    await loadListings();
+    switchPage('home');
+  }
+
+  async function loadListings() {
+    const { data, error } = await db.from('listings').select('*').order('created_at', { ascending: false });
+    if (error) {
+      document.getElementById('regular-list').innerHTML = '<div class="empty">تعذر تحميل الإعلانات. حدّث الصفحة.</div>';
+      return;
+    }
+    allListings = data || [];
+    renderListings();
+  }
+
+  function setCat(cat) {
+    selectedCat = cat;
+    renderCategories();
+    renderListings();
+  }
+
+  function formatWa(num) {
+    let clean = String(num).replace(/\D/g, '');
+    if (clean.startsWith('05')) clean = '970' + clean.substring(1);
+    return clean;
+  }
+
+  function createCardHTML(item) {
+    const waNum = formatWa(item.whatsapp);
+    const msg = encodeURIComponent(`مرحباً، رأيت إعلانك "${item.title}" في دليل خدمات غزة`);
+    const hoursBadge = (item.work_hours && item.work_hours !== 'غير محدد')
+      ? `<span class="badge badge-time">⏰ ${escapeHTML(item.work_hours)}</span>` : '';
+    return `
+      <div class="card ${item.is_featured ? 'is-featured' : ''}">
+        <div class="card-title">
+          <span>${escapeHTML(item.title)}</span>
+          ${item.is_verified ? '<span class="verified-tag">✔ رقم موثق</span>' : ''}
+        </div>
+        <div class="badges">
+          <span class="badge badge-area">📍 ${escapeHTML(item.area)}</span>
+          <span class="badge">🏷️ ${escapeHTML(item.category)}</span>
+          ${hoursBadge}
+        </div>
+        <p class="card-details">${escapeHTML(item.details)}</p>
+        <a class="btn-wa" href="https://wa.me/${waNum}?text=${msg}" target="_blank">تواصل عبر واتساب (${escapeHTML(item.whatsapp)})</a>
+        ${isAdminAuthenticated ? `
+          <div class="admin-actions">
+            <button class="btn-sm btn-feat-toggle" onclick="toggleFeatured('${item.id}')">
+              ${item.is_featured ? '⬇️ إلغاء التمييز' : '⭐ ترقية للشريط الذهبي'}
+            </button>
+            <button class="btn-sm btn-del" onclick="deleteListing('${item.id}')">🗑️ حذف</button>
+          </div>
+        ` : ''}
+      </div>
+    `;
+  }
+
+  function escapeHTML(str) {
+    return String(str || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+  }
+
+  function renderListings() {
+    const q = document.getElementById('searchInput').value.trim().toLowerCase();
+    const area = document.getElementById('areaFilter').value;
+
+    const pendingBox = document.getElementById('pendingPaymentsBox');
+    const pendingItems = allListings.filter(i => i.payment_status === 'pending_jpay');
+    if (pendingItems.length) {
+      pendingBox.innerHTML = `<span class="admin-section-title" style="color:#fbbf24;">💳 طلبات تحويل بانتظار التفعيل (${pendingItems.length}):</span>` +
+        pendingItems.map(p => `
+          <div class="pending-item">
+            <div><strong>${escapeHTML(p.title)}</strong> — الوسيلة: <strong>${escapeHTML(p.payment_method || 'جوال باي')}</strong> | المبلغ: <strong>${p.payment_amount}₪</strong> (${p.payment_days} يوم)</div>
+            <div>جوال: ${escapeHTML(p.whatsapp)} | مرجع الحوالة: <strong>${escapeHTML(p.payment_ref)}</strong></div>
+            <button class="btn-sm btn-feat-toggle" style="margin-top:6px;" onclick="approveJpay('${p.id}')">✅ تأكيد التحويل وتثبيت في الشريط الذهبي</button>
+          </div>
+        `).join('');
+    } else {
+      pendingBox.innerHTML = '<span style="font-size:0.82rem; color:#9ca3af;">لا توجد طلبات تحويل معلقة حالياً.</span>';
+    }
+
+    const featured = allListings.filter(i => i.is_featured);
+    document.getElementById('featured-list').innerHTML = featured.length
+      ? featured.map(createCardHTML).join('')
+      : '<div class="empty">☆ لا توجد إعلانات مميزة حالياً — احجز مكانك بـ 1 شيكل/يوم!</div>';
+
+    const filtered = allListings.filter(i => {
+      const matchQ = !q || i.title.toLowerCase().includes(q) || i.details.toLowerCase().includes(q);
+      const matchA = !area || i.area === area;
+      const matchC = !selectedCat || i.category === selectedCat;
+      return matchQ && matchA && matchC;
+    });
+
+    document.getElementById('listCount').textContent = `أحدث الإعلانات (${filtered.length})`;
+    document.getElementById('regular-list').innerHTML = filtered.length
+      ? filtered.map(createCardHTML).join('')
+      : '<div class="empty">لا توجد إعلانات مطابقة حالياً.</div>';
+  }
+
+  async function approveJpay(id) {
+    const { error } = await db.rpc('admin_approve_payment', { row_id: id, pin: adminPin });
+    if (error) alert('تعذر التفعيل.');
+    else { alert('تم تفعيل الإعلان في الشريط الذهبي بنجاح!'); loadListings(); }
+  }
+
+  async function toggleFeatured(id) {
+    const { error } = await db.rpc('admin_toggle_featured', { row_id: id, pin: adminPin });
+    if (error) alert('فشلت العملية.');
+    else loadListings();
+  }
+
+  async function deleteListing(id) {
+    if (!confirm('هل أنت متأكد من حذف هذا الإعلان نهائياً؟')) return;
+    const { error } = await db.rpc('admin_delete_listing', { row_id: id, pin: adminPin });
+    if (error) alert('فشل الحذف.');
+    else loadListings();
+  }
+
+  loadAppSettings();
+  loadCategories();
+  loadListings();
+</script>
+</body>
+</html>
+
