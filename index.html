@@ -176,17 +176,16 @@
     input, select, textarea { width: 100%; padding: 10px; margin-bottom: 12px; border: 1px solid var(--border); background: var(--input-bg); color: var(--text); border-radius: 8px; font-size: 0.95rem; }
     .hint-text { font-size: 0.78rem; color: var(--muted); margin-top: -8px; margin-bottom: 12px; }
 
-    .verify-notice {
-      background: #f0fdf4;
-      border: 1.5px solid #86efac;
-      border-radius: 10px;
-      padding: 12px;
+    /* صندوق إدخال كود واتساب بعد الإرسال */
+    .otp-verify-card {
+      background: #fffbeb;
+      border: 2px solid #f59e0b;
+      border-radius: 14px;
+      padding: 16px;
       margin-bottom: 14px;
-      font-size: 0.86rem;
-      color: #166534;
-      line-height: 1.5;
+      color: #78350f;
     }
-    body.dark-mode .verify-notice { background: #064e3b; border-color: #059669; color: #dcfce7; }
+    body.dark-mode .otp-verify-card { background: #292112; border-color: #d97706; color: #fde68a; }
 
     .pay-methods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
     .pay-method-btn {
@@ -306,6 +305,9 @@
   <div class="admin-panel" id="adminPanel">
     <h3>👑 لوحة تحكم المدير</h3>
 
+    <!-- إعلانات جديدة بانتظار إرسال كود التفعيل على واتساب -->
+    <div class="admin-section" id="pendingOtpBox"></div>
+
     <div class="admin-section">
       <span class="admin-section-title">🎨 تغيير لون الموقع الأساسي (يُحفظ لجميع الزوار):</span>
       <div class="color-swatches">
@@ -369,11 +371,12 @@
     <div id="regular-list"><div class="empty">جاري تحميل الإعلانات...</div></div>
   </div>
 
-  <!-- ==================== الصفحة 2: إضافة إعلان (توليد رمز سري تلقائي + واتساب) ==================== -->
+  <!-- ==================== الصفحة 2: إضافة إعلان (توثيق حقيقي عبر واتساب) ==================== -->
   <div class="page-view" id="page-add">
-    <div class="form-card">
+    <!-- الخطوة 1: نموذج الإعلان -->
+    <div class="form-card" id="addStep1Form">
       <h2>➕ نشر خدمة أو إعلان مجاني موثق</h2>
-      <p class="sub">أدخل بيانات خدمتك ورقم الواتساب الصحيح، وسيقوم النظام بتوليد رمز سري خاص بإعلانك وإرساله لك عبر واتساب تلقائياً.</p>
+      <p class="sub">لضمان الأمان وعدم انتحال أرقام الآخرين، لن يُنشر إعلانك إلا بعد تأكيد رقمك عبر واتساب وإدخال الرمز الذي يصلك.</p>
 
       <label>عنوان الخدمة أو الإعلان *</label>
       <input type="text" id="fTitle" placeholder="مثال: نقطة شحن الأمل - شحن جوالات وبطاريات" />
@@ -407,11 +410,25 @@
       <input type="tel" id="fWa" dir="ltr" placeholder="0595571070 أو +970595571070" style="text-align:right;" />
       <div class="hint-text">يقبل الأرقام التي تبدأ بـ 059 أو 056 (10 أرقام) أو بمقدمة الواتساب +970 / +972 (12-13 رقماً).</div>
 
-      <div class="verify-notice">
-        🔐 <strong>توثيق تلقائي وإرسال الرمز السري عبر واتساب:</strong> لا حاجة لاختيار كلمة سر يدوياً؛ عند الضغط على زر النشر أدناه سيولّد النظام رمزاً سرياً فريداً (6 أرقام) لإدارة إعلانك ويرسله مع رسالة التوثيق في واتساب للاحتفاظ به.
-      </div>
+      <button type="button" class="btn-add" style="width:100%; padding:13px; font-size:1rem;" id="saveBtn" onclick="submitListingForOtp()">📲 التالي: طلب رمز التفعيل عبر واتساب</button>
+    </div>
 
-      <button type="button" class="btn-add" style="width:100%; padding:13px; font-size:1rem;" id="saveBtn" onclick="submitListing()">✅ نشر الإعلان وإرسال الرمز السري عبر واتساب</button>
+    <!-- الخطوة 2: إدخال الرمز الذي وصل للعميل على واتساب -->
+    <div class="otp-verify-card" id="addStep2Verify" style="display:none;">
+      <h3 style="margin:0 0 8px;">🔐 بانتظار تأكيد رقم الواتساب (<span id="pendingPhoneDisplay" dir="ltr"></span>)</h3>
+      <p style="margin:0 0 12px; font-size:0.88rem; line-height:1.5;">
+        1. اضغط على الزر الأخضر أدناه لإرسال رسالة طلب الرمز إلى واتساب الإدارة.<br/>
+        2. سيصلك <strong>رمز التفعيل السري (6 أرقام)</strong> على الواتساب الخاص بك.<br/>
+        3. اكتب الرمز هنا ليتم نشر إعلانك فوراً (واحتفظ بالرمز لتعديل أو حذف إعلانك مستقبلاً):
+      </p>
+
+      <a id="waRequestCodeLink" href="#" target="_blank" class="btn-wa" style="margin-bottom:14px;">💬 إرسال طلب الرمز على واتساب الآن</a>
+
+      <label>أدخل الرمز الذي وصلك على واتساب (6 أرقام):</label>
+      <input type="number" id="verifyOtpInput" placeholder="اكتب الرمز المكون من 6 أرقام هنا..." />
+
+      <button type="button" class="btn-add" style="width:100%; padding:12px; font-size:1rem; margin-bottom:8px;" id="confirmOtpBtn" onclick="confirmOtpAndPublish()">✅ تفعيل ونشر الإعلان الآن</button>
+      <button type="button" style="width:100%; background:transparent; border:1px solid currentColor; color:inherit; padding:8px; border-radius:8px; cursor:pointer;" onclick="cancelOtpStep()">تعديل البيانات أو رقم الجوال</button>
     </div>
   </div>
 
@@ -419,10 +436,10 @@
   <div class="page-view" id="page-myads">
     <div class="form-card">
       <h2>👤 إدارة إعلاناتي (تعديل أو حذف)</h2>
-      <p class="sub">أدخل رقم جوالك الشخصي والرمز السري المرسل لك عبر واتساب لتتمكن من تعديل بيانات إعلانك أو حذفه نهائياً.</p>
+      <p class="sub">أدخل رقم جوالك الشخصي والرمز السري (6 أرقام) الذي وصلك على واتساب لتتمكن من تعديل بيانات إعلانك أو حذفه نهائياً.</p>
       <label>رقم الجوال المسجل في الإعلان</label>
       <input type="tel" id="myPhoneInput" dir="ltr" style="text-align:right;" placeholder="0595571070 أو +970595571070" />
-      <label>الرمز السري للإعلان</label>
+      <label>الرمز السري للإعلان (6 أرقام)</label>
       <input type="password" id="myPinInput" placeholder="أدخل الرمز السري..." />
       <button type="button" class="btn-add" style="width:100%; padding:11px;" onclick="searchMyAds()">🔍 عرض إعلاناتي</button>
     </div>
@@ -517,6 +534,7 @@
   let adminPin = localStorage.getItem('gaza_admin_pin') || '';
   let isAdminAuthenticated = false;
   let selectedPayMethod = 'Jawwal Pay';
+  let pendingVerifyPhone = '';
 
   function toEnglishDigits(str) {
     return String(str || '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
@@ -741,8 +759,8 @@
     renderListings();
   }
 
-  /* ===== نشر الإعلان وتوليد رمز سري تلقائي وإرساله عبر واتساب ===== */
-  async function submitListing() {
+  /* ===== الخطوة 1: حفظ الإعلان مخفياً وإرسال طلب رمز التفعيل عبر واتساب ===== */
+  async function submitListingForOtp() {
     const title = document.getElementById('fTitle').value.trim();
     const category = document.getElementById('fCat').value;
     const area = document.getElementById('fArea').value;
@@ -754,12 +772,12 @@
     if (!details) return alert('يرجى كتابة تفاصيل الخدمة والعنوان.');
     if (!normalizedPhone) return alert('رقم الجوال غير صحيح! يجب أن يبدأ بـ 059 أو 056 (10 أرقام) أو بمقدمة الواتساب +970 / +972.');
 
-    // توليد رمز سري تلقائي من 6 أرقام خاص بالإعلان
-    const autoOwnerPin = String(Math.floor(100000 + Math.random() * 900000));
+    // توليد رمز سري من 6 أرقام لا يظهر على الشاشة أبداً
+    const secretOtpPin = String(Math.floor(100000 + Math.random() * 900000));
 
     const btn = document.getElementById('saveBtn');
     btn.disabled = true;
-    btn.textContent = 'جاري نشر الإعلان...';
+    btn.textContent = 'جاري تجهيز طلب التوثيق...';
 
     const { error } = await db.from('listings').insert([{
       title,
@@ -769,35 +787,66 @@
       work_hours: workHours,
       whatsapp: normalizedPhone,
       is_featured: false,
-      is_verified: true,
-      owner_pin: autoOwnerPin,
+      is_verified: false,
+      is_active: false, // مخفي تماماً حتى يدخل العميل الرمز الذي يصله على واتساب
+      owner_pin: secretOtpPin,
       payment_status: 'free'
     }]);
 
     btn.disabled = false;
-    btn.textContent = '✅ نشر الإعلان وإرسال الرمز السري عبر واتساب';
+    btn.textContent = '📲 التالي: طلب رمز التفعيل عبر واتساب';
 
     if (error) {
-      alert('تعذر النشر بسبب قاعدة البيانات: ' + error.message);
+      alert('تعذر تسجيل الطلب: ' + error.message);
       return;
     }
 
-    alert('تم نشر إعلانك بنجاح!\nسيتم فتح واتساب الآن لإرسال بيانات إعلانك والرمز السري الخاص بك (' + autoOwnerPin + ') للاحتفاظ به.');
+    pendingVerifyPhone = normalizedPhone;
+    document.getElementById('pendingPhoneDisplay').textContent = normalizedPhone;
+    const waText = encodeURIComponent(`مرحباً دليل خدمات غزة، أرغب بتفعيل إعلاني "${title}" وتأكيد ملكية رقمي (${normalizedPhone}).`);
+    document.getElementById('waRequestCodeLink').href = `https://wa.me/970595571070?text=${waText}`;
 
-    const verifyMsg = encodeURIComponent(
-      `✅ تم نشر وتوثيق إعلانك في دليل خدمات غزة:\n` +
-      `• الخدمة: ${title}\n` +
-      `• رقم الجوال: ${normalizedPhone}\n` +
-      `• الرمز السري لإدارة إعلانك: ${autoOwnerPin}\n` +
-      `(احتفظ بهذه الرسالة لتتمكن من تعديل أو حذف إعلانك من قسم "إعلاناتي")`
-    );
-    window.open(`https://wa.me/970595571070?text=${verifyMsg}`, '_blank');
+    document.getElementById('addStep1Form').style.display = 'none';
+    document.getElementById('addStep2Verify').style.display = 'block';
+    await loadListings();
+  }
+
+  /* ===== الخطوة 2: إدخال الرمز الذي وصل للعميل على واتساب لتفعيل الإعلان ===== */
+  async function confirmOtpAndPublish() {
+    const enteredPin = toEnglishDigits(document.getElementById('verifyOtpInput').value.trim());
+    if (enteredPin.length < 4) return alert('يرجى إدخال الرمز المكون من 6 أرقام الذي وصلك على واتساب.');
+
+    const btn = document.getElementById('confirmOtpBtn');
+    btn.disabled = true;
+    btn.textContent = 'جاري التحقق من الرمز...';
+
+    const { data: isOk, error } = await db.rpc('verify_and_activate_listing', {
+      p_phone: pendingVerifyPhone,
+      p_pin: enteredPin
+    });
+
+    btn.disabled = false;
+    btn.textContent = '✅ تفعيل ونشر الإعلان الآن';
+
+    if (error || !isOk) {
+      alert('❌ الرمز المدخل غير صحيح! تأكد من إرسال رسالة الواتساب واستلام الرمز المكون من 6 أرقام.');
+      return;
+    }
+
+    alert('🎉 تم تأكيد رقمك ونشر إعلانك بنجاح!\nاحتفظ بهذا الرمز السري (' + enteredPin + ') لتتمكن من تعديل أو حذف إعلانك في أي وقت من قسم "إعلاناتي".');
 
     document.getElementById('fTitle').value = '';
     document.getElementById('fDetails').value = '';
     document.getElementById('fWa').value = '';
+    document.getElementById('verifyOtpInput').value = '';
+    cancelOtpStep();
     await loadListings();
     switchPage('home');
+  }
+
+  function cancelOtpStep() {
+    document.getElementById('addStep2Verify').style.display = 'none';
+    document.getElementById('addStep1Form').style.display = 'block';
   }
 
   /* ===== إدارة إعلانات المستخدم ===== */
@@ -900,6 +949,7 @@
       whatsapp: normalizedPhone,
       is_featured: false,
       is_verified: true,
+      is_active: true,
       owner_pin: autoOwnerPin,
       payment_status: 'pending_jpay',
       payment_method: selectedPayMethod,
@@ -911,12 +961,12 @@
     btn.disabled = false; btn.textContent = '✅ تأكيد التحويل وإرسال الإعلان للتثبيت';
     if (error) return alert('حدث خطأ أثناء إرسال الطلب: ' + error.message);
 
-    alert('تم استلام طلب التحويل عبر (' + selectedPayMethod + ') بنجاح!\nرمزك السري لإدارة إعلانك هو: ' + autoOwnerPin + '\nسيظهر إعلانك في الشريط الذهبي فور مطابقة الحوالة.');
+    alert('تم استلام طلب التحويل عبر (' + selectedPayMethod + ') بنجاح! سيظهر إعلانك في الشريط الذهبي فور مطابقة الحوالة.');
     await loadListings();
     switchPage('home');
   }
 
-  /* ===== عرض الإعلانات ===== */
+  /* ===== عرض الإعلانات (المفعّلة فقط) ===== */
   async function loadListings() {
     const { data, error } = await db.from('listings').select('*').order('created_at', { ascending: false });
     if (error) {
@@ -977,6 +1027,30 @@
     const q = document.getElementById('searchInput').value.trim().toLowerCase();
     const area = document.getElementById('areaFilter').value;
 
+    // 1. عرض الطلبات المعلقة بانتظار إرسال كود الواتساب في لوحة الإدارة فقط
+    const pendingOtpBox = document.getElementById('pendingOtpBox');
+    const unverifiedItems = allListings.filter(i => i.is_active === false);
+    if (unverifiedItems.length) {
+      pendingOtpBox.innerHTML = `<span class="admin-section-title" style="color:#34d399;">📲 إعلانات بانتظار إرسال كود التفعيل للعميل على واتساب (${unverifiedItems.length}):</span>` +
+        unverifiedItems.map(u => {
+          const waNum = formatWa(u.whatsapp);
+          const sendPinMsg = encodeURIComponent(`مرحباً بك في دليل خدمات غزة 🇵🇸\nرمز تفعيل وإدارة إعلانك "${u.title}" هو:\n*${u.owner_pin}*\n(أدخل هذا الرمز في الموقع ليظهر إعلانك فوراً، واحتفظ به لتعديل إعلانك لاحقاً)`);
+          return `
+            <div class="pending-item">
+              <div><strong>${escapeHTML(u.title)}</strong> — جوال: <strong dir="ltr">${escapeHTML(u.whatsapp)}</strong></div>
+              <div>الرمز السري للعميل: <strong style="color:#fde68a; font-size:1rem;">${escapeHTML(u.owner_pin)}</strong></div>
+              <div style="display:flex; gap:6px; margin-top:6px;">
+                <a href="https://wa.me/${waNum}?text=${sendPinMsg}" target="_blank" class="btn-sm" style="background:#16a34a; color:#fff; text-align:center; text-decoration:none;">📤 إرسال الرمز للعميل واتساب</a>
+                <button type="button" class="btn-sm btn-del" onclick="deleteListing('${u.id}')">🗑️ رفض/حذف</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+    } else {
+      pendingOtpBox.innerHTML = '<span style="font-size:0.82rem; color:#9ca3af;">لا توجد إعلانات بانتظار كود التفعيل حالياً.</span>';
+    }
+
+    // 2. طلبات الدفع المعلقة
     const pendingBox = document.getElementById('pendingPaymentsBox');
     const pendingItems = allListings.filter(i => i.payment_status === 'pending_jpay');
     if (pendingItems.length) {
@@ -992,12 +1066,15 @@
       pendingBox.innerHTML = '<span style="font-size:0.82rem; color:#9ca3af;">لا توجد طلبات تحويل معلقة حالياً.</span>';
     }
 
-    const featured = allListings.filter(i => i.is_featured);
+    // 3. عرض الإعلانات المفعلة فقط للجمهور
+    const activeListings = allListings.filter(i => i.is_active !== false);
+
+    const featured = activeListings.filter(i => i.is_featured);
     document.getElementById('featured-list').innerHTML = featured.length
       ? featured.map(createCardHTML).join('')
       : '<div class="empty">☆ لا توجد إعلانات مميزة حالياً — احجز مكانك بـ 1 شيكل/يوم!</div>';
 
-    const filtered = allListings.filter(i => {
+    const filtered = activeListings.filter(i => {
       const matchQ = !q || i.title.toLowerCase().includes(q) || i.details.toLowerCase().includes(q);
       const matchA = !area || i.area === area;
       const matchC = !selectedCat || i.category === selectedCat;
