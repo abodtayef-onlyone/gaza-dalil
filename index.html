@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>دليل خدمات غزة | خدمات موثقة وإعلانات حية</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
@@ -35,15 +35,25 @@
     }
 
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    html, body {
+    html {
       margin: 0;
       padding: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      background: var(--bg);
+    }
+    body {
+      margin: 0;
+      padding: 0 0 20px 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
       background: var(--bg);
       color: var(--text);
       overscroll-behavior-y: none;
       transition: background 0.25s, color 0.25s;
     }
-    body { padding-bottom: 16px; }
 
     /* ===== شاشة الترحيب الافتتاحية ===== */
     .welcome-screen {
@@ -99,7 +109,7 @@
     }
 
     /* ===== الهيدر والساعة وشريط الأخبار المتحرك ===== */
-    header { background: var(--primary); color: #fff; padding: 10px 14px 0; text-align: center; position: sticky; top: 0; z-index: 30; box-shadow: 0 2px 8px rgba(0,0,0,0.2); }
+    header { background: var(--primary); color: #fff; padding: 10px 14px 0; text-align: center; position: sticky; top: 0; z-index: 30; box-shadow: 0 2px 8px rgba(0,0,0,0.2); width: 100%; }
     .header-top { display: flex; justify-content: space-between; align-items: center; max-width: 720px; margin: 0 auto 6px; gap: 6px; }
     header h1 { margin: 0; font-size: 1.12rem; text-align: right; white-space: nowrap; user-select: none; cursor: default; }
     .header-tools { display: flex; align-items: center; gap: 6px; }
@@ -193,7 +203,7 @@
     .nav-tab.active { background: var(--bg); color: var(--primary); }
     body.dark-mode .nav-tab.active { color: #34d399; }
 
-    .container { max-width: 720px; margin: 0 auto; padding: 14px; }
+    .container { width: 100%; max-width: 720px; margin: 0 auto; padding: 14px; }
     .page-view { display: none; }
     .page-view.active { display: block; }
 
@@ -297,10 +307,10 @@
 
     /* الشريط الذهبي */
     .featured-box { background: var(--gold-bg); border: 2px solid var(--gold-border); border-radius: 12px; padding: 14px; margin-bottom: 16px; }
-    .featured-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-    .featured-header h2 { margin: 0; font-size: 1.05rem; color: #d97706; }
+    .featured-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 6px; }
+    .featured-header h2 { margin: 0; font-size: 1rem; color: #d97706; }
     body.dark-mode .featured-header h2 { color: #fbbf24; }
-    .btn-gold { background: var(--gold); color: #fff; border: none; padding: 7px 12px; border-radius: 8px; font-weight: bold; font-size: 0.85rem; cursor: pointer; }
+    .btn-gold { background: var(--gold); color: #fff; border: none; padding: 7px 10px; border-radius: 8px; font-weight: bold; font-size: 0.82rem; cursor: pointer; white-space: nowrap; }
 
     /* البحث والفلترة */
     .controls { background: var(--card); padding: 12px; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); margin-bottom: 14px; }
@@ -316,10 +326,10 @@
     .btn-refresh { background: var(--primary); color: #fff; border: none; padding: 7px 12px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 0.84rem; display: inline-flex; align-items: center; gap: 4px; transition: transform 0.2s; }
     .btn-refresh:active { transform: scale(0.95); }
 
-    .card { background: var(--card); border-radius: 12px; padding: 14px; margin-bottom: 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border-right: 4px solid var(--primary); }
+    .card { background: var(--card); border-radius: 12px; padding: 14px; margin-bottom: 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border-right: 4px solid var(--primary); word-wrap: break-word; }
     .card.is-featured { border-right-color: var(--gold); }
     .card-title { font-weight: bold; font-size: 1.05rem; margin: 0 0 6px; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-    .verified-tag { background: #dcfce7; color: #15803d; font-size: 0.72rem; padding: 2px 7px; border-radius: 12px; font-weight: bold; white-space: nowrap; }
+    .verified-tag { background: #dcfce7; color: #15803d; font-size: 0.72rem; padding: 2px 7px; border-radius: 12px; font-weight: bold; white-space: nowrap; flex-shrink: 0; }
     .badges { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
     .badge { background: var(--badge-bg); color: var(--badge-text); padding: 3px 8px; border-radius: 6px; font-size: 0.78rem; }
     .badge-area { background: #dcfce7; color: #166534; }
