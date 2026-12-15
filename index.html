@@ -225,10 +225,13 @@
     .cat-btn { background: var(--badge-bg); color: var(--badge-text); border: 1px solid var(--border); padding: 6px 12px; border-radius: 20px; font-size: 0.85rem; white-space: nowrap; cursor: pointer; }
     .cat-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); font-weight: bold; }
 
-    /* البطاقات */
+    /* البطاقات والأزرار المصغرة */
     .section-title { display: flex; justify-content: space-between; align-items: center; margin: 12px 0; }
     .section-title h3 { margin: 0; font-size: 1.05rem; }
-    .btn-add { background: var(--primary); color: #fff; border: none; padding: 8px 14px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 0.9rem; }
+    .btn-add { background: var(--primary); color: #fff; border: none; padding: 8px 14px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 0.88rem; display: inline-flex; align-items: center; gap: 5px; }
+    .btn-refresh { background: var(--primary); color: #fff; border: none; padding: 7px 12px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 0.84rem; display: inline-flex; align-items: center; gap: 4px; transition: transform 0.2s; }
+    .btn-refresh:active { transform: scale(0.95); }
+
     .card { background: var(--card); border-radius: 12px; padding: 14px; margin-bottom: 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border-right: 4px solid var(--primary); }
     .card.is-featured { border-right-color: var(--gold); }
     .card-title { font-weight: bold; font-size: 1.05rem; margin: 0 0 6px; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
@@ -237,8 +240,49 @@
     .badge { background: var(--badge-bg); color: var(--badge-text); padding: 3px 8px; border-radius: 6px; font-size: 0.78rem; }
     .badge-area { background: #dcfce7; color: #166534; }
     .badge-time { background: #e0f2fe; color: #0369a1; font-weight: 600; }
-    .card-details { margin: 0 0 12px; font-size: 0.92rem; line-height: 1.5; color: var(--text); opacity: 0.92; white-space: pre-line; }
-    .btn-wa { display: block; text-align: center; background: #16a34a; color: #fff; text-decoration: none; padding: 9px; border-radius: 8px; font-weight: bold; font-size: 0.92rem; }
+    .card-details { margin: 0 0 10px; font-size: 0.92rem; line-height: 1.5; color: var(--text); opacity: 0.92; white-space: pre-line; }
+
+    .card-footer-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .btn-wa {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      background: #16a34a;
+      color: #fff;
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-weight: bold;
+      font-size: 0.8rem;
+      white-space: nowrap;
+    }
+    .btn-report {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 5px 9px;
+      border-radius: 7px;
+      font-size: 0.76rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-report:hover {
+      color: #dc2626;
+      border-color: #fca5a5;
+      background: #fef2f2;
+    }
+    body.dark-mode .btn-report:hover {
+      background: #450a0a;
+      color: #fca5a5;
+    }
+
     .btn-tg { display: block; text-align: center; background: #229ED9; color: #fff; text-decoration: none; padding: 11px; border-radius: 8px; font-weight: bold; font-size: 0.95rem; }
 
     /* النماذج */
@@ -389,6 +433,9 @@
   <div class="admin-panel" id="adminPanel">
     <h3>👑 لوحة تحكم المدير</h3>
 
+    <!-- قسم البلاغات الواردة من الزوار -->
+    <div class="admin-section" id="adminReportsBox"></div>
+
     <!-- إعلانات جديدة بانتظار التفعيل -->
     <div class="admin-section" id="pendingOtpBox"></div>
 
@@ -474,7 +521,7 @@
 
     <div class="section-title">
       <h3 id="listCount">أحدث الإعلانات</h3>
-      <button class="btn-add" onclick="switchPage('add')">+ أضف إعلان مجاني</button>
+      <button type="button" class="btn-refresh" id="refreshBtn" onclick="manualRefreshPage()">🔄 تحديث الصفحة</button>
     </div>
     <div id="regular-list"><div class="empty">جاري تحميل الإعلانات...</div></div>
   </div>
@@ -517,7 +564,7 @@
       <input type="tel" id="fWa" dir="ltr" placeholder="0595571070 أو +970595571070" style="text-align:right;" />
       <div class="hint-text">يجب أن يكون الرقم مسجلاً في تيليجرام على هاتفك لاستلام رمز التفعيل الفوري.</div>
 
-      <button type="button" class="btn-add" style="width:100%; padding:13px; font-size:1rem;" id="saveBtn" onclick="submitListingForOtp()">✈️ التالي: استلام رمز التفعيل عبر تيليجرام</button>
+      <button type="button" class="btn-add" style="width:100%; justify-content:center; padding:13px; font-size:1rem;" id="saveBtn" onclick="submitListingForOtp()">✈️ التالي: استلام رمز التفعيل عبر تيليجرام</button>
     </div>
 
     <div class="otp-verify-card" id="addStep2Verify" style="display:none;">
@@ -533,7 +580,7 @@
       <label>أدخل الرمز الذي وصلك من البوت (6 أرقام):</label>
       <input type="number" id="verifyOtpInput" placeholder="اكتب الرمز المكون من 6 أرقام هنا..." />
 
-      <button type="button" class="btn-add" style="width:100%; padding:12px; font-size:1rem; margin-bottom:8px;" id="confirmOtpBtn" onclick="confirmOtpAndPublish()">✅ تفعيل ونشر الإعلان الآن</button>
+      <button type="button" class="btn-add" style="width:100%; justify-content:center; padding:12px; font-size:1rem; margin-bottom:8px;" id="confirmOtpBtn" onclick="confirmOtpAndPublish()">✅ تفعيل ونشر الإعلان الآن</button>
       <button type="button" style="width:100%; background:transparent; border:1px solid currentColor; color:inherit; padding:8px; border-radius:8px; cursor:pointer;" onclick="cancelOtpStep()">تعديل البيانات أو رقم الجوال</button>
     </div>
   </div>
@@ -547,7 +594,7 @@
       <input type="tel" id="myPhoneInput" dir="ltr" style="text-align:right;" placeholder="0595571070 أو +970595571070" />
       <label>الرمز السري للإعلان (6 أرقام)</label>
       <input type="password" id="myPinInput" placeholder="أدخل الرمز السري..." />
-      <button type="button" class="btn-add" style="width:100%; padding:11px;" onclick="searchMyAds()">🔍 عرض إعلاناتي</button>
+      <button type="button" class="btn-add" style="width:100%; justify-content:center; padding:11px;" onclick="searchMyAds()">🔍 عرض إعلاناتي</button>
     </div>
     <div id="myAdsResults"></div>
   </div>
@@ -618,7 +665,7 @@
 
       <button type="button" class="btn-gold" style="width:100%; padding:13px; font-size:1rem; margin-bottom:10px;" id="vipSubmitBtn" onclick="submitVipPayment()">✅ تأكيد التحويل وإرسال الإعلان للتثبيت</button>
 
-      <a class="btn-wa" style="background:#374151;" href="https://wa.me/970595571070?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%AD%D9%88%D9%91%D9%84%D8%AA%20%D9%84%D8%AA%D8%AB%D8%A8%D9%8A%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20%D9%85%D9%85%D9%8A%D8%B2%20%D9%88%D9%88%D8%A7%D8%AC%D9%87%D8%AA%20%D8%AE%D9%84%D9%84%D8%A7%D9%8B%20/%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%AA%D9%81%D8%B9%D9%8A%D9%84" target="_blank">🛠️ واجهت خللاً في التحويل؟ تواصل مع الإدارة مباشرة</a>
+      <a class="btn-wa" style="display:block; text-align:center; padding:10px; background:#374151;" href="https://wa.me/970595571070?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%AD%D9%88%D9%91%D9%84%D8%AA%20%D9%84%D8%AA%D8%AB%D8%A8%D9%8A%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20%D9%85%D9%85%D9%8A%D8%B2%20%D9%88%D9%88%D8%A7%D8%AC%D9%87%D8%AA%20%D8%AE%D9%84%D9%84%D8%A7%D9%8B%20/%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%AA%D9%81%D8%B9%D9%8A%D9%84" target="_blank">🛠️ واجهت خللاً في التحويل؟ تواصل مع الإدارة مباشرة</a>
     </div>
   </div>
 </div>
@@ -641,6 +688,7 @@
 
   let allListings = [];
   let allCategories = [];
+  let allReports = [];
   let selectedCat = '';
   let adminPin = localStorage.getItem('gaza_admin_pin') || '';
   let isAdminAuthenticated = false;
@@ -649,6 +697,17 @@
 
   function toEnglishDigits(str) {
     return String(str || '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+  }
+
+  /* ===== تحديث البيانات يدوياً ===== */
+  async function manualRefreshPage() {
+    const btn = document.getElementById('refreshBtn');
+    btn.disabled = true;
+    btn.textContent = '⏳ جاري التحديث...';
+    await Promise.all([loadAppSettings(), loadCategories(), loadListings(), loadReports()]);
+    btn.disabled = false;
+    btn.textContent = '✅ تم التحديث';
+    setTimeout(() => { btn.textContent = '🔄 تحديث الصفحة'; }, 1200);
   }
 
   /* ===== الوضع الليلي / النهاري ===== */
@@ -711,7 +770,6 @@
     document.getElementById('adminTickerInput').value = tickerVal;
   }
 
-  /* ضغط الصورة المرفوعة من الجهاز تلقائياً لتعمل بسرعة */
   function handleWelcomeImageUpload(event) {
     const file = event.target.files[0];
     if (!file) return;
@@ -820,6 +878,7 @@
       btn.style.background = '#b45309';
       btn.style.color = '#fff';
       panel.classList.add('visible');
+      loadReports();
     } else {
       btn.textContent = '🔒 الإدارة';
       btn.style.background = '#374151';
@@ -850,6 +909,70 @@
     } else {
       alert('الرمز السري غير صحيح!');
     }
+  }
+
+  /* ===== نظام البلاغات ===== */
+  async function reportListing(id, title, phone) {
+    const reason = prompt(`🚨 الإبلاغ عن إعلان: "${title}"\n\nاكتب سبب البلاغ (مثال: رقم خاطئ، خدمة مغلقة، إعلان وهمي...):`);
+    if (reason === null) return;
+    if (!reason.trim()) return alert('يرجى كتابة سبب البلاغ قبل الإرسال.');
+
+    const { error } = await db.from('reports').insert([{
+      listing_id: id,
+      listing_title: title,
+      listing_phone: phone,
+      reason: reason.trim()
+    }]);
+
+    if (error) {
+      alert('تعذر إرسال البلاغ حالياً: ' + error.message);
+    } else {
+      alert('✅ تم استلام بلاغك بنجاح! ستقوم الإدارة بمراجعته فوراً.');
+      if (isAdminAuthenticated) loadReports();
+    }
+  }
+
+  async function loadReports() {
+    const { data, error } = await db.from('reports').select('*').order('created_at', { ascending: false });
+    if (!error && data) {
+      allReports = data;
+      renderReportsBox();
+    }
+  }
+
+  function renderReportsBox() {
+    const box = document.getElementById('adminReportsBox');
+    if (!box) return;
+    if (allReports.length) {
+      box.innerHTML = `<span class="admin-section-title" style="color:#f87171;">🚨 بلاغات الزوار (${allReports.length}):</span>` +
+        allReports.map(r => `
+          <div class="pending-item">
+            <div><strong>الإعلان:</strong> ${escapeHTML(r.listing_title)} — <span dir="ltr">${escapeHTML(r.listing_phone)}</span></div>
+            <div style="color:#fca5a5; margin:4px 0;"><strong>سبب البلاغ:</strong> ${escapeHTML(r.reason)}</div>
+            <div style="display:flex; gap:6px; margin-top:6px;">
+              ${r.listing_id ? `<button type="button" class="btn-sm btn-del" onclick="deleteReportedListing('${r.listing_id}', '${r.id}')">🗑️ حذف الإعلان المخالف</button>` : ''}
+              <button type="button" class="btn-sm" style="background:#374151; color:#fff;" onclick="dismissReport('${r.id}')">✔️ تجاهل / حذف البلاغ</button>
+            </div>
+          </div>
+        `).join('');
+    } else {
+      box.innerHTML = '<span style="font-size:0.82rem; color:#9ca3af;">✅ لا توجد بلاغات من الزوار حالياً.</span>';
+    }
+  }
+
+  async function dismissReport(reportId) {
+    const { error } = await db.rpc('admin_delete_report', { report_id: reportId, pin: adminPin });
+    if (error) return alert('تعذر حذف البلاغ.');
+    await loadReports();
+  }
+
+  async function deleteReportedListing(listingId, reportId) {
+    if (!confirm('هل تريد حذف الإعلان المبلغ عنه نهائياً؟')) return;
+    await db.rpc('admin_delete_listing', { row_id: listingId, pin: adminPin });
+    await db.rpc('admin_delete_report', { report_id: reportId, pin: adminPin });
+    alert('تم حذف الإعلان وإغلاق البلاغ.');
+    await loadListings();
+    await loadReports();
   }
 
   function toggleCustomHours(prefix) {
@@ -1188,6 +1311,9 @@
     const msg = encodeURIComponent(`مرحباً، رأيت إعلانك "${item.title}" في دليل خدمات غزة`);
     const hoursBadge = (item.work_hours && item.work_hours !== 'غير محدد')
       ? `<span class="badge badge-time">⏰ ${escapeHTML(item.work_hours)}</span>` : '';
+    const safeTitle = escapeHTML(item.title).replace(/'/g, "\\'");
+    const safePhone = escapeHTML(item.whatsapp).replace(/'/g, "\\'");
+
     return `
       <div class="card ${item.is_featured ? 'is-featured' : ''}">
         <div class="card-title">
@@ -1200,7 +1326,10 @@
           ${hoursBadge}
         </div>
         <p class="card-details">${escapeHTML(item.details)}</p>
-        <a class="btn-wa" href="https://wa.me/${waNum}?text=${msg}" target="_blank">تواصل عبر واتساب (${escapeHTML(item.whatsapp)})</a>
+        <div class="card-footer-actions">
+          <a class="btn-wa" href="https://wa.me/${waNum}?text=${msg}" target="_blank">💬 واتساب (${escapeHTML(item.whatsapp)})</a>
+          <button type="button" class="btn-report" onclick="reportListing('${item.id}', '${safeTitle}', '${safePhone}')">🚨 إبلاغ</button>
+        </div>
         ${isAdminAuthenticated ? `
           <div class="admin-actions">
             <button type="button" class="btn-sm btn-feat-toggle" onclick="toggleFeatured('${item.id}')">
