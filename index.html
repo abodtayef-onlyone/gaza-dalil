@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>دليل خدمات غزة | خدمات موثقة وإعلانات حية</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
@@ -35,8 +35,8 @@
     }
 
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    html { background: #111827; height: 100%; }
-    body { margin: 0; background: var(--bg); color: var(--text); min-height: 100dvh; padding-bottom: 85px; transition: background 0.25s, color 0.25s; }
+    html { background: var(--bg); height: 100%; overscroll-behavior: none; }
+    body { margin: 0; background: var(--bg); color: var(--text); min-height: 100%; padding-bottom: 70px; overscroll-behavior: none; transition: background 0.25s, color 0.25s; }
 
     /* ===== شاشة الترحيب الافتتاحية ===== */
     .welcome-screen {
@@ -64,13 +64,19 @@
       box-shadow: 0 12px 30px rgba(0,0,0,0.3);
     }
     .welcome-card h1 { margin: 0 0 6px; font-size: 1.55rem; color: #fde68a; }
-    .welcome-card p { margin: 0 0 14px; font-size: 0.92rem; line-height: 1.6; color: #e5e7eb; }
+    .welcome-card p { margin: 0 0 14px; font-size: 0.92rem; line-height: 1.6; color: #e5e7eb; white-space: pre-line; }
     .gaza-art-box {
       border-radius: 14px;
       overflow: hidden;
       border: 2px solid #fde68a;
       margin: 12px 0 16px;
       box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+    }
+    .gaza-art-box img {
+      width: 100%;
+      max-height: 220px;
+      object-fit: cover;
+      display: block;
     }
     .btn-next-welcome {
       width: 100%;
@@ -85,10 +91,10 @@
       box-shadow: 0 4px 14px rgba(245, 158, 11, 0.45);
     }
 
-    /* ===== الهيدر والساعة وزر الوضع الليلي ===== */
-    header { background: var(--primary); color: #fff; padding: 12px 14px 0; text-align: center; position: sticky; top: 0; z-index: 30; box-shadow: 0 2px 8px rgba(0,0,0,0.2); }
+    /* ===== الهيدر والساعة وشريط الأخبار المتحرك ===== */
+    header { background: var(--primary); color: #fff; padding: 10px 14px 0; text-align: center; position: sticky; top: 0; z-index: 30; box-shadow: 0 2px 8px rgba(0,0,0,0.2); }
     .header-top { display: flex; justify-content: space-between; align-items: center; max-width: 720px; margin: 0 auto 6px; gap: 6px; }
-    header h1 { margin: 0; font-size: 1.15rem; text-align: right; }
+    header h1 { margin: 0; font-size: 1.12rem; text-align: right; white-space: nowrap; }
     .header-tools { display: flex; align-items: center; gap: 6px; }
     .dark-toggle-btn {
       background: rgba(0, 0, 0, 0.28);
@@ -101,18 +107,81 @@
       cursor: pointer;
       white-space: nowrap;
     }
+
+    /* صف شريط الأخبار بجانب الساعة */
+    .status-clock-row {
+      display: flex;
+      align-items: stretch;
+      gap: 6px;
+      max-width: 720px;
+      margin: 0 auto 8px;
+    }
+    .news-ticker-box {
+      flex: 1;
+      min-width: 0;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 10px;
+      padding: 4px 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow: hidden;
+    }
+    .ticker-badge {
+      background: #dc2626;
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: bold;
+      padding: 2px 7px;
+      border-radius: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      animation: pulseBadge 2s infinite;
+    }
+    @keyframes pulseBadge {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.75; }
+    }
+    .ticker-marquee {
+      flex: 1;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+    }
+    .ticker-marquee span {
+      display: inline-block;
+      direction: rtl;
+      padding-left: 100%;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #fef08a;
+      animation: aljazeeraScroll 18s linear infinite;
+    }
+    .news-ticker-box:hover .ticker-marquee span {
+      animation-play-state: paused;
+    }
+    @keyframes aljazeeraScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
     .live-clock {
-      background: rgba(0, 0, 0, 0.25);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       padding: 4px 9px;
       border-radius: 10px;
-      font-size: 0.74rem;
-      line-height: 1.3;
+      font-size: 0.72rem;
+      line-height: 1.25;
       text-align: left;
       white-space: nowrap;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
     }
-    .live-clock strong { color: #fde68a; display: block; font-size: 0.82rem; direction: ltr; }
-    header p { margin: 0 0 10px; font-size: 0.78rem; opacity: 0.9; text-align: right; max-width: 720px; margin-inline: auto; }
+    .live-clock strong { color: #fde68a; display: block; font-size: 0.8rem; direction: ltr; }
+
     .nav-tabs { display: flex; gap: 4px; max-width: 720px; margin: 0 auto; overflow-x: auto; }
     .nav-tab { flex: 1; background: rgba(255,255,255,0.14); color: #fff; border: none; padding: 10px 6px; border-radius: 10px 10px 0 0; font-size: 0.82rem; font-weight: bold; cursor: pointer; white-space: nowrap; }
     .nav-tab.active { background: var(--bg); color: var(--primary); }
@@ -131,6 +200,9 @@
     .admin-row { display: flex; gap: 8px; align-items: center; }
     .admin-row input { flex: 1; padding: 8px 10px; border-radius: 8px; border: none; font-size: 0.88rem; margin-bottom: 0; background: #fff; color: #111827; }
     .admin-row button { background: #f59e0b; color: #111827; border: none; padding: 9px 12px; border-radius: 8px; font-weight: bold; cursor: pointer; white-space: nowrap; font-size: 0.84rem; }
+    .admin-field { width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid #4b5563; font-size: 0.88rem; margin-bottom: 8px; background: #fff; color: #111827; }
+    .admin-btn-save { background: #10b981; color: #fff; border: none; padding: 9px 14px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 0.85rem; }
+    .admin-btn-reset { background: #4b5563; color: #fff; border: none; padding: 9px 12px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 0.82rem; }
     .color-swatches { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 6px; }
     .swatch-btn { width: 32px; height: 32px; border-radius: 50%; border: 2px solid #fff; cursor: pointer; }
     .admin-cat-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
@@ -220,7 +292,7 @@
     .btn-edit { background: #dbeafe; color: #1e40af; }
     .btn-del { background: #fee2e2; color: #b91c1c; }
 
-    .bottom-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #111827; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); display: flex; gap: 10px; z-index: 30; border-top: 1px solid #374151; }
+    .bottom-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #111827; padding: 10px 14px; display: flex; gap: 10px; z-index: 30; border-top: 1px solid #374151; }
     .bottom-bar a { flex: 1; background: #16a34a; color: #fff; text-align: center; padding: 11px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 0.9rem; }
     .bottom-bar button { background: #374151; color: #d1d5db; border: none; padding: 0 14px; border-radius: 8px; font-size: 0.82rem; cursor: pointer; }
     .empty { text-align: center; color: var(--muted); padding: 18px; font-size: 0.9rem; }
@@ -231,10 +303,10 @@
 <!-- ==================== شاشة الترحيب الافتتاحية ==================== -->
 <div class="welcome-screen" id="welcomeScreen">
   <div class="welcome-card">
-    <h1>أهلاً بك في دليل خدمات غزة 🇵🇸</h1>
-    <p>منصتك الشاملة للوصول السريع إلى نقاط الشحن، الإنترنت، المواد الغذائية، الصيدليات، والخدمات الحية في جميع محافظات قطاع غزة.</p>
+    <h1 id="welcomeTitleDisplay">أهلاً بك في دليل خدمات غزة 🇵🇸</h1>
+    <p id="welcomeTextDisplay">منصتك الشاملة للوصول السريع إلى نقاط الشحن، الإنترنت، المواد الغذائية، الصيدليات، والخدمات الحية في جميع محافظات قطاع غزة.</p>
 
-    <div class="gaza-art-box">
+    <div class="gaza-art-box" id="welcomeMediaContainer">
       <svg viewBox="0 0 400 220" width="100%" height="205" xmlns="http://www.w3.org/2000/svg" style="display:block;">
         <defs>
           <linearGradient id="gazaSunset" x1="0" y1="0" x2="0" y2="1">
@@ -287,13 +359,23 @@
     <h1>دليل خدمات غزة 🇵🇸</h1>
     <div class="header-tools">
       <button type="button" class="dark-toggle-btn" id="darkToggleBtn" onclick="toggleDarkMode()">🌙 ليلي</button>
-      <div class="live-clock">
-        <strong id="clockTime">--:--:--</strong>
-        <span id="clockDate">جاري ضبط الوقت...</span>
-      </div>
     </div>
   </div>
-  <p>منصة خدمات موثقة وإعلانات حية لأهلنا في قطاع غزة</p>
+
+  <!-- شريط الأخبار / الحالة المتحرك بجانب الساعة -->
+  <div class="status-clock-row">
+    <div class="news-ticker-box" title="آخر التعليمات والتحديثات">
+      <span class="ticker-badge">📢 تنويه</span>
+      <div class="ticker-marquee">
+        <span id="liveTickerText">أهلاً بكم في دليل خدمات غزة — أضف خدمتك مجاناً ووثّق رقمك فوراً عبر تيليجرام 🇵🇸</span>
+      </div>
+    </div>
+    <div class="live-clock">
+      <strong id="clockTime">--:--:--</strong>
+      <span id="clockDate">جاري ضبط الوقت...</span>
+    </div>
+  </div>
+
   <div class="nav-tabs">
     <button class="nav-tab active" id="tab-home" onclick="switchPage('home')">🏠 الدليل</button>
     <button class="nav-tab" id="tab-add" onclick="switchPage('add')">➕ أضف إعلان</button>
@@ -309,6 +391,30 @@
 
     <!-- إعلانات جديدة بانتظار التفعيل -->
     <div class="admin-section" id="pendingOtpBox"></div>
+
+    <!-- التحكم في شريط الأخبار وشاشة الترحيب -->
+    <div class="admin-section">
+      <span class="admin-section-title">📢 شريط الحالة المتحرك + شاشة الترحيب الافتتاحية:</span>
+
+      <label style="color:#fde68a; font-size:0.8rem;">نص شريط الأخبار المتحرك (بجانب الساعة):</label>
+      <input type="text" id="adminTickerInput" class="admin-field" placeholder="مثال: تنويه: الموقع تحت الصيانة اليوم من الساعة 8 حتى 9 مساءً..." />
+
+      <label style="color:#fde68a; font-size:0.8rem;">عنوان شاشة الترحيب (أول ما يفتح الموقع):</label>
+      <input type="text" id="adminWelcomeTitleInput" class="admin-field" placeholder="مثال: أهلاً بك في دليل خدمات غزة 🇵🇸" />
+
+      <label style="color:#fde68a; font-size:0.8rem;">الكلام الترحيبي أسفل العنوان:</label>
+      <textarea id="adminWelcomeTextInput" rows="2" class="admin-field" placeholder="اكتب الرسالة التي تظهر للزائر عند فتح الموقع..."></textarea>
+
+      <label style="color:#fde68a; font-size:0.8rem;">صورة شاشة الترحيب (ارفع صورة من جهازك أو ضع رابطاً):</label>
+      <input type="file" id="adminWelcomeFileInput" accept="image/*" class="admin-field" style="padding:6px;" onchange="handleWelcomeImageUpload(event)" />
+      <input type="text" id="adminWelcomeImgUrlInput" class="admin-field" dir="ltr" placeholder="أو الصق رابط صورة مباشر (https://...)" />
+
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:4px;">
+        <button type="button" class="admin-btn-save" id="saveSiteContentBtn" onclick="saveSiteContent()">💾 حفظ شريط الأخبار والترحيب</button>
+        <button type="button" class="admin-btn-reset" onclick="resetWelcomeImage()">🔄 استعادة رسمة غزة الافتراضية</button>
+        <button type="button" class="admin-btn-reset" onclick="document.getElementById('welcomeScreen').style.display='flex';">👁️ معاينة شاشة الترحيب</button>
+      </div>
+    </div>
 
     <div class="admin-section">
       <span class="admin-section-title">🎨 تغيير لون الموقع الأساسي (يُحفظ لجميع الزوار):</span>
@@ -375,7 +481,6 @@
 
   <!-- ==================== الصفحة 2: إضافة إعلان (توثيق آلي عبر بوت تيليجرام) ==================== -->
   <div class="page-view" id="page-add">
-    <!-- الخطوة 1: نموذج الإعلان -->
     <div class="form-card" id="addStep1Form">
       <h2>➕ نشر خدمة أو إعلان مجاني موثق</h2>
       <p class="sub">لضمان الأمان وعدم انتحال أرقام الآخرين، لن يُنشر إعلانك إلا بعد تأكيد رقمك تلقائياً عبر بوت تيليجرام وإدخال الرمز الذي يصلك.</p>
@@ -415,7 +520,6 @@
       <button type="button" class="btn-add" style="width:100%; padding:13px; font-size:1rem;" id="saveBtn" onclick="submitListingForOtp()">✈️ التالي: استلام رمز التفعيل عبر تيليجرام</button>
     </div>
 
-    <!-- الخطوة 2: إدخال الرمز الذي وصل للعميل من بوت تيليجرام -->
     <div class="otp-verify-card" id="addStep2Verify" style="display:none;">
       <h3 style="margin:0 0 8px;">🔐 بانتظار تأكيد الرقم (<span id="pendingPhoneDisplay" dir="ltr"></span>)</h3>
       <p style="margin:0 0 12px; font-size:0.88rem; line-height:1.5;">
@@ -530,6 +634,11 @@
   const SUPABASE_KEY = 'sb_publishable_QqCIJ4FIrgr29-BKMriE9A_Kg-JbzfP';
   const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
+  const DEFAULT_WELCOME_TITLE = 'أهلاً بك في دليل خدمات غزة 🇵🇸';
+  const DEFAULT_WELCOME_TEXT = 'منصتك الشاملة للوصول السريع إلى نقاط الشحن، الإنترنت، المواد الغذائية، الصيدليات، والخدمات الحية في جميع محافظات قطاع غزة.';
+  const DEFAULT_TICKER_TEXT = 'أهلاً بكم في دليل خدمات غزة — أضف خدمتك مجاناً ووثّق رقمك فوراً عبر تيليجرام 🇵🇸';
+  const DEFAULT_SVG_ART = document.getElementById('welcomeMediaContainer').innerHTML;
+
   let allListings = [];
   let allCategories = [];
   let selectedCat = '';
@@ -580,9 +689,99 @@
     if (picker) picker.value = color;
   }
 
+  function applySiteContent(wTitle, wText, wImg, ticker) {
+    const titleVal = (wTitle && wTitle.trim()) ? wTitle.trim() : DEFAULT_WELCOME_TITLE;
+    const textVal = (wText && wText.trim()) ? wText.trim() : DEFAULT_WELCOME_TEXT;
+    const tickerVal = (ticker && ticker.trim()) ? ticker.trim() : DEFAULT_TICKER_TEXT;
+
+    document.getElementById('welcomeTitleDisplay').textContent = titleVal;
+    document.getElementById('welcomeTextDisplay').textContent = textVal;
+    document.getElementById('liveTickerText').textContent = tickerVal;
+
+    const mediaBox = document.getElementById('welcomeMediaContainer');
+    if (wImg && wImg.trim()) {
+      mediaBox.innerHTML = `<img src="${escapeHTML(wImg.trim())}" alt="شاشة الترحيب" />`;
+    } else {
+      mediaBox.innerHTML = DEFAULT_SVG_ART;
+    }
+
+    document.getElementById('adminWelcomeTitleInput').value = titleVal;
+    document.getElementById('adminWelcomeTextInput').value = textVal;
+    document.getElementById('adminWelcomeImgUrlInput').value = (wImg && wImg.trim()) ? wImg.trim() : '';
+    document.getElementById('adminTickerInput').value = tickerVal;
+  }
+
+  /* ضغط الصورة المرفوعة من الجهاز تلقائياً لتعمل بسرعة */
+  function handleWelcomeImageUpload(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const img = new Image();
+      img.onload = function() {
+        const canvas = document.createElement('canvas');
+        const maxW = 720;
+        const scale = Math.min(1, maxW / img.width);
+        canvas.width = img.width * scale;
+        canvas.height = img.height * scale;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.8);
+        document.getElementById('adminWelcomeImgUrlInput').value = compressedDataUrl;
+        document.getElementById('welcomeMediaContainer').innerHTML = `<img src="${compressedDataUrl}" alt="معاينة الصورة" />`;
+        alert('تم تجهيز الصورة بنجاح! اضغط الآن على زر "💾 حفظ شريط الأخبار والترحيب" لاعتمادها.');
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function resetWelcomeImage() {
+    document.getElementById('adminWelcomeImgUrlInput').value = '';
+    document.getElementById('adminWelcomeFileInput').value = '';
+    document.getElementById('welcomeMediaContainer').innerHTML = DEFAULT_SVG_ART;
+    alert('تمت استعادة رسمة غزة الافتراضية! اضغط على "💾 حفظ شريط الأخبار والترحيب" لتأكيد الحفظ.');
+  }
+
+  async function saveSiteContent() {
+    const newTitle = document.getElementById('adminWelcomeTitleInput').value.trim() || DEFAULT_WELCOME_TITLE;
+    const newText = document.getElementById('adminWelcomeTextInput').value.trim() || DEFAULT_WELCOME_TEXT;
+    const newImg = document.getElementById('adminWelcomeImgUrlInput').value.trim();
+    const newTicker = document.getElementById('adminTickerInput').value.trim() || DEFAULT_TICKER_TEXT;
+
+    const btn = document.getElementById('saveSiteContentBtn');
+    btn.disabled = true;
+    btn.textContent = 'جاري الحفظ...';
+
+    applySiteContent(newTitle, newText, newImg, newTicker);
+
+    const { data, error } = await db.rpc('admin_update_site_content', {
+      pin: adminPin,
+      p_welcome_title: newTitle,
+      p_welcome_text: newText,
+      p_welcome_image: newImg,
+      p_ticker_text: newTicker
+    });
+
+    btn.disabled = false;
+    btn.textContent = '💾 حفظ شريط الأخبار والترحيب';
+
+    if (error || !data) {
+      alert('تم العرض مؤقتاً، ولكن تأكد من تشغيل كود SQL في Supabase لحفظه لجميع الزوار.');
+    } else {
+      alert('✅ تم حفظ شريط الأخبار وشاشة الترحيب بنجاح لجميع زوار الموقع!');
+    }
+  }
+
   async function loadAppSettings() {
-    const { data } = await db.from('app_settings').select('theme_color').eq('id', 1).single();
-    if (data && data.theme_color) applyThemeColor(data.theme_color);
+    const { data } = await db.from('app_settings').select('*').eq('id', 1).single();
+    if (data) {
+      if (data.theme_color) applyThemeColor(data.theme_color);
+      applySiteContent(data.welcome_title, data.welcome_text, data.welcome_image, data.ticker_text);
+    } else {
+      applySiteContent('', '', '', '');
+    }
+
     if (adminPin) {
       const { data: ok } = await db.rpc('verify_admin_pin', { p_pin: adminPin });
       if (ok) {
@@ -761,7 +960,6 @@
     renderListings();
   }
 
-  /* ===== الخطوة 1: حفظ الإعلان مخفياً وتوجيه العميل لبوت تيليجرام لاستلام الرمز ===== */
   async function submitListingForOtp() {
     const title = document.getElementById('fTitle').value.trim();
     const category = document.getElementById('fCat').value;
@@ -811,7 +1009,6 @@
     await loadListings();
   }
 
-  /* ===== الخطوة 2: إدخال الرمز الذي وصل للعميل من بوت تيليجرام لتفعيل الإعلان ===== */
   async function confirmOtpAndPublish() {
     const enteredPin = toEnglishDigits(document.getElementById('verifyOtpInput').value.trim());
     if (enteredPin.length < 4) return alert('يرجى إدخال الرمز المكون من 6 أرقام الذي وصلك من بوت تيليجرام.');
@@ -849,7 +1046,6 @@
     document.getElementById('addStep1Form').style.display = 'block';
   }
 
-  /* ===== إدارة إعلانات المستخدم ===== */
   async function searchMyAds() {
     const normalizedPhone = validateAndNormalizePhone(document.getElementById('myPhoneInput').value);
     const pin = toEnglishDigits(document.getElementById('myPinInput').value.trim());
@@ -917,7 +1113,6 @@
     searchMyAds();
   }
 
-  /* ===== مكان التحويل ===== */
   function updateVipPrice() {
     const days = Math.max(1, parseInt(toEnglishDigits(document.getElementById('vipDays').value) || '1', 10));
     document.getElementById('vipPriceDisplay').textContent = `المبلغ المطلوب تحويله: ${days} شيكل (لمدة ${days} ${days === 1 ? 'يوم' : 'أيام'})`;
@@ -966,7 +1161,6 @@
     switchPage('home');
   }
 
-  /* ===== عرض الإعلانات (المفعّلة فقط) ===== */
   async function loadListings() {
     const { data, error } = await db.from('listings').select('*').order('created_at', { ascending: false });
     if (error) {
