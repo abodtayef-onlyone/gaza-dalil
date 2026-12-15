@@ -35,8 +35,15 @@
     }
 
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    html { background: var(--bg); height: 100%; overscroll-behavior: none; }
-    body { margin: 0; background: var(--bg); color: var(--text); min-height: 100%; padding-bottom: 76px; overscroll-behavior: none; transition: background 0.25s, color 0.25s; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      overscroll-behavior-y: none;
+      transition: background 0.25s, color 0.25s;
+    }
+    body { padding-bottom: 16px; }
 
     /* ===== شاشة الترحيب الافتتاحية ===== */
     .welcome-screen {
@@ -94,7 +101,7 @@
     /* ===== الهيدر والساعة وشريط الأخبار المتحرك ===== */
     header { background: var(--primary); color: #fff; padding: 10px 14px 0; text-align: center; position: sticky; top: 0; z-index: 30; box-shadow: 0 2px 8px rgba(0,0,0,0.2); }
     .header-top { display: flex; justify-content: space-between; align-items: center; max-width: 720px; margin: 0 auto 6px; gap: 6px; }
-    header h1 { margin: 0; font-size: 1.12rem; text-align: right; white-space: nowrap; }
+    header h1 { margin: 0; font-size: 1.12rem; text-align: right; white-space: nowrap; user-select: none; cursor: default; }
     .header-tools { display: flex; align-items: center; gap: 6px; }
     .dark-toggle-btn {
       background: rgba(0, 0, 0, 0.28);
@@ -249,7 +256,9 @@
     /* ===== لوحة الإدارة ===== */
     .admin-panel { display: none; background: #1f2937; color: #fff; border-radius: 14px; padding: 14px; margin-bottom: 16px; border: 2px solid #f59e0b; }
     .admin-panel.visible { display: block; }
-    .admin-panel h3 { margin: 0 0 12px; font-size: 1.05rem; color: #fbbf24; }
+    .admin-panel-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .admin-panel h3 { margin: 0; font-size: 1.05rem; color: #fbbf24; }
+    .btn-admin-logout { background: #dc2626; color: #fff; border: none; padding: 6px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: bold; cursor: pointer; }
     .admin-section { background: #111827; border-radius: 10px; padding: 10px; margin-bottom: 10px; border: 1px solid #374151; }
     .admin-section-title { font-size: 0.86rem; font-weight: bold; color: #93c5fd; margin-bottom: 8px; display: block; }
     .admin-row { display: flex; gap: 8px; align-items: center; }
@@ -265,6 +274,26 @@
     .admin-cat-tag button { background: #ef4444; color: #fff; border: none; border-radius: 50%; width: 18px; height: 18px; font-size: 0.72rem; cursor: pointer; line-height: 1; }
     .pending-item { border-bottom: 1px solid #374151; padding: 8px 0; font-size: 0.85rem; }
     .pending-item:last-child { border-bottom: none; }
+
+    /* نموذج تعديل الإعلان للمدير */
+    .admin-edit-box {
+      display: none;
+      background: #111827;
+      border: 1px solid #3b82f6;
+      border-radius: 10px;
+      padding: 12px;
+      margin-top: 10px;
+      color: #f3f4f6;
+    }
+    .admin-edit-box label { color: #93c5fd; font-size: 0.8rem; margin-bottom: 4px; }
+    .admin-edit-box input, .admin-edit-box select, .admin-edit-box textarea {
+      background: #1f2937;
+      color: #fff;
+      border: 1px solid #4b5563;
+      padding: 8px;
+      margin-bottom: 8px;
+      font-size: 0.88rem;
+    }
 
     /* الشريط الذهبي */
     .featured-box { background: var(--gold-bg); border: 2px solid var(--gold-border); border-radius: 12px; padding: 14px; margin-bottom: 16px; }
@@ -407,13 +436,13 @@
     .btn-copy { background: #2563eb; color: #fff; border: none; padding: 6px 12px; border-radius: 6px; font-size: 0.82rem; font-weight: bold; cursor: pointer; }
     .price-summary { background: #fef3c7; color: #92400e; padding: 10px; border-radius: 8px; font-weight: bold; text-align: center; margin-bottom: 12px; font-size: 1rem; }
 
-    .admin-actions { display: flex; gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); }
-    .btn-sm { flex: 1; padding: 8px; border: none; border-radius: 6px; font-size: 0.84rem; font-weight: bold; cursor: pointer; }
+    .admin-actions { display: flex; gap: 6px; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); }
+    .btn-sm { flex: 1; padding: 8px 4px; border: none; border-radius: 6px; font-size: 0.8rem; font-weight: bold; cursor: pointer; }
     .btn-feat-toggle { background: #fef3c7; color: #b45309; }
     .btn-edit { background: #dbeafe; color: #1e40af; }
     .btn-del { background: #fee2e2; color: #b91c1c; }
 
-    /* ===== أزرار الزوايا الدائرية العائمة (الدعم الفني + الإدارة) ===== */
+    /* ===== زر الدعم الفني الدائري العائم (تم إخفاء زر القفل نهائياً) ===== */
     .floating-support-btn {
       position: fixed;
       bottom: 16px;
@@ -433,25 +462,6 @@
       transition: transform 0.2s;
     }
     .floating-support-btn:active { transform: scale(0.92); }
-
-    .floating-admin-btn {
-      position: fixed;
-      bottom: 16px;
-      left: 16px;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: #1f2937;
-      color: #f3f4f6;
-      border: 2px solid #4b5563;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.05rem;
-      cursor: pointer;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
-      z-index: 40;
-    }
     .empty { text-align: center; color: var(--muted); padding: 18px; font-size: 0.9rem; }
   </style>
 </head>
@@ -513,7 +523,8 @@
 <!-- ==================== الهيدر ==================== -->
 <header>
   <div class="header-top">
-    <h1>دليل خدمات غزة 🇵🇸</h1>
+    <!-- البوابة السرية للمدير: 5 ضغطات سريعة على العنوان -->
+    <h1 id="secretAdminTrigger" onclick="handleSecretHeaderTap()">دليل خدمات غزة 🇵🇸</h1>
     <div class="header-tools">
       <button type="button" class="dark-toggle-btn" id="darkToggleBtn" onclick="toggleDarkMode()">🌙 ليلي</button>
     </div>
@@ -543,7 +554,10 @@
 <div class="container">
   <!-- ==================== لوحة تحكم المدير ==================== -->
   <div class="admin-panel" id="adminPanel">
-    <h3>👑 لوحة تحكم المدير</h3>
+    <div class="admin-panel-header">
+      <h3>👑 لوحة تحكم المدير</h3>
+      <button type="button" class="btn-admin-logout" onclick="logoutAdmin()">🔒 قفل وخروج</button>
+    </div>
 
     <!-- قسم النسخ الاحتياطي السريع -->
     <div class="admin-section" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
@@ -804,12 +818,10 @@
   </div>
 </div>
 
-<!-- أزرار الزوايا الدائرية العائمة -->
+<!-- زر الدعم الفني الدائري في الزاوية (تم إخفاء زر القفل نهائياً) -->
 <a class="floating-support-btn" href="https://wa.me/970595571070?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%85%D8%B9%D9%83%D9%85%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D8%AF%D9%84%D9%8A%D9%84%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D8%BA%D8%B2%D8%A9" target="_blank" title="الدعم الفني واتساب">
   <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
 </a>
-
-<button type="button" class="floating-admin-btn" id="adminBtn" onclick="handleAdminAuth()" title="لوحة الإدارة">🔒</button>
 
 <script>
   const SUPABASE_URL = 'https://erbxplknolkjcbtdtklm.supabase.co';
@@ -831,6 +843,21 @@
   let pendingVerifyPhone = '';
   let isFreeRewardClaim = false;
   let verifiedReferralVisits = 0;
+
+  /* ===== البوابة السرية للمدير (5 ضغطات متتالية على عنوان الموقع) ===== */
+  let secretTapCount = 0;
+  let secretTapTimer = null;
+
+  function handleSecretHeaderTap() {
+    secretTapCount++;
+    clearTimeout(secretTapTimer);
+    secretTapTimer = setTimeout(() => { secretTapCount = 0; }, 1500);
+
+    if (secretTapCount >= 5) {
+      secretTapCount = 0;
+      handleAdminAuth();
+    }
+  }
 
   function toEnglishDigits(str) {
     return String(str || '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
@@ -1010,7 +1037,7 @@
     URL.revokeObjectURL(url);
   }
 
-  /* ===== مشاركة الإعلان مباشرة (مع تضمين رابط الإحالة الخاص بالزبون) ===== */
+  /* ===== مشاركة الإعلان مباشرة ===== */
   async function shareListing(id) {
     const item = allListings.find(x => String(x.id) === String(id));
     if (!item) return;
@@ -1232,31 +1259,26 @@
   }
 
   function updateAdminUI() {
-    const btn = document.getElementById('adminBtn');
     const panel = document.getElementById('adminPanel');
     if (isAdminAuthenticated) {
-      btn.textContent = '🔓';
-      btn.title = 'خروج الإدارة';
-      btn.style.background = '#b45309';
-      btn.style.borderColor = '#fde68a';
       panel.classList.add('visible');
       loadReports();
     } else {
-      btn.textContent = '🔒';
-      btn.title = 'لوحة الإدارة';
-      btn.style.background = '#1f2937';
-      btn.style.borderColor = '#4b5563';
       panel.classList.remove('visible');
     }
   }
 
+  function logoutAdmin() {
+    localStorage.removeItem('gaza_admin_pin');
+    adminPin = '';
+    isAdminAuthenticated = false;
+    updateAdminUI();
+    renderListings();
+  }
+
   async function handleAdminAuth() {
     if (isAdminAuthenticated) {
-      localStorage.removeItem('gaza_admin_pin');
-      adminPin = '';
-      isAdminAuthenticated = false;
-      updateAdminUI();
-      renderListings();
+      logoutAdmin();
       return;
     }
     const pin = prompt('أدخل الرمز السري للإدارة:');
@@ -1273,6 +1295,41 @@
     } else {
       alert('الرمز السري غير صحيح!');
     }
+  }
+
+  /* ===== تعديل الإعلان من قِبل المدير ===== */
+  function toggleAdminEditBox(id) {
+    const box = document.getElementById('admin-edit-' + id);
+    if (!box) return;
+    box.style.display = (box.style.display === 'block') ? 'none' : 'block';
+  }
+
+  async function saveAdminEdit(id) {
+    const title = document.getElementById('adm-title-' + id).value.trim();
+    const category = document.getElementById('adm-cat-' + id).value;
+    const area = document.getElementById('adm-area-' + id).value;
+    const workHours = document.getElementById('adm-hours-' + id).value.trim() || 'غير محدد';
+    const details = document.getElementById('adm-details-' + id).value.trim();
+
+    if (!title || !details) return alert('لا يمكن ترك العنوان أو التفاصيل فارغة.');
+
+    const { data, error } = await db.rpc('admin_update_listing', {
+      row_id: id,
+      pin: adminPin,
+      p_title: title,
+      p_category: category,
+      p_area: area,
+      p_details: details,
+      p_work_hours: workHours
+    });
+
+    if (error || !data) {
+      alert('تعذر حفظ التعديلات. تأكد من تشغيل كود SQL الخاص بدالة admin_update_listing في Supabase.');
+      return;
+    }
+
+    alert('✅ تم تعديل الإعلان وحفظه بنجاح!');
+    await loadListings();
   }
 
   /* ===== نظام البلاغات ===== */
@@ -1704,6 +1761,13 @@
     const safeTitle = escapeHTML(item.title).replace(/'/g, "\\'");
     const safePhone = escapeHTML(item.whatsapp).replace(/'/g, "\\'");
 
+    const catOptions = allCategories.map(c =>
+      `<option value="${escapeHTML(c.name)}" ${c.name === item.category ? 'selected' : ''}>${escapeHTML(c.name)}</option>`
+    ).join('');
+    const areaOptions = ['مدينة غزة','شمال غزة','الوسطى (دير البلح / النصيرات)','خانيونس','رفح'].map(a =>
+      `<option value="${a}" ${a === item.area ? 'selected' : ''}>${a}</option>`
+    ).join('');
+
     return `
       <div class="card ${item.is_featured ? 'is-featured' : ''}">
         <div class="card-title">
@@ -1726,9 +1790,26 @@
         ${isAdminAuthenticated ? `
           <div class="admin-actions">
             <button type="button" class="btn-sm btn-feat-toggle" onclick="toggleFeatured('${item.id}')">
-              ${item.is_featured ? '⬇️ إلغاء التمييز' : '⭐ ترقية للشريط الذهبي'}
+              ${item.is_featured ? '⬇️ إلغاء التمييز' : '⭐ تمييز'}
             </button>
+            <button type="button" class="btn-sm btn-edit" onclick="toggleAdminEditBox('${item.id}')">✏️ تعديل</button>
             <button type="button" class="btn-sm btn-del" onclick="deleteListing('${item.id}')">🗑️ حذف</button>
+          </div>
+          <div class="admin-edit-box" id="admin-edit-${item.id}">
+            <label>عنوان الإعلان</label>
+            <input type="text" id="adm-title-${item.id}" value="${escapeHTML(item.title)}" />
+            <label>التصنيف</label>
+            <select id="adm-cat-${item.id}">${catOptions}</select>
+            <label>المنطقة</label>
+            <select id="adm-area-${item.id}">${areaOptions}</select>
+            <label>أوقات العمل</label>
+            <input type="text" id="adm-hours-${item.id}" value="${escapeHTML(item.work_hours || '')}" />
+            <label>التفاصيل</label>
+            <textarea id="adm-details-${item.id}" rows="3">${escapeHTML(item.details)}</textarea>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="btn-sm" style="background:#10b981; color:#fff;" onclick="saveAdminEdit('${item.id}')">💾 حفظ التعديل</button>
+              <button type="button" class="btn-sm" style="background:#4b5563; color:#fff;" onclick="toggleAdminEditBox('${item.id}')">إلغاء</button>
+            </div>
           </div>
         ` : ''}
       </div>
