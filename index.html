@@ -36,7 +36,7 @@
 
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     html { background: var(--bg); height: 100%; overscroll-behavior: none; }
-    body { margin: 0; background: var(--bg); color: var(--text); min-height: 100%; padding-bottom: 70px; overscroll-behavior: none; transition: background 0.25s, color 0.25s; }
+    body { margin: 0; background: var(--bg); color: var(--text); min-height: 100%; padding-bottom: 76px; overscroll-behavior: none; transition: background 0.25s, color 0.25s; }
 
     /* ===== شاشة الترحيب الافتتاحية ===== */
     .welcome-screen {
@@ -45,7 +45,7 @@
       background: linear-gradient(160deg, #111827 0%, var(--primary) 65%, #064e3b 100%);
       color: #fff;
       z-index: 100;
-      display: flex;
+      display: none;
       flex-direction: column;
       align-items: center;
       justify-content: center;
@@ -108,7 +108,6 @@
       white-space: nowrap;
     }
 
-    /* صف شريط الأخبار بجانب الساعة */
     .status-clock-row {
       display: flex;
       align-items: stretch;
@@ -191,6 +190,62 @@
     .page-view { display: none; }
     .page-view.active { display: block; }
 
+    /* ===== شريط مكافآت الإحالة والزيارات الحقيقية ===== */
+    .share-reward-banner {
+      background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
+      color: #fff;
+      border-radius: 12px;
+      padding: 11px 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 3px 10px rgba(29, 78, 216, 0.25);
+    }
+    .share-reward-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .share-reward-info { font-size: 0.83rem; line-height: 1.45; }
+    .share-reward-info strong { color: #fde047; }
+    .share-progress-pill {
+      background: rgba(255,255,255,0.2);
+      border: 1px solid rgba(255,255,255,0.35);
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-weight: bold;
+      font-size: 0.8rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .share-reward-controls {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-ref-action {
+      background: rgba(255,255,255,0.18);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.35);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .btn-claim-free {
+      background: #f59e0b;
+      color: #111827;
+      border: none;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 0.82rem;
+      cursor: pointer;
+      white-space: nowrap;
+      animation: pulseBadge 1.5s infinite;
+    }
+
     /* ===== لوحة الإدارة ===== */
     .admin-panel { display: none; background: #1f2937; color: #fff; border-radius: 14px; padding: 14px; margin-bottom: 16px; border: 2px solid #f59e0b; }
     .admin-panel.visible { display: block; }
@@ -246,8 +301,14 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
       margin-top: 6px;
+      flex-wrap: wrap;
+    }
+    .card-secondary-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
     }
     .btn-wa {
       display: inline-flex;
@@ -257,11 +318,27 @@
       background: #16a34a;
       color: #fff;
       text-decoration: none;
-      padding: 6px 12px;
+      padding: 6px 11px;
       border-radius: 7px;
       font-weight: bold;
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       white-space: nowrap;
+    }
+    .btn-share {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      padding: 5px 9px;
+      border-radius: 7px;
+      font-size: 0.76rem;
+      font-weight: bold;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    body.dark-mode .btn-share {
+      background: #172554;
+      color: #93c5fd;
+      border-color: #1e40af;
     }
     .btn-report {
       background: transparent;
@@ -336,15 +413,51 @@
     .btn-edit { background: #dbeafe; color: #1e40af; }
     .btn-del { background: #fee2e2; color: #b91c1c; }
 
-    .bottom-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #111827; padding: 10px 14px; display: flex; gap: 10px; z-index: 30; border-top: 1px solid #374151; }
-    .bottom-bar a { flex: 1; background: #16a34a; color: #fff; text-align: center; padding: 11px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 0.9rem; }
-    .bottom-bar button { background: #374151; color: #d1d5db; border: none; padding: 0 14px; border-radius: 8px; font-size: 0.82rem; cursor: pointer; }
+    /* ===== أزرار الزوايا الدائرية العائمة (الدعم الفني + الإدارة) ===== */
+    .floating-support-btn {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #16a34a;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      box-shadow: 0 4px 14px rgba(22, 163, 74, 0.45);
+      z-index: 40;
+      border: 2px solid #fff;
+      transition: transform 0.2s;
+    }
+    .floating-support-btn:active { transform: scale(0.92); }
+
+    .floating-admin-btn {
+      position: fixed;
+      bottom: 16px;
+      left: 16px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #1f2937;
+      color: #f3f4f6;
+      border: 2px solid #4b5563;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+      z-index: 40;
+    }
     .empty { text-align: center; color: var(--muted); padding: 18px; font-size: 0.9rem; }
   </style>
 </head>
 <body>
 
-<!-- ==================== شاشة الترحيب الافتتاحية ==================== -->
+<!-- ==================== شاشة الترحيب الافتتاحية (مرة واحدة يومياً) ==================== -->
 <div class="welcome-screen" id="welcomeScreen">
   <div class="welcome-card">
     <h1 id="welcomeTitleDisplay">أهلاً بك في دليل خدمات غزة 🇵🇸</h1>
@@ -393,7 +506,7 @@
       </svg>
     </div>
 
-    <button type="button" class="btn-next-welcome" onclick="document.getElementById('welcomeScreen').style.display='none';">التالي — دخول الدليل ⬅️</button>
+    <button type="button" class="btn-next-welcome" onclick="dismissWelcomeScreen()">التالي — دخول الدليل ⬅️</button>
   </div>
 </div>
 
@@ -406,7 +519,6 @@
     </div>
   </div>
 
-  <!-- شريط الأخبار / الحالة المتحرك بجانب الساعة -->
   <div class="status-clock-row">
     <div class="news-ticker-box" title="آخر التعليمات والتحديثات">
       <span class="ticker-badge">📢 تنويه</span>
@@ -432,6 +544,12 @@
   <!-- ==================== لوحة تحكم المدير ==================== -->
   <div class="admin-panel" id="adminPanel">
     <h3>👑 لوحة تحكم المدير</h3>
+
+    <!-- قسم النسخ الاحتياطي السريع -->
+    <div class="admin-section" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+      <span style="font-size:0.86rem; font-weight:bold; color:#34d399;">💾 النسخ الاحتياطي لبيانات الإعلانات:</span>
+      <button type="button" class="admin-btn-save" onclick="exportListingsCSV()">📥 تحميل نسخة احتياطية (CSV)</button>
+    </div>
 
     <!-- قسم البلاغات الواردة من الزوار -->
     <div class="admin-section" id="adminReportsBox"></div>
@@ -498,6 +616,22 @@
 
   <!-- ==================== الصفحة 1: الدليل الرئيسي ==================== -->
   <div class="page-view active" id="page-home">
+    <!-- شريط مكافآت الإحالة والزيارات الحقيقية -->
+    <div class="share-reward-banner" id="shareRewardBanner">
+      <div class="share-reward-top">
+        <div class="share-reward-info" id="shareRewardText">
+          🎁 ادعُ أصدقاءك عبر رابطك الخاص — <strong>كل 10 زوار حقيقيين = يوم تمييز مجاني</strong> في الشريط الذهبي!
+        </div>
+        <div id="shareRewardAction">
+          <span class="share-progress-pill" id="shareCountBadge">0 / 10</span>
+        </div>
+      </div>
+      <div class="share-reward-controls">
+        <button type="button" class="btn-ref-action" onclick="setupOrCopyMyReferralLink()">🔗 انسخ رابط الإحالة الخاص بي</button>
+        <button type="button" class="btn-ref-action" onclick="refreshMyReferralCount()">🔄 تحديث رصيدي</button>
+      </div>
+    </div>
+
     <div class="featured-box">
       <div class="featured-header">
         <h2>⭐ إعلانات مميزة (الشريط الذهبي)</h2>
@@ -526,7 +660,7 @@
     <div id="regular-list"><div class="empty">جاري تحميل الإعلانات...</div></div>
   </div>
 
-  <!-- ==================== الصفحة 2: إضافة إعلان (توثيق آلي عبر بوت تيليجرام) ==================== -->
+  <!-- ==================== الصفحة 2: إضافة إعلان ==================== -->
   <div class="page-view" id="page-add">
     <div class="form-card" id="addStep1Form">
       <h2>➕ نشر خدمة أو إعلان مجاني موثق</h2>
@@ -603,7 +737,7 @@
   <div class="page-view" id="page-vip">
     <div class="form-card">
       <h2>💳 مكان التحويل — تثبيت إعلان في الشريط الذهبي</h2>
-      <p class="sub">اجعل إعلانك يظهر في أعلى الصفحة الرئيسية أمام جميع زوار غزة بتكلفة رمزية: <strong>1 شيكل فقط لليوم الواحد!</strong></p>
+      <p class="sub">اجعل إعلانك يظهر في أعلى الصفحة الرئيسية أمام جميع زوار غزة بتكلفة رمزية: <strong>1 شيكل فقط لليوم الواحد!</strong> (أو مجاناً عند جلب 10 زوار حقيقيين عبر رابط الإحالة).</p>
 
       <label>اختر وسيلة التحويل المتاحة لديك:</label>
       <div class="pay-methods">
@@ -612,7 +746,7 @@
         <div class="pay-method-btn" id="pm-palpay" onclick="selectPayMethod('PalPay بال باي')">💳 بال باي<br/><small>PalPay محفظتي</small></div>
       </div>
 
-      <div class="jpay-box">
+      <div class="jpay-box" id="vipPaymentInstructionsBox">
         <div style="font-weight:bold; margin-bottom:6px;" id="payMethodTitle">📱 بيانات التحويل عبر محفظة Jawwal Pay:</div>
         <div style="font-size:0.88rem; line-height:1.5;" id="payMethodDesc">
           1. حدد عدد الأيام المطلوبة بالأسفل.<br/>
@@ -670,11 +804,12 @@
   </div>
 </div>
 
-<!-- الشريط السفلي -->
-<div class="bottom-bar">
-  <a href="https://wa.me/970595571070?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%85%D8%B9%D9%83%D9%85%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D8%AF%D9%84%D9%8A%D9%84%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D8%BA%D8%B2%D8%A9" target="_blank">💬 الدعم الفني واتساب</a>
-  <button type="button" id="adminBtn" onclick="handleAdminAuth()">🔒 الإدارة</button>
-</div>
+<!-- أزرار الزوايا الدائرية العائمة -->
+<a class="floating-support-btn" href="https://wa.me/970595571070?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%85%D8%B9%D9%83%D9%85%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D8%AF%D9%84%D9%8A%D9%84%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D8%BA%D8%B2%D8%A9" target="_blank" title="الدعم الفني واتساب">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+</a>
+
+<button type="button" class="floating-admin-btn" id="adminBtn" onclick="handleAdminAuth()" title="لوحة الإدارة">🔒</button>
 
 <script>
   const SUPABASE_URL = 'https://erbxplknolkjcbtdtklm.supabase.co';
@@ -694,9 +829,235 @@
   let isAdminAuthenticated = false;
   let selectedPayMethod = 'Jawwal Pay';
   let pendingVerifyPhone = '';
+  let isFreeRewardClaim = false;
+  let verifiedReferralVisits = 0;
 
   function toEnglishDigits(str) {
     return String(str || '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+  }
+
+  /* ===== شاشة الترحيب: تظهر مرة واحدة يومياً فقط لكل زائر ===== */
+  function initDailyWelcomeScreen() {
+    const todayStr = new Date().toISOString().slice(0, 10);
+    const lastSeen = localStorage.getItem('gaza_welcome_seen_date');
+    if (lastSeen !== todayStr) {
+      document.getElementById('welcomeScreen').style.display = 'flex';
+    }
+  }
+
+  function dismissWelcomeScreen() {
+    const todayStr = new Date().toISOString().slice(0, 10);
+    localStorage.setItem('gaza_welcome_seen_date', todayStr);
+    document.getElementById('welcomeScreen').style.display = 'none';
+  }
+  initDailyWelcomeScreen();
+
+  /* ===== نظام الإحالة والزيارات الحقيقية (10 زوار حقيقيين = يوم مجاني) ===== */
+  function getOrCreateVisitorToken() {
+    let token = localStorage.getItem('gaza_visitor_uid');
+    if (!token) {
+      token = 'v_' + Math.random().toString(36).slice(2) + Date.now().toString(36);
+      localStorage.setItem('gaza_visitor_uid', token);
+    }
+    return token;
+  }
+
+  function getSavedMyRefPhone() {
+    return localStorage.getItem('gaza_my_ref_phone') || '';
+  }
+
+  function buildReferralUrl(phone) {
+    const base = window.location.origin + window.location.pathname;
+    return phone ? `${base}?ref=${encodeURIComponent(phone)}` : base;
+  }
+
+  async function trackIncomingReferralVisit() {
+    const params = new URLSearchParams(window.location.search);
+    const rawRef = params.get('ref');
+    if (!rawRef) return;
+
+    const refPhone = validateAndNormalizePhone(rawRef);
+    if (!refPhone) return;
+
+    const myPhone = getSavedMyRefPhone();
+    if (myPhone && myPhone === refPhone) return;
+
+    const visitedKey = 'gaza_visited_ref_' + refPhone;
+    if (localStorage.getItem(visitedKey)) return;
+
+    const visitorToken = getOrCreateVisitorToken();
+    const { error } = await db.from('referral_visits').insert([{
+      referrer_phone: refPhone,
+      visitor_token: visitorToken
+    }]);
+
+    if (!error) {
+      localStorage.setItem(visitedKey, '1');
+    }
+  }
+
+  async function refreshMyReferralCount(silent = false) {
+    const myPhone = getSavedMyRefPhone();
+    const textEl = document.getElementById('shareRewardText');
+    const actionEl = document.getElementById('shareRewardAction');
+
+    if (!myPhone) {
+      verifiedReferralVisits = 0;
+      textEl.innerHTML = '🎁 ادعُ أصدقاءك عبر رابطك الخاص — <strong>كل 10 زوار حقيقيين = يوم تمييز مجاني</strong> في الشريط الذهبي!';
+      actionEl.innerHTML = '<span class="share-progress-pill">0 / 10</span>';
+      return;
+    }
+
+    const { count, error } = await db
+      .from('referral_visits')
+      .select('*', { count: 'exact', head: true })
+      .eq('referrer_phone', myPhone)
+      .eq('is_claimed', false);
+
+    if (!error) {
+      verifiedReferralVisits = count || 0;
+    }
+
+    if (verifiedReferralVisits >= 10) {
+      textEl.innerHTML = `🎉 <strong>مبروك! جلبت ${verifiedReferralVisits} زوار حقيقيين</strong> وربحت يوماً مجانياً في الشريط الذهبي!`;
+      actionEl.innerHTML = '<button type="button" class="btn-claim-free" onclick="claimFreeVipDay()">🎁 استلم يومك المجاني الآن</button>';
+    } else {
+      textEl.innerHTML = `🎁 رابطك (${myPhone}): <strong>كل 10 زوار حقيقيين = يوم تمييز مجاني</strong> (متبقي ${10 - verifiedReferralVisits})`;
+      actionEl.innerHTML = `<span class="share-progress-pill">${verifiedReferralVisits} / 10 زوار</span>`;
+    }
+
+    if (!silent) {
+      alert(`📊 رصيد الزيارات الحقيقية المؤكدة لرقمك (${myPhone}): ${verifiedReferralVisits} من 10 زوار.`);
+    }
+  }
+
+  async function setupOrCopyMyReferralLink() {
+    let myPhone = getSavedMyRefPhone();
+    if (!myPhone) {
+      const input = prompt('أدخل رقم جوالك الفلسطيني (059... أو 056...) لإنشاء رابط الإحالة الخاص بك واحتساب الزوار الحقيقيين عليه:');
+      if (input === null) return;
+      const valid = validateAndNormalizePhone(input);
+      if (!valid) return alert('رقم الجوال غير صحيح! يجب أن يبدأ بـ 059 أو 056.');
+      myPhone = valid;
+      localStorage.setItem('gaza_my_ref_phone', myPhone);
+    }
+
+    const refUrl = buildReferralUrl(myPhone);
+    const shareMsg = `🇵🇸 تصفح *دليل خدمات غزة* — أسرع دليل لنقاط الشحن، الإنترنت، الصيدليات، والمواد الغذائية في غزة:\n${refUrl}`;
+
+    try {
+      await navigator.clipboard.writeText(shareMsg);
+      alert(`✅ تم نسخ رابط الإحالة الخاص برقمك (${myPhone})!\n\nانشره في مجموعات واتساب وتيليجرام؛ كل 10 أشخاص حقيقيين يدخلون الموقع من رابطك يمنحونك يوماً مجانياً في الشريط الذهبي.`);
+    } catch (e) {
+      prompt('انسخ رابط الإحالة الخاص بك وانشره:', refUrl);
+    }
+    await refreshMyReferralCount(true);
+  }
+
+  function claimFreeVipDay() {
+    const myPhone = getSavedMyRefPhone();
+    if (!myPhone || verifiedReferralVisits < 10) {
+      return alert('تحتاج إلى 10 زوار حقيقيين مؤكدين عبر رابطك لاستلام اليوم المجاني.');
+    }
+    isFreeRewardClaim = true;
+    switchPage('vip');
+    document.getElementById('vipDays').value = 1;
+    document.getElementById('vipDays').readOnly = true;
+    document.getElementById('vipPriceDisplay').textContent = '🎁 مكافأة 10 زيارات حقيقية: يوم تمييز مجاني بالكامل (0 شيكل)';
+    document.getElementById('vipPaymentInstructionsBox').style.display = 'none';
+    document.getElementById('vipPhone').value = myPhone;
+    document.getElementById('vipPhone').readOnly = true;
+    document.getElementById('vipRef').value = 'مكافأة 10 زيارات حقيقية مؤكدة (' + myPhone + ')';
+    document.getElementById('vipRef').readOnly = true;
+    document.getElementById('vipSubmitBtn').textContent = '🎁 إرسال الإعلان للتثبيت المجاني (يوم واحد)';
+  }
+
+  function resetVipFormToPaid() {
+    isFreeRewardClaim = false;
+    document.getElementById('vipDays').readOnly = false;
+    document.getElementById('vipPaymentInstructionsBox').style.display = 'block';
+    document.getElementById('vipPhone').readOnly = false;
+    document.getElementById('vipRef').value = '';
+    document.getElementById('vipRef').readOnly = false;
+    document.getElementById('vipSubmitBtn').textContent = '✅ تأكيد التحويل وإرسال الإعلان للتثبيت';
+    updateVipPrice();
+  }
+
+  /* ===== النسخ الاحتياطي الفوري (CSV) ===== */
+  function exportListingsCSV() {
+    if (!allListings.length) return alert('لا توجد إعلانات لتصديرها حالياً.');
+    const headers = ['العنوان', 'التصنيف', 'المنطقة', 'أوقات العمل', 'التفاصيل', 'رقم الجوال', 'مميز', 'موثق', 'نشط', 'تاريخ الإنشاء'];
+    const rows = allListings.map(item => [
+      item.title,
+      item.category,
+      item.area,
+      item.work_hours || '',
+      (item.details || '').replace(/\n/g, ' '),
+      item.whatsapp,
+      item.is_featured ? 'نعم' : 'لا',
+      item.is_verified ? 'نعم' : 'لا',
+      item.is_active !== false ? 'نعم' : 'لا',
+      item.created_at || ''
+    ].map(val => `"${String(val || '').replace(/"/g, '""')}"`).join(','));
+
+    const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `gaza-dalil-backup-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  /* ===== مشاركة الإعلان مباشرة (مع تضمين رابط الإحالة الخاص بالزبون) ===== */
+  async function shareListing(id) {
+    const item = allListings.find(x => String(x.id) === String(id));
+    if (!item) return;
+
+    let myPhone = getSavedMyRefPhone();
+    if (!myPhone) {
+      const input = prompt('أدخل رقم جوالك (059... أو 056...) ليُحتسب لك كل زائر حقيقي يدخل من مشاركتك (أو اضغط إلغاء للمشاركة بدون نقاط):');
+      if (input !== null && input.trim() !== '') {
+        const valid = validateAndNormalizePhone(input);
+        if (valid) {
+          myPhone = valid;
+          localStorage.setItem('gaza_my_ref_phone', myPhone);
+          refreshMyReferralCount(true);
+        } else {
+          alert('رقم الجوال غير صحيح، ستتم المشاركة برابط عام بدون احتساب نقاط.');
+        }
+      }
+    }
+
+    const shareUrl = buildReferralUrl(myPhone);
+    const shareText = `📍 *${item.title}*\n` +
+      `🏷️ التصنيف: ${item.category} | المنطقة: ${item.area}\n` +
+      (item.work_hours ? `⏰ الأوقات: ${item.work_hours}\n` : '') +
+      `📝 التفاصيل: ${item.details}\n` +
+      `📞 للتواصل واتساب: ${item.whatsapp}\n\n` +
+      `🔗 تصفح المزيد عبر دليل خدمات غزة:\n${shareUrl}`;
+
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: item.title + ' - دليل خدمات غزة',
+          text: shareText
+        });
+        return;
+      } catch (e) {
+        if (e.name === 'AbortError') return;
+      }
+    }
+
+    try {
+      await navigator.clipboard.writeText(shareText);
+      alert(myPhone
+        ? `✅ تم نسخ تفاصيل الخدمة مع رابط الإحالة الخاص برقمك (${myPhone})!\nكل 10 زوار حقيقيين يدخلون من رابطك يمنحونك يوماً مجانياً في الشريط الذهبي.`
+        : '✅ تم نسخ تفاصيل الخدمة ورابط الدليل! يمكنك الآن لصقها ومشاركتها في مجموعات واتساب أو تيليجرام.');
+    } catch (e) {
+      prompt('انسخ النص التالي لمشاركته:', shareText);
+    }
   }
 
   /* ===== تحديث البيانات يدوياً ===== */
@@ -704,7 +1065,7 @@
     const btn = document.getElementById('refreshBtn');
     btn.disabled = true;
     btn.textContent = '⏳ جاري التحديث...';
-    await Promise.all([loadAppSettings(), loadCategories(), loadListings(), loadReports()]);
+    await Promise.all([loadAppSettings(), loadCategories(), loadListings(), loadReports(), refreshMyReferralCount(true)]);
     btn.disabled = false;
     btn.textContent = '✅ تم التحديث';
     setTimeout(() => { btn.textContent = '🔄 تحديث الصفحة'; }, 1200);
@@ -874,15 +1235,17 @@
     const btn = document.getElementById('adminBtn');
     const panel = document.getElementById('adminPanel');
     if (isAdminAuthenticated) {
-      btn.textContent = '🔓 خروج الإدارة';
+      btn.textContent = '🔓';
+      btn.title = 'خروج الإدارة';
       btn.style.background = '#b45309';
-      btn.style.color = '#fff';
+      btn.style.borderColor = '#fde68a';
       panel.classList.add('visible');
       loadReports();
     } else {
-      btn.textContent = '🔒 الإدارة';
-      btn.style.background = '#374151';
-      btn.style.color = '#d1d5db';
+      btn.textContent = '🔒';
+      btn.title = 'لوحة الإدارة';
+      btn.style.background = '#1f2937';
+      btn.style.borderColor = '#4b5563';
       panel.classList.remove('visible');
     }
   }
@@ -906,6 +1269,7 @@
       updateAdminUI();
       renderCategories();
       renderListings();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     } else {
       alert('الرمز السري غير صحيح!');
     }
@@ -1028,6 +1392,9 @@
   }
 
   function switchPage(pageId) {
+    if (pageId !== 'vip' && isFreeRewardClaim) {
+      resetVipFormToPaid();
+    }
     document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
     document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
     document.getElementById('page-' + pageId).classList.add('active');
@@ -1237,12 +1604,15 @@
   }
 
   function updateVipPrice() {
+    if (isFreeRewardClaim) return;
     const days = Math.max(1, parseInt(toEnglishDigits(document.getElementById('vipDays').value) || '1', 10));
     document.getElementById('vipPriceDisplay').textContent = `المبلغ المطلوب تحويله: ${days} شيكل (لمدة ${days} ${days === 1 ? 'يوم' : 'أيام'})`;
   }
 
   async function submitVipPayment() {
-    const days = Math.max(1, parseInt(toEnglishDigits(document.getElementById('vipDays').value) || '1', 10));
+    const days = isFreeRewardClaim ? 1 : Math.max(1, parseInt(toEnglishDigits(document.getElementById('vipDays').value) || '1', 10));
+    const amount = isFreeRewardClaim ? 0 : days;
+    const methodLabel = isFreeRewardClaim ? '🎁 مكافأة 10 زيارات حقيقية' : selectedPayMethod;
     const title = document.getElementById('vipTitle').value.trim();
     const category = document.getElementById('vipCat').value;
     const area = document.getElementById('vipArea').value;
@@ -1256,10 +1626,19 @@
     }
     if (!normalizedPhone) return alert('رقم الجوال غير صحيح!');
 
-    const autoOwnerPin = String(Math.floor(100000 + Math.random() * 900000));
-
     const btn = document.getElementById('vipSubmitBtn');
     btn.disabled = true; btn.textContent = 'جاري تسجيل الطلب...';
+
+    if (isFreeRewardClaim) {
+      const { data: claimedOk, error: claimErr } = await db.rpc('claim_referral_reward', { p_phone: normalizedPhone });
+      if (claimErr || !claimedOk) {
+        btn.disabled = false;
+        btn.textContent = '🎁 إرسال الإعلان للتثبيت المجاني (يوم واحد)';
+        return alert('عذراً، لم يكتمل رصيد الزيارات الحقيقية المؤكدة (10 زوار) لهذا الرقم.');
+      }
+    }
+
+    const autoOwnerPin = String(Math.floor(100000 + Math.random() * 900000));
 
     const { error } = await db.from('listings').insert([{
       title, category, area, details,
@@ -1270,16 +1649,27 @@
       is_active: true,
       owner_pin: autoOwnerPin,
       payment_status: 'pending_jpay',
-      payment_method: selectedPayMethod,
+      payment_method: methodLabel,
       payment_days: days,
-      payment_amount: days,
+      payment_amount: amount,
       payment_ref: ref
     }]);
 
-    btn.disabled = false; btn.textContent = '✅ تأكيد التحويل وإرسال الإعلان للتثبيت';
-    if (error) return alert('حدث خطأ أثناء إرسال الطلب: ' + error.message);
+    btn.disabled = false;
+    if (error) {
+      btn.textContent = isFreeRewardClaim ? '🎁 إرسال الإعلان للتثبيت المجاني (يوم واحد)' : '✅ تأكيد التحويل وإرسال الإعلان للتثبيت';
+      return alert('حدث خطأ أثناء إرسال الطلب: ' + error.message);
+    }
 
-    alert('تم استلام طلب التحويل عبر (' + selectedPayMethod + ') بنجاح! سيظهر إعلانك في الشريط الذهبي فور مطابقة الحوالة.');
+    if (isFreeRewardClaim) {
+      resetVipFormToPaid();
+      await refreshMyReferralCount(true);
+      alert('🎉 تم خصم 10 نقاط زيارات حقيقية وإرسال طلب يومك المجاني بنجاح! ستقوم الإدارة بتفعيله في الشريط الذهبي فوراً.');
+    } else {
+      btn.textContent = '✅ تأكيد التحويل وإرسال الإعلان للتثبيت';
+      alert('تم استلام طلب التحويل عبر (' + selectedPayMethod + ') بنجاح! سيظهر إعلانك في الشريط الذهبي فور مطابقة الحوالة.');
+    }
+
     await loadListings();
     switchPage('home');
   }
@@ -1328,7 +1718,10 @@
         <p class="card-details">${escapeHTML(item.details)}</p>
         <div class="card-footer-actions">
           <a class="btn-wa" href="https://wa.me/${waNum}?text=${msg}" target="_blank">💬 واتساب (${escapeHTML(item.whatsapp)})</a>
-          <button type="button" class="btn-report" onclick="reportListing('${item.id}', '${safeTitle}', '${safePhone}')">🚨 إبلاغ</button>
+          <div class="card-secondary-actions">
+            <button type="button" class="btn-share" onclick="shareListing('${item.id}')">🔗 مشاركة</button>
+            <button type="button" class="btn-report" onclick="reportListing('${item.id}', '${safeTitle}', '${safePhone}')">🚨 إبلاغ</button>
+          </div>
         </div>
         ${isAdminAuthenticated ? `
           <div class="admin-actions">
@@ -1375,16 +1768,16 @@
     const pendingBox = document.getElementById('pendingPaymentsBox');
     const pendingItems = allListings.filter(i => i.payment_status === 'pending_jpay');
     if (pendingItems.length) {
-      pendingBox.innerHTML = `<span class="admin-section-title" style="color:#fbbf24;">💳 طلبات تحويل بانتظار التفعيل (${pendingItems.length}):</span>` +
+      pendingBox.innerHTML = `<span class="admin-section-title" style="color:#fbbf24;">💳 طلبات التثبيت في الشريط الذهبي (${pendingItems.length}):</span>` +
         pendingItems.map(p => `
           <div class="pending-item">
             <div><strong>${escapeHTML(p.title)}</strong> — الوسيلة: <strong>${escapeHTML(p.payment_method || 'جوال باي')}</strong> | المبلغ: <strong>${p.payment_amount}₪</strong> (${p.payment_days} يوم)</div>
-            <div>جوال: ${escapeHTML(p.whatsapp)} | مرجع الحوالة: <strong>${escapeHTML(p.payment_ref)}</strong></div>
-            <button type="button" class="btn-sm btn-feat-toggle" style="margin-top:6px;" onclick="approveJpay('${p.id}')">✅ تأكيد التحويل وتثبيت في الشريط الذهبي</button>
+            <div>جوال: ${escapeHTML(p.whatsapp)} | المرجع: <strong>${escapeHTML(p.payment_ref)}</strong></div>
+            <button type="button" class="btn-sm btn-feat-toggle" style="margin-top:6px;" onclick="approveJpay('${p.id}')">✅ تأكيد وتثبيت في الشريط الذهبي</button>
           </div>
         `).join('');
     } else {
-      pendingBox.innerHTML = '<span style="font-size:0.82rem; color:#9ca3af;">لا توجد طلبات تحويل معلقة حالياً.</span>';
+      pendingBox.innerHTML = '<span style="font-size:0.82rem; color:#9ca3af;">لا توجد طلبات تثبيت معلقة حالياً.</span>';
     }
 
     const activeListings = allListings.filter(i => i.is_active !== false);
@@ -1392,7 +1785,7 @@
     const featured = activeListings.filter(i => i.is_featured);
     document.getElementById('featured-list').innerHTML = featured.length
       ? featured.map(createCardHTML).join('')
-      : '<div class="empty">☆ لا توجد إعلانات مميزة حالياً — احجز مكانك بـ 1 شيكل/يوم!</div>';
+      : '<div class="empty">☆ لا توجد إعلانات مميزة حالياً — احجز مكانك بـ 1 شيكل/يوم أو مجاناً بـ 10 زيارات!</div>';
 
     const filtered = activeListings.filter(i => {
       const matchQ = !q || i.title.toLowerCase().includes(q) || i.details.toLowerCase().includes(q);
@@ -1426,6 +1819,7 @@
     else loadListings();
   }
 
+  trackIncomingReferralVisit().then(() => refreshMyReferralCount(true));
   loadAppSettings();
   loadCategories();
   loadListings();
