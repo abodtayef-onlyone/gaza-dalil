@@ -21,7 +21,6 @@
       --badge-text: #374151;
     }
 
-    /* ===== ألوان الوضع الليلي (Dark Mode) ===== */
     body.dark-mode {
       --bg: #0b1120;
       --card: #1e293b;
@@ -84,7 +83,6 @@
       cursor: pointer;
       box-shadow: 0 4px 14px rgba(245, 158, 11, 0.45);
     }
-    .btn-next-welcome:active { transform: scale(0.98); }
 
     /* ===== الهيدر والساعة وزر الوضع الليلي ===== */
     header { background: var(--primary); color: #fff; padding: 12px 14px 0; text-align: center; position: sticky; top: 0; z-index: 30; box-shadow: 0 2px 8px rgba(0,0,0,0.2); }
@@ -123,7 +121,7 @@
     .page-view { display: none; }
     .page-view.active { display: block; }
 
-    /* ===== لوحة الإدارة المتكاملة ===== */
+    /* ===== لوحة الإدارة ===== */
     .admin-panel { display: none; background: #1f2937; color: #fff; border-radius: 14px; padding: 14px; margin-bottom: 16px; border: 2px solid #f59e0b; }
     .admin-panel.visible { display: block; }
     .admin-panel h3 { margin: 0 0 12px; font-size: 1.05rem; color: #fbbf24; }
@@ -140,7 +138,7 @@
     .pending-item { border-bottom: 1px solid #374151; padding: 8px 0; font-size: 0.85rem; }
     .pending-item:last-child { border-bottom: none; }
 
-    /* الشريط الذهبي المدفوع */
+    /* الشريط الذهبي */
     .featured-box { background: var(--gold-bg); border: 2px solid var(--gold-border); border-radius: 12px; padding: 14px; margin-bottom: 16px; }
     .featured-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
     .featured-header h2 { margin: 0; font-size: 1.05rem; color: #d97706; }
@@ -169,7 +167,7 @@
     .card-details { margin: 0 0 12px; font-size: 0.92rem; line-height: 1.5; color: var(--text); opacity: 0.92; white-space: pre-line; }
     .btn-wa { display: block; text-align: center; background: #16a34a; color: #fff; text-decoration: none; padding: 9px; border-radius: 8px; font-weight: bold; font-size: 0.92rem; }
 
-    /* النماذج والصفحات الداخلية */
+    /* النماذج */
     .form-card { background: var(--card); border-radius: 14px; padding: 18px; box-shadow: 0 1px 4px rgba(0,0,0,0.1); margin-bottom: 14px; }
     .form-card h2 { margin: 0 0 8px; font-size: 1.15rem; color: var(--primary); }
     body.dark-mode .form-card h2 { color: #34d399; }
@@ -178,12 +176,18 @@
     input, select, textarea { width: 100%; padding: 10px; margin-bottom: 12px; border: 1px solid var(--border); background: var(--input-bg); color: var(--text); border-radius: 8px; font-size: 0.95rem; }
     .hint-text { font-size: 0.78rem; color: var(--muted); margin-top: -8px; margin-bottom: 12px; }
 
-    /* صندوق كود التفعيل */
-    .otp-box { background: #f0fdf4; border: 1.5px dashed #16a34a; border-radius: 10px; padding: 12px; margin-bottom: 12px; color: #166534; }
-    body.dark-mode .otp-box { background: #064e3b; color: #dcfce7; }
-    .otp-code-display { font-size: 1.4rem; font-weight: bold; letter-spacing: 4px; color: #0f6b46; background: #fff; padding: 6px 14px; border-radius: 8px; display: inline-block; border: 1px solid #bbf7d0; margin: 6px 0; }
+    .verify-notice {
+      background: #f0fdf4;
+      border: 1.5px solid #86efac;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 14px;
+      font-size: 0.86rem;
+      color: #166534;
+      line-height: 1.5;
+    }
+    body.dark-mode .verify-notice { background: #064e3b; border-color: #059669; color: #dcfce7; }
 
-    /* أزرار اختيار وسيلة التحويل */
     .pay-methods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
     .pay-method-btn {
       background: var(--input-bg);
@@ -202,7 +206,6 @@
       color: #1d4ed8;
     }
 
-    /* صندوق بيانات التحويل */
     .jpay-box { background: #eff6ff; border: 2px solid #93c5fd; border-radius: 12px; padding: 14px; margin-bottom: 14px; color: #1e3a8a; }
     body.dark-mode .jpay-box { background: #172554; border-color: #3b82f6; color: #dbeafe; }
     .jpay-num { display: flex; justify-content: space-between; align-items: center; background: #fff; padding: 10px 12px; border-radius: 8px; border: 1px solid #bfdbfe; margin: 8px 0; }
@@ -210,14 +213,12 @@
     .btn-copy { background: #2563eb; color: #fff; border: none; padding: 6px 12px; border-radius: 6px; font-size: 0.82rem; font-weight: bold; cursor: pointer; }
     .price-summary { background: #fef3c7; color: #92400e; padding: 10px; border-radius: 8px; font-weight: bold; text-align: center; margin-bottom: 12px; font-size: 1rem; }
 
-    /* أزرار الإدارة والمستخدم */
     .admin-actions { display: flex; gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); }
     .btn-sm { flex: 1; padding: 8px; border: none; border-radius: 6px; font-size: 0.84rem; font-weight: bold; cursor: pointer; }
     .btn-feat-toggle { background: #fef3c7; color: #b45309; }
     .btn-edit { background: #dbeafe; color: #1e40af; }
     .btn-del { background: #fee2e2; color: #b91c1c; }
 
-    /* الشريط السفلي */
     .bottom-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #111827; padding: 10px 14px; display: flex; gap: 10px; z-index: 30; border-top: 1px solid #374151; }
     .bottom-bar a { flex: 1; background: #16a34a; color: #fff; text-align: center; padding: 11px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 0.9rem; }
     .bottom-bar button { background: #374151; color: #d1d5db; border: none; padding: 0 14px; border-radius: 8px; font-size: 0.82rem; cursor: pointer; }
@@ -226,7 +227,7 @@
 </head>
 <body>
 
-<!-- ==================== شاشة الترحيب الافتتاحية ولوحة غزة الفنية ==================== -->
+<!-- ==================== شاشة الترحيب الافتتاحية ==================== -->
 <div class="welcome-screen" id="welcomeScreen">
   <div class="welcome-card">
     <h1>أهلاً بك في دليل خدمات غزة 🇵🇸</h1>
@@ -279,7 +280,7 @@
   </div>
 </div>
 
-<!-- ==================== الهيدر والساعة وزر الوضع الليلي ==================== -->
+<!-- ==================== الهيدر ==================== -->
 <header>
   <div class="header-top">
     <h1>دليل خدمات غزة 🇵🇸</h1>
@@ -368,11 +369,11 @@
     <div id="regular-list"><div class="empty">جاري تحميل الإعلانات...</div></div>
   </div>
 
-  <!-- ==================== الصفحة 2: إضافة إعلان وتحديد أوقات العمل ==================== -->
+  <!-- ==================== الصفحة 2: إضافة إعلان (توليد رمز سري تلقائي + واتساب) ==================== -->
   <div class="page-view" id="page-add">
     <div class="form-card">
       <h2>➕ نشر خدمة أو إعلان مجاني موثق</h2>
-      <p class="sub">حدد أوقات تواجدك أو عملك بدقة، وأكد رقم جوالك الشخصي ليظهر إعلانك بمصداقية عالية.</p>
+      <p class="sub">أدخل بيانات خدمتك ورقم الواتساب الصحيح، وسيقوم النظام بتوليد رمز سري خاص بإعلانك وإرساله لك عبر واتساب تلقائياً.</p>
 
       <label>عنوان الخدمة أو الإعلان *</label>
       <input type="text" id="fTitle" placeholder="مثال: نقطة شحن الأمل - شحن جوالات وبطاريات" />
@@ -403,29 +404,14 @@
       <textarea id="fDetails" rows="3" placeholder="اكتب العنوان بالتفصيل، المعالم القريبة، والأسعار..."></textarea>
 
       <label>رقم الجوال الشخصي (واتساب) *</label>
-      <div style="display:flex; gap:8px; margin-bottom:10px;">
-        <input type="tel" id="fWa" dir="ltr" placeholder="0595571070 أو +970595571070" style="margin-bottom:0; text-align:right;" oninput="resetOtpState()" />
-        <button type="button" class="btn-add" style="white-space:nowrap;" onclick="generatePhoneOtp()">إرسال كود التحقق</button>
-      </div>
+      <input type="tel" id="fWa" dir="ltr" placeholder="0595571070 أو +970595571070" style="text-align:right;" />
       <div class="hint-text">يقبل الأرقام التي تبدأ بـ 059 أو 056 (10 أرقام) أو بمقدمة الواتساب +970 / +972 (12-13 رقماً).</div>
 
-      <div class="otp-box" id="otpSection" style="display:none;">
-        <div style="font-size:0.88rem;">
-          <strong>🔐 خطوة تأكيد الجوال للمصداقية:</strong><br/>
-          1. اضغط على الزر الأخضر لتأكيد رقمك عبر واتساب بكود التفعيل، أو أدخل الكود الظاهر أدناه:
-        </div>
-        <div style="text-align:center;">
-          <div class="otp-code-display" id="generatedOtpText">----</div>
-        </div>
-        <a id="waVerifyLink" href="#" target="_blank" class="btn-wa" style="margin-bottom:10px; background:#0f6b46;">📲 تأكيد ملكية الرقم عبر واتساب</a>
-        <label>أدخل كود التحقق المكون من 4 أرقام لتفعيل النشر:</label>
-        <input type="number" id="fOtpInput" placeholder="اكتب الكود هنا..." />
+      <div class="verify-notice">
+        🔐 <strong>توثيق تلقائي وإرسال الرمز السري عبر واتساب:</strong> لا حاجة لاختيار كلمة سر يدوياً؛ عند الضغط على زر النشر أدناه سيولّد النظام رمزاً سرياً فريداً (6 أرقام) لإدارة إعلانك ويرسله مع رسالة التوثيق في واتساب للاحتفاظ به.
       </div>
 
-      <label>اختر رمزاً سرياً لإعلانك (4 أرقام) — لتعديل أو حذف إعلانك لاحقاً *</label>
-      <input type="password" id="fOwnerPin" maxlength="6" placeholder="مثال: 1234" />
-
-      <button class="btn-add" style="width:100%; padding:12px; font-size:1rem;" id="saveBtn" onclick="submitListing()">✅ تأكيد ونشر الإعلان الآن</button>
+      <button type="button" class="btn-add" style="width:100%; padding:13px; font-size:1rem;" id="saveBtn" onclick="submitListing()">✅ نشر الإعلان وإرسال الرمز السري عبر واتساب</button>
     </div>
   </div>
 
@@ -433,12 +419,12 @@
   <div class="page-view" id="page-myads">
     <div class="form-card">
       <h2>👤 إدارة إعلاناتي (تعديل أو حذف)</h2>
-      <p class="sub">أدخل رقم جوالك الشخصي والرمز السري الذي اخترته عند نشر الإعلان لتتمكن من تعديل بياناته أو حذفه نهائياً.</p>
+      <p class="sub">أدخل رقم جوالك الشخصي والرمز السري المرسل لك عبر واتساب لتتمكن من تعديل بيانات إعلانك أو حذفه نهائياً.</p>
       <label>رقم الجوال المسجل في الإعلان</label>
       <input type="tel" id="myPhoneInput" dir="ltr" style="text-align:right;" placeholder="0595571070 أو +970595571070" />
       <label>الرمز السري للإعلان</label>
       <input type="password" id="myPinInput" placeholder="أدخل الرمز السري..." />
-      <button class="btn-add" style="width:100%; padding:11px;" onclick="searchMyAds()">🔍 عرض إعلاناتي</button>
+      <button type="button" class="btn-add" style="width:100%; padding:11px;" onclick="searchMyAds()">🔍 عرض إعلاناتي</button>
     </div>
     <div id="myAdsResults"></div>
   </div>
@@ -464,7 +450,7 @@
         </div>
         <div class="jpay-num">
           <strong id="jpayWalletNum">0595571070</strong>
-          <button class="btn-copy" onclick="copyWalletNumber()">📋 نسخ الرقم</button>
+          <button type="button" class="btn-copy" onclick="copyWalletNumber()">📋 نسخ الرقم</button>
         </div>
         <div style="font-size:0.82rem;">3. أدخل بيانات إعلانك ورقم الحوالة بالأسفل وسيتم تفعيله فوراً.</div>
       </div>
@@ -507,10 +493,7 @@
       <label>رقم الحوالة المرجعي (أو اسم/رقم الحساب المحوِّل) *</label>
       <input type="text" id="vipRef" placeholder="مثال: رقم العملية 84920 أو محوّل من 0599..." />
 
-      <label>رمز سري لإعلانك (لتعديله أو حذفه لاحقاً) *</label>
-      <input type="password" id="vipPin" placeholder="مثال: 1234" />
-
-      <button class="btn-gold" style="width:100%; padding:13px; font-size:1rem; margin-bottom:10px;" id="vipSubmitBtn" onclick="submitVipPayment()">✅ تأكيد التحويل وإرسال الإعلان للتثبيت</button>
+      <button type="button" class="btn-gold" style="width:100%; padding:13px; font-size:1rem; margin-bottom:10px;" id="vipSubmitBtn" onclick="submitVipPayment()">✅ تأكيد التحويل وإرسال الإعلان للتثبيت</button>
 
       <a class="btn-wa" style="background:#374151;" href="https://wa.me/970595571070?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%AD%D9%88%D9%91%D9%84%D8%AA%20%D9%84%D8%AA%D8%AB%D8%A8%D9%8A%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20%D9%85%D9%85%D9%8A%D8%B2%20%D9%88%D9%88%D8%A7%D8%AC%D9%87%D8%AA%20%D8%AE%D9%84%D9%84%D8%A7%D9%8B%20/%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%AA%D9%81%D8%B9%D9%8A%D9%84" target="_blank">🛠️ واجهت خللاً في التحويل؟ تواصل مع الإدارة مباشرة</a>
     </div>
@@ -520,7 +503,7 @@
 <!-- الشريط السفلي -->
 <div class="bottom-bar">
   <a href="https://wa.me/970595571070?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%85%D8%B9%D9%83%D9%85%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D8%AF%D9%84%D9%8A%D9%84%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D8%BA%D8%B2%D8%A9" target="_blank">💬 الدعم الفني واتساب</a>
-  <button id="adminBtn" onclick="handleAdminAuth()">🔒 الإدارة</button>
+  <button type="button" id="adminBtn" onclick="handleAdminAuth()">🔒 الإدارة</button>
 </div>
 
 <script>
@@ -533,10 +516,13 @@
   let selectedCat = '';
   let adminPin = localStorage.getItem('gaza_admin_pin') || '';
   let isAdminAuthenticated = false;
-  let currentOtpCode = '';
   let selectedPayMethod = 'Jawwal Pay';
 
-  /* ===== الوضع الليلي / النهاري حسب رغبة الزائر ===== */
+  function toEnglishDigits(str) {
+    return String(str || '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+  }
+
+  /* ===== الوضع الليلي / النهاري ===== */
   function applySavedDarkMode() {
     const isDark = localStorage.getItem('gaza_dark_mode') === '1';
     document.body.classList.toggle('dark-mode', isDark);
@@ -552,7 +538,7 @@
   }
   applySavedDarkMode();
 
-  /* ===== الساعة الحية بتوقيت فلسطين/غزة ===== */
+  /* ===== الساعة الحية ===== */
   function updateLiveClock() {
     const now = new Date();
     const timeStr = now.toLocaleTimeString('en-US', {
@@ -691,7 +677,7 @@
 
   function validateAndNormalizePhone(rawInput) {
     if (!rawInput) return null;
-    let digits = String(rawInput).replace(/\D/g, '');
+    let digits = toEnglishDigits(rawInput).replace(/\D/g, '');
     if (/^05[69]\d{7}$/.test(digits)) return digits;
     if (/^(970|972)5[69]\d{7}$/.test(digits)) return '0' + digits.slice(3);
     if (/^(970|972)05[69]\d{7}$/.test(digits)) return digits.slice(3);
@@ -755,25 +741,7 @@
     renderListings();
   }
 
-  function resetOtpState() {
-    currentOtpCode = '';
-    document.getElementById('otpSection').style.display = 'none';
-    document.getElementById('fOtpInput').value = '';
-  }
-
-  function generatePhoneOtp() {
-    const normalizedPhone = validateAndNormalizePhone(document.getElementById('fWa').value);
-    if (!normalizedPhone) {
-      alert('رقم الجوال غير صحيح!\nيجب أن يبدأ بـ 059 أو 056 (10 أرقام مثل 0595571070) أو بمقدمة الواتساب +970 / +972 (12-13 رقماً).');
-      return;
-    }
-    currentOtpCode = String(Math.floor(1000 + Math.random() * 9000));
-    document.getElementById('generatedOtpText').textContent = currentOtpCode;
-    const msg = encodeURIComponent(`تأكيد رقم الجوال (${normalizedPhone}) في دليل خدمات غزة — كود التفعيل: ${currentOtpCode}`);
-    document.getElementById('waVerifyLink').href = `https://wa.me/970595571070?text=${msg}`;
-    document.getElementById('otpSection').style.display = 'block';
-  }
-
+  /* ===== نشر الإعلان وتوليد رمز سري تلقائي وإرساله عبر واتساب ===== */
   async function submitListing() {
     const title = document.getElementById('fTitle').value.trim();
     const category = document.getElementById('fCat').value;
@@ -781,44 +749,61 @@
     const workHours = getSelectedWorkHours('f');
     const details = document.getElementById('fDetails').value.trim();
     const normalizedPhone = validateAndNormalizePhone(document.getElementById('fWa').value);
-    const enteredOtp = document.getElementById('fOtpInput').value.trim();
-    const ownerPin = document.getElementById('fOwnerPin').value.trim();
 
-    if (!title || !details) return alert('يرجى تعبئة عنوان الخدمة والتفاصيل.');
-    if (!normalizedPhone) return alert('رقم الجوال غير صحيح!');
-    if (!currentOtpCode) return alert('يرجى الضغط على زر "إرسال كود التحقق" أولاً.');
-    if (enteredOtp !== currentOtpCode) return alert('كود التحقق غير مطابق!');
-    if (ownerPin.length < 4) return alert('يرجى اختيار رمز سري من 4 أرقام على الأقل.');
+    if (!title) return alert('يرجى كتابة عنوان الخدمة أو الإعلان.');
+    if (!details) return alert('يرجى كتابة تفاصيل الخدمة والعنوان.');
+    if (!normalizedPhone) return alert('رقم الجوال غير صحيح! يجب أن يبدأ بـ 059 أو 056 (10 أرقام) أو بمقدمة الواتساب +970 / +972.');
+
+    // توليد رمز سري تلقائي من 6 أرقام خاص بالإعلان
+    const autoOwnerPin = String(Math.floor(100000 + Math.random() * 900000));
 
     const btn = document.getElementById('saveBtn');
-    btn.disabled = true; btn.textContent = 'جاري النشر...';
+    btn.disabled = true;
+    btn.textContent = 'جاري نشر الإعلان...';
 
     const { error } = await db.from('listings').insert([{
-      title, category, area, details,
+      title,
+      category,
+      area,
+      details,
       work_hours: workHours,
       whatsapp: normalizedPhone,
       is_featured: false,
       is_verified: true,
-      owner_pin: ownerPin,
+      owner_pin: autoOwnerPin,
       payment_status: 'free'
     }]);
 
-    btn.disabled = false; btn.textContent = '✅ تأكيد ونشر الإعلان الآن';
-    if (error) return alert('حدث خطأ أثناء النشر.');
+    btn.disabled = false;
+    btn.textContent = '✅ نشر الإعلان وإرسال الرمز السري عبر واتساب';
 
-    alert('تم نشر إعلانك الموثق بنجاح! احفظ رقمك (' + normalizedPhone + ') ورمزك السري (' + ownerPin + ').');
+    if (error) {
+      alert('تعذر النشر بسبب قاعدة البيانات: ' + error.message);
+      return;
+    }
+
+    alert('تم نشر إعلانك بنجاح!\nسيتم فتح واتساب الآن لإرسال بيانات إعلانك والرمز السري الخاص بك (' + autoOwnerPin + ') للاحتفاظ به.');
+
+    const verifyMsg = encodeURIComponent(
+      `✅ تم نشر وتوثيق إعلانك في دليل خدمات غزة:\n` +
+      `• الخدمة: ${title}\n` +
+      `• رقم الجوال: ${normalizedPhone}\n` +
+      `• الرمز السري لإدارة إعلانك: ${autoOwnerPin}\n` +
+      `(احتفظ بهذه الرسالة لتتمكن من تعديل أو حذف إعلانك من قسم "إعلاناتي")`
+    );
+    window.open(`https://wa.me/970595571070?text=${verifyMsg}`, '_blank');
+
     document.getElementById('fTitle').value = '';
     document.getElementById('fDetails').value = '';
     document.getElementById('fWa').value = '';
-    document.getElementById('fOwnerPin').value = '';
-    resetOtpState();
     await loadListings();
     switchPage('home');
   }
 
+  /* ===== إدارة إعلانات المستخدم ===== */
   async function searchMyAds() {
     const normalizedPhone = validateAndNormalizePhone(document.getElementById('myPhoneInput').value);
-    const pin = document.getElementById('myPinInput').value.trim();
+    const pin = toEnglishDigits(document.getElementById('myPinInput').value.trim());
     const container = document.getElementById('myAdsResults');
 
     if (!normalizedPhone) return alert('يرجى إدخال رقم جوال صحيح.');
@@ -848,8 +833,8 @@
         <label>التفاصيل</label>
         <textarea id="ed-details-${item.id}" rows="3">${escapeHTML(item.details)}</textarea>
         <div class="admin-actions">
-          <button class="btn-sm btn-edit" onclick="saveUserEdit('${item.id}', '${escapeHTML(item.whatsapp)}', '${pin}')">💾 حفظ التعديلات</button>
-          <button class="btn-sm btn-del" onclick="deleteUserAd('${item.id}', '${escapeHTML(item.whatsapp)}', '${pin}')">🗑️ حذف الإعلان نهائياً</button>
+          <button type="button" class="btn-sm btn-edit" onclick="saveUserEdit('${item.id}', '${escapeHTML(item.whatsapp)}', '${pin}')">💾 حفظ التعديلات</button>
+          <button type="button" class="btn-sm btn-del" onclick="deleteUserAd('${item.id}', '${escapeHTML(item.whatsapp)}', '${pin}')">🗑️ حذف الإعلان نهائياً</button>
         </div>
       </div>
     `).join('');
@@ -883,13 +868,14 @@
     searchMyAds();
   }
 
+  /* ===== مكان التحويل ===== */
   function updateVipPrice() {
-    const days = Math.max(1, parseInt(document.getElementById('vipDays').value || '1', 10));
+    const days = Math.max(1, parseInt(toEnglishDigits(document.getElementById('vipDays').value) || '1', 10));
     document.getElementById('vipPriceDisplay').textContent = `المبلغ المطلوب تحويله: ${days} شيكل (لمدة ${days} ${days === 1 ? 'يوم' : 'أيام'})`;
   }
 
   async function submitVipPayment() {
-    const days = Math.max(1, parseInt(document.getElementById('vipDays').value || '1', 10));
+    const days = Math.max(1, parseInt(toEnglishDigits(document.getElementById('vipDays').value) || '1', 10));
     const title = document.getElementById('vipTitle').value.trim();
     const category = document.getElementById('vipCat').value;
     const area = document.getElementById('vipArea').value;
@@ -897,12 +883,13 @@
     const details = document.getElementById('vipDetails').value.trim();
     const normalizedPhone = validateAndNormalizePhone(document.getElementById('vipPhone').value);
     const ref = document.getElementById('vipRef').value.trim();
-    const ownerPin = document.getElementById('vipPin').value.trim();
 
-    if (!title || !details || !ref || ownerPin.length < 4) {
-      return alert('يرجى تعبئة جميع البيانات ورقم الحوالة والرمز السري (4 أرقام على الأقل).');
+    if (!title || !details || !ref) {
+      return alert('يرجى تعبئة جميع البيانات ورقم الحوالة المرجعي.');
     }
     if (!normalizedPhone) return alert('رقم الجوال غير صحيح!');
+
+    const autoOwnerPin = String(Math.floor(100000 + Math.random() * 900000));
 
     const btn = document.getElementById('vipSubmitBtn');
     btn.disabled = true; btn.textContent = 'جاري تسجيل الطلب...';
@@ -913,7 +900,7 @@
       whatsapp: normalizedPhone,
       is_featured: false,
       is_verified: true,
-      owner_pin: ownerPin,
+      owner_pin: autoOwnerPin,
       payment_status: 'pending_jpay',
       payment_method: selectedPayMethod,
       payment_days: days,
@@ -922,13 +909,14 @@
     }]);
 
     btn.disabled = false; btn.textContent = '✅ تأكيد التحويل وإرسال الإعلان للتثبيت';
-    if (error) return alert('حدث خطأ أثناء إرسال الطلب.');
+    if (error) return alert('حدث خطأ أثناء إرسال الطلب: ' + error.message);
 
-    alert('تم استلام طلب التحويل عبر (' + selectedPayMethod + ') بنجاح! سيظهر إعلانك في الشريط الذهبي فور مطابقة الحوالة.');
+    alert('تم استلام طلب التحويل عبر (' + selectedPayMethod + ') بنجاح!\nرمزك السري لإدارة إعلانك هو: ' + autoOwnerPin + '\nسيظهر إعلانك في الشريط الذهبي فور مطابقة الحوالة.');
     await loadListings();
     switchPage('home');
   }
 
+  /* ===== عرض الإعلانات ===== */
   async function loadListings() {
     const { data, error } = await db.from('listings').select('*').order('created_at', { ascending: false });
     if (error) {
@@ -946,7 +934,7 @@
   }
 
   function formatWa(num) {
-    let clean = String(num).replace(/\D/g, '');
+    let clean = toEnglishDigits(num).replace(/\D/g, '');
     if (clean.startsWith('05')) clean = '970' + clean.substring(1);
     return clean;
   }
@@ -971,10 +959,10 @@
         <a class="btn-wa" href="https://wa.me/${waNum}?text=${msg}" target="_blank">تواصل عبر واتساب (${escapeHTML(item.whatsapp)})</a>
         ${isAdminAuthenticated ? `
           <div class="admin-actions">
-            <button class="btn-sm btn-feat-toggle" onclick="toggleFeatured('${item.id}')">
+            <button type="button" class="btn-sm btn-feat-toggle" onclick="toggleFeatured('${item.id}')">
               ${item.is_featured ? '⬇️ إلغاء التمييز' : '⭐ ترقية للشريط الذهبي'}
             </button>
-            <button class="btn-sm btn-del" onclick="deleteListing('${item.id}')">🗑️ حذف</button>
+            <button type="button" class="btn-sm btn-del" onclick="deleteListing('${item.id}')">🗑️ حذف</button>
           </div>
         ` : ''}
       </div>
@@ -997,7 +985,7 @@
           <div class="pending-item">
             <div><strong>${escapeHTML(p.title)}</strong> — الوسيلة: <strong>${escapeHTML(p.payment_method || 'جوال باي')}</strong> | المبلغ: <strong>${p.payment_amount}₪</strong> (${p.payment_days} يوم)</div>
             <div>جوال: ${escapeHTML(p.whatsapp)} | مرجع الحوالة: <strong>${escapeHTML(p.payment_ref)}</strong></div>
-            <button class="btn-sm btn-feat-toggle" style="margin-top:6px;" onclick="approveJpay('${p.id}')">✅ تأكيد التحويل وتثبيت في الشريط الذهبي</button>
+            <button type="button" class="btn-sm btn-feat-toggle" style="margin-top:6px;" onclick="approveJpay('${p.id}')">✅ تأكيد التحويل وتثبيت في الشريط الذهبي</button>
           </div>
         `).join('');
     } else {
@@ -1047,4 +1035,3 @@
 </script>
 </body>
 </html>
-
