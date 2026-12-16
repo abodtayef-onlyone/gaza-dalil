@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>دليل خدمات غزة | خدمات موثقة وإعلانات حية</title>
+  <title>دليل خدمات غزة | المنصة الرسمية للخدمات الموثقة</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
@@ -35,20 +35,33 @@
     }
 
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    html, body {
+
+    html {
       margin: 0;
       padding: 0;
       width: 100%;
-      max-width: 100%;
+      overflow-y: auto;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0 0 28px 0;
+      width: 100%;
       overflow-x: hidden;
-      overscroll-behavior: none;
       background-color: var(--bg);
       color: var(--text);
-    }
-    body {
-      padding-bottom: 32px;
       min-height: 100dvh;
       transition: background-color 0.25s, color 0.25s;
+    }
+
+    html::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-color: var(--bg);
+      z-index: -1;
+      pointer-events: none;
     }
 
     .preview-banner {
@@ -78,7 +91,7 @@
       overflow-y: auto;
     }
     .welcome-card {
-      max-width: 440px;
+      max-width: 460px;
       width: 100%;
       background: rgba(255, 255, 255, 0.1);
       backdrop-filter: blur(8px);
@@ -110,41 +123,41 @@
     }
 
     /* الهيدر وشريط الأخبار المتحرك */
-    header { background: var(--primary); color: #fff; padding: 10px 12px 0; text-align: center; position: sticky; top: 0; z-index: 30; box-shadow: 0 2px 8px rgba(0,0,0,0.2); width: 100%; }
-    .header-top { display: flex; justify-content: space-between; align-items: center; max-width: 720px; margin: 0 auto 6px; gap: 6px; }
-    header h1 { margin: 0; font-size: 1.12rem; text-align: right; white-space: nowrap; user-select: none; cursor: default; }
+    header { background: var(--primary); color: #fff; padding: 12px 14px 0; text-align: center; position: sticky; top: 0; z-index: 30; box-shadow: 0 2px 10px rgba(0,0,0,0.18); width: 100%; }
+    .header-top { display: flex; justify-content: space-between; align-items: center; max-width: 980px; margin: 0 auto 8px; gap: 8px; }
+    header h1 { margin: 0; font-size: 1.18rem; text-align: right; white-space: nowrap; user-select: none; cursor: default; display: flex; align-items: center; gap: 6px; }
     .header-tools { display: flex; align-items: center; gap: 6px; }
     .dark-toggle-btn {
       background: rgba(0, 0, 0, 0.28);
       color: #fde68a;
       border: 1px solid rgba(255, 255, 255, 0.25);
-      padding: 6px 10px;
+      padding: 6px 12px;
       border-radius: 10px;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: bold;
       cursor: pointer;
       white-space: nowrap;
     }
 
-    .status-clock-row { display: flex; align-items: stretch; gap: 6px; max-width: 720px; margin: 0 auto 8px; }
+    .status-clock-row { display: flex; align-items: stretch; gap: 8px; max-width: 980px; margin: 0 auto 10px; }
     .news-ticker-box {
       flex: 1;
       min-width: 0;
       background: rgba(0, 0, 0, 0.28);
       border: 1px solid rgba(255, 255, 255, 0.22);
       border-radius: 10px;
-      padding: 4px 8px;
+      padding: 5px 10px;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       overflow: hidden;
     }
     .ticker-badge {
       background: #dc2626;
       color: #fff;
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       font-weight: bold;
-      padding: 2px 7px;
+      padding: 2px 8px;
       border-radius: 6px;
       white-space: nowrap;
       flex-shrink: 0;
@@ -157,10 +170,10 @@
     }
     .ticker-marquee span {
       display: inline-block;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 600;
       color: #fef08a;
-      animation: aljazeeraScroll 16s linear infinite;
+      animation: aljazeeraScroll 18s linear infinite;
     }
     @keyframes aljazeeraScroll {
       0% { transform: translateX(-100%); }
@@ -170,9 +183,9 @@
     .live-clock {
       background: rgba(0, 0, 0, 0.28);
       border: 1px solid rgba(255, 255, 255, 0.22);
-      padding: 4px 9px;
+      padding: 5px 10px;
       border-radius: 10px;
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       line-height: 1.25;
       text-align: left;
       white-space: nowrap;
@@ -181,50 +194,72 @@
       flex-direction: column;
       justify-content: center;
     }
-    .live-clock strong { color: #fde68a; display: block; font-size: 0.8rem; direction: ltr; }
+    .live-clock strong { color: #fde68a; display: block; font-size: 0.82rem; direction: ltr; }
 
-    .nav-tabs { display: flex; gap: 4px; max-width: 720px; margin: 0 auto; overflow-x: auto; scrollbar-width: none; }
+    .nav-tabs { display: flex; gap: 6px; max-width: 980px; margin: 0 auto; overflow-x: auto; scrollbar-width: none; }
     .nav-tabs::-webkit-scrollbar { display: none; }
-    .nav-tab { flex: 1; background: rgba(255,255,255,0.14); color: #fff; border: none; padding: 10px 6px; border-radius: 10px 10px 0 0; font-size: 0.8rem; font-weight: bold; cursor: pointer; white-space: nowrap; }
+    .nav-tab { flex: 1; background: rgba(255,255,255,0.14); color: #fff; border: none; padding: 10px 8px; border-radius: 10px 10px 0 0; font-size: 0.84rem; font-weight: bold; cursor: pointer; white-space: nowrap; transition: background 0.2s; }
     .nav-tab.active { background: var(--bg); color: var(--primary); }
     body.dark-mode .nav-tab.active { color: #34d399; }
     .nav-tab.admin-secret-tab { background: rgba(245, 158, 11, 0.28); color: #fde68a; border: 1px solid rgba(251, 191, 36, 0.45); border-bottom: none; }
     .nav-tab.admin-secret-tab.active { background: var(--bg); color: #d97706; }
 
-    .container { width: 100%; max-width: 720px; margin: 0 auto; padding: 14px; }
+    /* حاوية متجاوبة للجوال واللابتوب */
+    .container { width: 100%; max-width: 980px; margin: 0 auto; padding: 16px; }
     .page-view { display: none; width: 100%; }
     .page-view.active { display: block; }
+
+    /* شبكة عرض الإعلانات الاحترافية على اللابتوب */
+    .listings-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 768px) {
+      .listings-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+      .controls-row {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 10px;
+      }
+      .controls-row input, .controls-row select {
+        margin-bottom: 10px;
+      }
+    }
 
     /* شريط مكافآت الإحالة */
     .share-reward-banner {
       background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
       color: #fff;
-      border-radius: 12px;
-      padding: 11px 14px;
-      margin-bottom: 14px;
-      box-shadow: 0 3px 10px rgba(29, 78, 216, 0.25);
+      border-radius: 14px;
+      padding: 13px 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.22);
     }
     .share-reward-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .share-reward-info { font-size: 0.83rem; line-height: 1.45; }
+    .share-reward-info { font-size: 0.85rem; line-height: 1.5; }
     .share-reward-info strong { color: #fde047; }
     .share-progress-pill {
       background: rgba(255,255,255,0.2);
       border: 1px solid rgba(255,255,255,0.35);
-      padding: 5px 10px;
+      padding: 5px 12px;
       border-radius: 20px;
       font-weight: bold;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       white-space: nowrap;
       flex-shrink: 0;
     }
-    .share-reward-controls { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+    .share-reward-controls { display: flex; gap: 8px; margin-top: 9px; flex-wrap: wrap; }
     .btn-ref-action {
       background: rgba(255,255,255,0.18);
       color: #fff;
       border: 1px solid rgba(255,255,255,0.35);
-      padding: 6px 10px;
+      padding: 6px 12px;
       border-radius: 8px;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: bold;
       cursor: pointer;
     }
@@ -232,22 +267,22 @@
       background: #f59e0b;
       color: #111827;
       border: none;
-      padding: 7px 12px;
+      padding: 7px 14px;
       border-radius: 8px;
       font-weight: bold;
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       cursor: pointer;
       white-space: nowrap;
     }
 
     /* لوحة الإدارة داخل تبويب الإدارة */
-    .admin-panel { display: none; background: #1f2937; color: #fff; border-radius: 14px; padding: 14px; margin-bottom: 16px; border: 2px solid #f59e0b; }
+    .admin-panel { display: none; background: #1f2937; color: #fff; border-radius: 14px; padding: 16px; margin-bottom: 18px; border: 2px solid #f59e0b; }
     .admin-panel.visible { display: block; }
     .admin-panel-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .admin-panel h3 { margin: 0; font-size: 1.05rem; color: #fbbf24; }
+    .admin-panel h3 { margin: 0; font-size: 1.08rem; color: #fbbf24; }
     .btn-admin-logout { background: #dc2626; color: #fff; border: none; padding: 6px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: bold; cursor: pointer; }
-    .admin-section { background: #111827; border-radius: 10px; padding: 10px; margin-bottom: 10px; border: 1px solid #374151; }
-    .admin-section-title { font-size: 0.86rem; font-weight: bold; color: #93c5fd; margin-bottom: 8px; display: block; }
+    .admin-section { background: #111827; border-radius: 10px; padding: 12px; margin-bottom: 10px; border: 1px solid #374151; }
+    .admin-section-title { font-size: 0.88rem; font-weight: bold; color: #93c5fd; margin-bottom: 8px; display: block; }
     .admin-row { display: flex; gap: 8px; align-items: center; }
     .admin-row input { flex: 1; padding: 8px 10px; border-radius: 8px; border: none; font-size: 0.88rem; margin-bottom: 0; background: #fff; color: #111827; }
     .admin-row button { background: #f59e0b; color: #111827; border: none; padding: 9px 12px; border-radius: 8px; font-weight: bold; cursor: pointer; white-space: nowrap; font-size: 0.84rem; }
@@ -282,80 +317,92 @@
     }
 
     /* دفتر المبيعات والأرباح */
-    .profit-summary-box { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 14px; }
+    .profit-summary-box { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
     .profit-stat-card {
       background: linear-gradient(135deg, #065f46, #047857);
       color: #fff;
       border-radius: 12px;
-      padding: 12px;
+      padding: 14px;
       text-align: center;
     }
     .profit-stat-card.gold-stat { background: linear-gradient(135deg, #b45309, #d97706); }
-    .profit-stat-card span { display: block; font-size: 0.78rem; opacity: 0.9; }
-    .profit-stat-card strong { display: block; font-size: 1.35rem; margin-top: 4px; }
-    .sales-table-wrap { overflow-x: auto; margin-top: 10px; }
-    .sales-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
-    .sales-table th, .sales-table td { border: 1px solid var(--border); padding: 7px 6px; text-align: right; }
+    .profit-stat-card span { display: block; font-size: 0.8rem; opacity: 0.92; }
+    .profit-stat-card strong { display: block; font-size: 1.4rem; margin-top: 4px; }
+    .sales-table-wrap { overflow-x: auto; margin-top: 12px; }
+    .sales-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    .sales-table th, .sales-table td { border: 1px solid var(--border); padding: 8px 6px; text-align: right; }
     .sales-table th { background: var(--badge-bg); color: var(--text); }
 
     /* الشريط الذهبي والبحث والبطاقات */
-    .featured-box { background: var(--gold-bg); border: 2px solid var(--gold-border); border-radius: 12px; padding: 14px; margin-bottom: 16px; }
-    .featured-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 6px; }
-    .featured-header h2 { margin: 0; font-size: 1rem; color: #d97706; }
+    .featured-box { background: var(--gold-bg); border: 2px solid var(--gold-border); border-radius: 14px; padding: 15px; margin-bottom: 16px; }
+    .featured-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; }
+    .featured-header h2 { margin: 0; font-size: 1.05rem; color: #d97706; }
     body.dark-mode .featured-header h2 { color: #fbbf24; }
-    .btn-gold { background: var(--gold); color: #fff; border: none; padding: 7px 10px; border-radius: 8px; font-weight: bold; font-size: 0.82rem; cursor: pointer; white-space: nowrap; }
+    .btn-gold { background: var(--gold); color: #fff; border: none; padding: 8px 12px; border-radius: 8px; font-weight: bold; font-size: 0.84rem; cursor: pointer; white-space: nowrap; }
 
-    .controls { background: var(--card); padding: 12px; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); margin-bottom: 14px; }
-    .controls input, .controls select { width: 100%; padding: 10px; border: 1px solid var(--border); background: var(--input-bg); color: var(--text); border-radius: 8px; font-size: 0.95rem; margin-bottom: 10px; }
+    .controls { background: var(--card); padding: 14px; border-radius: 14px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); margin-bottom: 16px; }
+    .controls input, .controls select { width: 100%; padding: 10px 12px; border: 1px solid var(--border); background: var(--input-bg); color: var(--text); border-radius: 8px; font-size: 0.95rem; margin-bottom: 10px; }
     .cats { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; }
-    .cat-btn { background: var(--badge-bg); color: var(--badge-text); border: 1px solid var(--border); padding: 6px 12px; border-radius: 20px; font-size: 0.85rem; white-space: nowrap; cursor: pointer; }
+    .cat-btn { background: var(--badge-bg); color: var(--badge-text); border: 1px solid var(--border); padding: 6px 14px; border-radius: 20px; font-size: 0.86rem; white-space: nowrap; cursor: pointer; transition: all 0.15s; }
     .cat-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); font-weight: bold; }
 
-    .section-title { display: flex; justify-content: space-between; align-items: center; margin: 12px 0; }
-    .section-title h3 { margin: 0; font-size: 1.05rem; }
-    .btn-add { background: var(--primary); color: #fff; border: none; padding: 8px 14px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 0.88rem; display: inline-flex; align-items: center; gap: 5px; }
-    .btn-refresh { background: var(--primary); color: #fff; border: none; padding: 7px 12px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 0.84rem; display: inline-flex; align-items: center; gap: 4px; }
+    .section-title { display: flex; justify-content: space-between; align-items: center; margin: 14px 0; }
+    .section-title h3 { margin: 0; font-size: 1.08rem; }
+    .btn-add { background: var(--primary); color: #fff; border: none; padding: 9px 15px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 6px; }
+    .btn-refresh { background: var(--primary); color: #fff; border: none; padding: 7px 13px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 5px; }
 
-    .card { background: var(--card); border-radius: 12px; padding: 14px; margin-bottom: 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border-right: 4px solid var(--primary); word-wrap: break-word; }
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 15px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+      border-right: 4px solid var(--primary);
+      word-wrap: break-word;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.12); }
     .card.is-featured { border-right-color: var(--gold); }
-    .card-title { font-weight: bold; font-size: 1.05rem; margin: 0 0 6px; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-    .verified-tag { background: #dcfce7; color: #15803d; font-size: 0.72rem; padding: 2px 7px; border-radius: 12px; font-weight: bold; white-space: nowrap; flex-shrink: 0; }
-    .badges { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
-    .badge { background: var(--badge-bg); color: var(--badge-text); padding: 3px 8px; border-radius: 6px; font-size: 0.78rem; }
-    .badge-area { background: #dcfce7; color: #166534; }
+    .card-title { font-weight: bold; font-size: 1.06rem; margin: 0 0 8px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .verified-tag { background: #dcfce7; color: #15803d; font-size: 0.74rem; padding: 3px 8px; border-radius: 12px; font-weight: bold; white-space: nowrap; flex-shrink: 0; }
+    .badges { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+    .badge { background: var(--badge-bg); color: var(--badge-text); padding: 4px 9px; border-radius: 6px; font-size: 0.79rem; }
+    .badge-area { background: #dcfce7; color: #166534; font-weight: 600; }
     .badge-time { background: #e0f2fe; color: #0369a1; font-weight: 600; }
-    .card-details { margin: 0 0 10px; font-size: 0.92rem; line-height: 1.5; color: var(--text); opacity: 0.92; white-space: pre-line; }
+    .card-details { margin: 0 0 12px; font-size: 0.93rem; line-height: 1.55; color: var(--text); opacity: 0.92; white-space: pre-line; flex: 1; }
 
-    .card-footer-actions { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
-    .card-secondary-actions { display: flex; align-items: center; gap: 5px; }
+    .card-footer-actions { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 8px; padding-top: 10px; border-top: 1px solid var(--border); flex-wrap: wrap; }
+    .card-secondary-actions { display: flex; align-items: center; gap: 6px; }
     .btn-wa {
       display: inline-flex; align-items: center; justify-content: center; gap: 5px;
       background: #16a34a; color: #fff; text-decoration: none;
-      padding: 6px 11px; border-radius: 7px; font-weight: bold; font-size: 0.79rem; white-space: nowrap;
+      padding: 7px 12px; border-radius: 8px; font-weight: bold; font-size: 0.81rem; white-space: nowrap;
     }
     .btn-share {
       background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe;
-      padding: 5px 9px; border-radius: 7px; font-size: 0.76rem; font-weight: bold; cursor: pointer; white-space: nowrap;
+      padding: 6px 10px; border-radius: 8px; font-size: 0.78rem; font-weight: bold; cursor: pointer; white-space: nowrap;
     }
     body.dark-mode .btn-share { background: #172554; color: #93c5fd; border-color: #1e40af; }
     .btn-report {
       background: transparent; color: var(--muted); border: 1px solid var(--border);
-      padding: 5px 9px; border-radius: 7px; font-size: 0.76rem; cursor: pointer; white-space: nowrap;
+      padding: 6px 10px; border-radius: 8px; font-size: 0.78rem; cursor: pointer; white-space: nowrap;
     }
     .btn-tg { display: block; text-align: center; background: #229ED9; color: #fff; text-decoration: none; padding: 11px; border-radius: 8px; font-weight: bold; font-size: 0.95rem; }
 
     /* النماذج */
-    .form-card { background: var(--card); border-radius: 14px; padding: 18px; box-shadow: 0 1px 4px rgba(0,0,0,0.1); margin-bottom: 14px; }
-    .form-card h2 { margin: 0 0 8px; font-size: 1.15rem; color: var(--primary); }
+    .form-card { background: var(--card); border-radius: 14px; padding: 20px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); margin-bottom: 16px; max-width: 680px; margin-left: auto; margin-right: auto; }
+    .form-card h2 { margin: 0 0 8px; font-size: 1.18rem; color: var(--primary); }
     body.dark-mode .form-card h2 { color: #34d399; }
-    .form-card p.sub { margin: 0 0 14px; font-size: 0.85rem; color: var(--muted); line-height: 1.5; }
-    label { display: block; font-size: 0.85rem; font-weight: bold; margin-bottom: 5px; color: var(--text); }
-    input, select, textarea { width: 100%; padding: 10px; margin-bottom: 12px; border: 1px solid var(--border); background: var(--input-bg); color: var(--text); border-radius: 8px; font-size: 0.95rem; }
-    .hint-text { font-size: 0.78rem; color: var(--muted); margin-top: -8px; margin-bottom: 12px; }
+    .form-card p.sub { margin: 0 0 14px; font-size: 0.86rem; color: var(--muted); line-height: 1.55; }
+    label { display: block; font-size: 0.86rem; font-weight: bold; margin-bottom: 5px; color: var(--text); }
+    input, select, textarea { width: 100%; padding: 10px 12px; margin-bottom: 12px; border: 1px solid var(--border); background: var(--input-bg); color: var(--text); border-radius: 8px; font-size: 0.95rem; }
+    .hint-text { font-size: 0.79rem; color: var(--muted); margin-top: -8px; margin-bottom: 12px; }
 
     .otp-verify-card {
       background: #fffbeb; border: 2px solid #f59e0b; border-radius: 14px;
-      padding: 16px; margin-bottom: 14px; color: #78350f;
+      padding: 18px; margin-bottom: 16px; color: #78350f; max-width: 680px; margin-left: auto; margin-right: auto;
     }
     body.dark-mode .otp-verify-card { background: #292112; border-color: #d97706; color: #fde68a; }
 
@@ -379,12 +426,21 @@
     .btn-edit { background: #dbeafe; color: #1e40af; }
     .btn-del { background: #fee2e2; color: #b91c1c; }
 
+    .site-footer {
+      text-align: center;
+      padding: 16px 12px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      margin-top: 24px;
+    }
+
     .floating-support-btn {
-      position: fixed; bottom: 16px; right: 16px; width: 48px; height: 48px; border-radius: 50%;
+      position: fixed; bottom: 18px; right: 18px; width: 50px; height: 50px; border-radius: 50%;
       background: #16a34a; color: #fff; display: flex; align-items: center; justify-content: center;
       text-decoration: none; box-shadow: 0 4px 14px rgba(22, 163, 74, 0.45); z-index: 40; border: 2px solid #fff;
     }
-    .empty { text-align: center; color: var(--muted); padding: 18px; font-size: 0.9rem; }
+    .empty { text-align: center; color: var(--muted); padding: 20px; font-size: 0.92rem; grid-column: 1 / -1; }
   </style>
 </head>
 <body>
@@ -393,7 +449,7 @@
 <div class="welcome-screen" id="welcomeScreen">
   <div class="welcome-card">
     <h1 id="welcomeTitleDisplay">أهلاً بك في دليل خدمات غزة 🇵🇸</h1>
-    <p id="welcomeTextDisplay">منصتك الشاملة للوصول السريع إلى نقاط الشحن، الإنترنت، المواد الغذائية، الصيدليات، والخدمات الحية في جميع محافظات قطاع غزة.</p>
+    <p id="welcomeTextDisplay">منصتك الشاملة للوصول السريع إلى نقاط الشحن، الإنترنت، المواد الغذائية، الصيدليات، والخدمات الحية في غزة والوسطى وخانيونس.</p>
     <div class="gaza-art-box" id="welcomeMediaContainer">
       <svg viewBox="0 0 400 220" width="100%" height="205" xmlns="http://www.w3.org/2000/svg" style="display:block;">
         <defs>
@@ -486,19 +542,19 @@
         <h2>⭐ إعلانات مميزة (الشريط الذهبي)</h2>
         <button class="btn-gold" onclick="switchPage('vip')">★ ميّز إعلانك (1₪/يوم)</button>
       </div>
-      <div id="featured-list"><div class="empty">جاري التحميل...</div></div>
+      <div id="featured-list" class="listings-grid"><div class="empty">جاري التحميل...</div></div>
     </div>
 
     <div class="controls">
-      <input type="text" id="searchInput" placeholder="🔍 ابحث: شحن كهرباء، إنترنت، طحين، صيدلية..." oninput="renderListings()" />
-      <select id="areaFilter" onchange="renderListings()">
-        <option value="">جميع المناطق</option>
-        <option value="شمال غزة">شمال غزة</option>
-        <option value="مدينة غزة">مدينة غزة</option>
-        <option value="الوسطى (دير البلح / النصيرات)">الوسطى (دير البلح / النصيرات)</option>
-        <option value="خانيونس">خانيونس</option>
-        <option value="رفح">رفح</option>
-      </select>
+      <div class="controls-row">
+        <input type="text" id="searchInput" placeholder="🔍 ابحث: شحن كهرباء، إنترنت، طحين، صيدلية..." oninput="renderListings()" />
+        <select id="areaFilter" onchange="renderListings()">
+          <option value="">جميع المناطق</option>
+          <option value="مدينة غزة">مدينة غزة</option>
+          <option value="الوسطى (دير البلح / النصيرات)">الوسطى (دير البلح / النصيرات)</option>
+          <option value="خانيونس">خانيونس</option>
+        </select>
+      </div>
       <div class="cats" id="catFilters"></div>
     </div>
 
@@ -506,7 +562,7 @@
       <h3 id="listCount">أحدث الإعلانات</h3>
       <button type="button" class="btn-refresh" id="refreshBtn" onclick="manualRefreshPage()">🔄 تحديث الصفحة</button>
     </div>
-    <div id="regular-list"><div class="empty">جاري تحميل الإعلانات...</div></div>
+    <div id="regular-list" class="listings-grid"><div class="empty">جاري تحميل الإعلانات...</div></div>
   </div>
 
   <!-- الصفحة 2: إضافة إعلان -->
@@ -524,10 +580,8 @@
       <label>المنطقة *</label>
       <select id="fArea">
         <option value="مدينة غزة">مدينة غزة</option>
-        <option value="شمال غزة">شمال غزة</option>
         <option value="الوسطى (دير البلح / النصيرات)">الوسطى (دير البلح / النصيرات)</option>
         <option value="خانيونس">خانيونس</option>
-        <option value="رفح">رفح</option>
       </select>
 
       <label>⏰ أوقات العمل / متى تكون متاحاً أو فاتحاً؟ *</label>
@@ -617,10 +671,8 @@
         <select id="vipCat"></select>
         <select id="vipArea">
           <option value="مدينة غزة">مدينة غزة</option>
-          <option value="شمال غزة">شمال غزة</option>
           <option value="الوسطى (دير البلح / النصيرات)">الوسطى</option>
           <option value="خانيونس">خانيونس</option>
-          <option value="رفح">رفح</option>
         </select>
       </div>
 
@@ -729,10 +781,8 @@
         <select id="admDirectCat"></select>
         <select id="admDirectArea">
           <option value="مدينة غزة">مدينة غزة</option>
-          <option value="شمال غزة">شمال غزة</option>
           <option value="الوسطى (دير البلح / النصيرات)">الوسطى (دير البلح / النصيرات)</option>
           <option value="خانيونس">خانيونس</option>
-          <option value="رفح">رفح</option>
         </select>
       </div>
 
@@ -815,6 +865,11 @@
       </div>
     </div>
   </div>
+
+  <!-- تذييل حقوق النشر -->
+  <footer class="site-footer">
+    جميع الحقوق محفوظة © 2026 <strong>دليل خدمات غزة</strong> — المنصة الرسمية للخدمات الموثقة في قطاع غزة 🇵🇸
+  </footer>
 </div>
 
 <!-- زر الدعم الفني -->
@@ -828,9 +883,10 @@
   const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
   const DEFAULT_WELCOME_TITLE = 'أهلاً بك في دليل خدمات غزة 🇵🇸';
-  const DEFAULT_WELCOME_TEXT = 'منصتك الشاملة للوصول السريع إلى نقاط الشحن، الإنترنت، المواد الغذائية، الصيدليات، والخدمات الحية في جميع محافظات قطاع غزة.';
+  const DEFAULT_WELCOME_TEXT = 'منصتك الشاملة للوصول السريع إلى نقاط الشحن، الإنترنت، المواد الغذائية، الصيدليات، والخدمات الحية في غزة والوسطى وخانيونس.';
   const DEFAULT_TICKER_TEXT = 'أهلاً بكم في دليل خدمات غزة — أضف خدمتك مجاناً ووثّق رقمك فوراً عبر تيليجرام 🇵🇸';
   const DEFAULT_SVG_ART = document.getElementById('welcomeMediaContainer').innerHTML;
+  const ALLOWED_AREAS = ['مدينة غزة', 'الوسطى (دير البلح / النصيرات)', 'خانيونس'];
 
   let allListings = [];
   let allCategories = [];
@@ -845,7 +901,7 @@
   let isFreeRewardClaim = false;
   let verifiedReferralVisits = 0;
 
-  /* وضع المعاينة الآمن لصاحبك (?preview=admin) */
+  /* وضع المعاينة الآمن (?preview=admin) */
   function initPreviewMode() {
     const params = new URLSearchParams(window.location.search);
     if (params.get('preview') === 'admin') {
@@ -1582,7 +1638,7 @@
 
     const myAds = allListings.filter(item => validateAndNormalizePhone(item.whatsapp) === normalizedPhone && item.owner_pin === pin);
     if (!myAds.length) {
-      container.innerHTML = '<div class="form-card empty">لم يتم العثور على إعلانات مطابقة.</div>';
+      container.innerHTML = '<div class="form-card empty">لم يتم العور على إعلانات مطابقة.</div>';
       return;
     }
 
@@ -1594,7 +1650,7 @@
         <label>التصنيف</label>
         <select id="ed-cat-${item.id}">${allCategories.map(c => `<option value="${escapeHTML(c.name)}" ${c.name === item.category ? 'selected' : ''}>${escapeHTML(c.name)}</option>`).join('')}</select>
         <label>المنطقة</label>
-        <select id="ed-area-${item.id}">${['مدينة غزة','شمال غزة','الوسطى (دير البلح / النصيرات)','خانيونس','رفح'].map(a => `<option value="${a}" ${a === item.area ? 'selected' : ''}>${a}</option>`).join('')}</select>
+        <select id="ed-area-${item.id}">${ALLOWED_AREAS.map(a => `<option value="${a}" ${a === item.area ? 'selected' : ''}>${a}</option>`).join('')}</select>
         <label>أوقات العمل</label>
         <input type="text" id="ed-hours-${item.id}" value="${escapeHTML(item.work_hours || 'متاح 24 ساعة')}" />
         <label>التفاصيل</label>
@@ -1697,51 +1753,55 @@
     const safePhone = escapeHTML(item.whatsapp).replace(/'/g, "\\'");
 
     const catOptions = allCategories.map(c => `<option value="${escapeHTML(c.name)}" ${c.name === item.category ? 'selected' : ''}>${escapeHTML(c.name)}</option>`).join('');
-    const areaOptions = ['مدينة غزة','شمال غزة','الوسطى (دير البلح / النصيرات)','خانيونس','رفح'].map(a => `<option value="${a}" ${a === item.area ? 'selected' : ''}>${a}</option>`).join('');
+    const areaOptions = ALLOWED_AREAS.map(a => `<option value="${a}" ${a === item.area ? 'selected' : ''}>${a}</option>`).join('');
     const showAdminControls = isAdminAuthenticated || isPreviewMode;
 
     return `
       <div class="card ${item.is_featured ? 'is-featured' : ''}">
-        <div class="card-title">
-          <span>${escapeHTML(item.title)}</span>
-          ${item.is_verified ? '<span class="verified-tag">✔ رقم موثق</span>' : ''}
-        </div>
-        <div class="badges">
-          <span class="badge badge-area">📍 ${escapeHTML(item.area)}</span>
-          <span class="badge">🏷️ ${escapeHTML(item.category)}</span>
-          ${hoursBadge}
-        </div>
-        <p class="card-details">${escapeHTML(item.details)}</p>
-        <div class="card-footer-actions">
-          <a class="btn-wa" href="https://wa.me/${waNum}?text=${msg}" target="_blank">💬 واتساب (${escapeHTML(item.whatsapp)})</a>
-          <div class="card-secondary-actions">
-            <button type="button" class="btn-share" onclick="shareListing('${item.id}')">🔗 مشاركة</button>
-            <button type="button" class="btn-report" onclick="reportListing('${item.id}', '${safeTitle}', '${safePhone}')">🚨 إبلاغ</button>
+        <div>
+          <div class="card-title">
+            <span>${escapeHTML(item.title)}</span>
+            ${item.is_verified ? '<span class="verified-tag">✔ رقم موثق</span>' : ''}
           </div>
-        </div>
-        ${showAdminControls ? `
-          <div class="admin-actions">
-            <button type="button" class="btn-sm btn-feat-toggle" onclick="toggleFeatured('${item.id}')">${item.is_featured ? '⬇️ إلغاء التمييز' : '⭐ تمييز'}</button>
-            <button type="button" class="btn-sm btn-edit" onclick="toggleAdminEditBox('${item.id}')">✏️ تعديل</button>
-            <button type="button" class="btn-sm btn-del" onclick="deleteListing('${item.id}')">🗑️ حذف</button>
+          <div class="badges">
+            <span class="badge badge-area">📍 ${escapeHTML(item.area)}</span>
+            <span class="badge">🏷️ ${escapeHTML(item.category)}</span>
+            ${hoursBadge}
           </div>
-          <div class="admin-edit-box" id="admin-edit-${item.id}">
-            <label>عنوان الإعلان</label>
-            <input type="text" id="adm-title-${item.id}" value="${escapeHTML(item.title)}" />
-            <label>التصنيف</label>
-            <select id="adm-cat-${item.id}">${catOptions}</select>
-            <label>المنطقة</label>
-            <select id="adm-area-${item.id}">${areaOptions}</select>
-            <label>أوقات العمل</label>
-            <input type="text" id="adm-hours-${item.id}" value="${escapeHTML(item.work_hours || '')}" />
-            <label>التفاصيل</label>
-            <textarea id="adm-details-${item.id}" rows="3">${escapeHTML(item.details)}</textarea>
-            <div style="display:flex; gap:6px;">
-              <button type="button" class="btn-sm" style="background:#10b981; color:#fff;" onclick="saveAdminEdit('${item.id}')">💾 حفظ التعديل</button>
-              <button type="button" class="btn-sm" style="background:#4b5563; color:#fff;" onclick="toggleAdminEditBox('${item.id}')">إلغاء</button>
+          <p class="card-details">${escapeHTML(item.details)}</p>
+        </div>
+        <div>
+          <div class="card-footer-actions">
+            <a class="btn-wa" href="https://wa.me/${waNum}?text=${msg}" target="_blank">💬 واتساب (${escapeHTML(item.whatsapp)})</a>
+            <div class="card-secondary-actions">
+              <button type="button" class="btn-share" onclick="shareListing('${item.id}')">🔗 مشاركة</button>
+              <button type="button" class="btn-report" onclick="reportListing('${item.id}', '${safeTitle}', '${safePhone}')">🚨 إبلاغ</button>
             </div>
           </div>
-        ` : ''}
+          ${showAdminControls ? `
+            <div class="admin-actions">
+              <button type="button" class="btn-sm btn-feat-toggle" onclick="toggleFeatured('${item.id}')">${item.is_featured ? '⬇️ إلغاء التمييز' : '⭐ تمييز'}</button>
+              <button type="button" class="btn-sm btn-edit" onclick="toggleAdminEditBox('${item.id}')">✏️ تعديل</button>
+              <button type="button" class="btn-sm btn-del" onclick="deleteListing('${item.id}')">🗑️ حذف</button>
+            </div>
+            <div class="admin-edit-box" id="admin-edit-${item.id}">
+              <label>عنوان الإعلان</label>
+              <input type="text" id="adm-title-${item.id}" value="${escapeHTML(item.title)}" />
+              <label>التصنيف</label>
+              <select id="adm-cat-${item.id}">${catOptions}</select>
+              <label>المنطقة</label>
+              <select id="adm-area-${item.id}">${areaOptions}</select>
+              <label>أوقات العمل</label>
+              <input type="text" id="adm-hours-${item.id}" value="${escapeHTML(item.work_hours || '')}" />
+              <label>التفاصيل</label>
+              <textarea id="adm-details-${item.id}" rows="3">${escapeHTML(item.details)}</textarea>
+              <div style="display:flex; gap:6px;">
+                <button type="button" class="btn-sm" style="background:#10b981; color:#fff;" onclick="saveAdminEdit('${item.id}')">💾 حفظ التعديل</button>
+                <button type="button" class="btn-sm" style="background:#4b5563; color:#fff;" onclick="toggleAdminEditBox('${item.id}')">إلغاء</button>
+              </div>
+            </div>
+          ` : ''}
+        </div>
       </div>
     `;
   }
