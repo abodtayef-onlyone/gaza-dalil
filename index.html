@@ -35,23 +35,28 @@
     }
 
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    html {
+    html, body {
       margin: 0;
       padding: 0;
       width: 100%;
-      min-height: 100%;
-      overflow-x: clip;
-      background: var(--bg);
+      background-color: var(--bg);
+      color: var(--text);
+      transition: background-color 0.25s, color 0.25s;
     }
     body {
-      margin: 0;
-      padding: 0 0 24px 0;
-      width: 100%;
-      min-height: 100dvh;
-      overflow-x: clip;
-      background: var(--bg);
-      color: var(--text);
-      transition: background 0.25s, color 0.25s;
+      padding-bottom: 30px;
+      position: relative;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: var(--bg);
+      z-index: -1;
+      pointer-events: none;
     }
 
     /* ===== شاشة الترحيب الافتتاحية ===== */
@@ -202,7 +207,7 @@
     .nav-tab.active { background: var(--bg); color: var(--primary); }
     body.dark-mode .nav-tab.active { color: #34d399; }
 
-    .container { width: 100%; max-width: 720px; margin: 0 auto; padding: 14px; }
+    .container { width: 100%; max-width: 720px; margin: 0 auto; padding: 14px; overflow-x: hidden; }
     .page-view { display: none; }
     .page-view.active { display: block; }
 
