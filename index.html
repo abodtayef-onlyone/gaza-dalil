@@ -35,28 +35,50 @@
     }
 
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    html, body {
+    html {
       margin: 0;
       padding: 0;
       width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
+      overscroll-behavior-y: none;
       background-color: var(--bg);
-      color: var(--text);
-      transition: background-color 0.25s, color 0.25s;
     }
     body {
-      padding-bottom: 30px;
+      margin: 0;
+      padding: 0 0 28px 0;
+      width: 100%;
+      max-width: 100vw;
+      min-height: 100vh;
+      overflow-x: hidden;
+      overscroll-behavior-y: none;
+      background-color: var(--bg);
+      color: var(--text);
       position: relative;
+      transition: background-color 0.25s, color 0.25s;
     }
     body::before {
       content: "";
       position: fixed;
       top: 0;
       left: 0;
-      right: 0;
-      bottom: 0;
+      width: 100vw;
+      height: 100vh;
       background-color: var(--bg);
       z-index: -1;
       pointer-events: none;
+    }
+
+    /* ===== شريط وضع المعاينة الآمن ===== */
+    .preview-banner {
+      display: none;
+      background: #7c3aed;
+      color: #fff;
+      text-align: center;
+      padding: 7px 12px;
+      font-size: 0.8rem;
+      font-weight: bold;
+      border-bottom: 1px solid rgba(255,255,255,0.25);
     }
 
     /* ===== شاشة الترحيب الافتتاحية ===== */
@@ -113,7 +135,7 @@
     }
 
     /* ===== الهيدر والساعة وشريط الأخبار المتحرك ===== */
-    header { background: var(--primary); color: #fff; padding: 10px 14px 0; text-align: center; position: sticky; top: 0; z-index: 30; box-shadow: 0 2px 8px rgba(0,0,0,0.2); width: 100%; }
+    header { background: var(--primary); color: #fff; padding: 10px 12px 0; text-align: center; position: sticky; top: 0; z-index: 30; box-shadow: 0 2px 8px rgba(0,0,0,0.2); width: 100%; }
     .header-top { display: flex; justify-content: space-between; align-items: center; max-width: 720px; margin: 0 auto 6px; gap: 6px; }
     header h1 { margin: 0; font-size: 1.12rem; text-align: right; white-space: nowrap; user-select: none; cursor: default; }
     .header-tools { display: flex; align-items: center; gap: 6px; }
@@ -202,13 +224,16 @@
     }
     .live-clock strong { color: #fde68a; display: block; font-size: 0.8rem; direction: ltr; }
 
-    .nav-tabs { display: flex; gap: 4px; max-width: 720px; margin: 0 auto; overflow-x: auto; }
-    .nav-tab { flex: 1; background: rgba(255,255,255,0.14); color: #fff; border: none; padding: 10px 6px; border-radius: 10px 10px 0 0; font-size: 0.82rem; font-weight: bold; cursor: pointer; white-space: nowrap; }
+    .nav-tabs { display: flex; gap: 4px; max-width: 720px; margin: 0 auto; overflow-x: auto; scrollbar-width: none; }
+    .nav-tabs::-webkit-scrollbar { display: none; }
+    .nav-tab { flex: 1; background: rgba(255,255,255,0.14); color: #fff; border: none; padding: 10px 6px; border-radius: 10px 10px 0 0; font-size: 0.8rem; font-weight: bold; cursor: pointer; white-space: nowrap; }
     .nav-tab.active { background: var(--bg); color: var(--primary); }
     body.dark-mode .nav-tab.active { color: #34d399; }
+    .nav-tab.admin-secret-tab { background: rgba(245, 158, 11, 0.28); color: #fde68a; border: 1px solid rgba(251, 191, 36, 0.45); border-bottom: none; }
+    .nav-tab.admin-secret-tab.active { background: var(--bg); color: #d97706; }
 
     .container { width: 100%; max-width: 720px; margin: 0 auto; padding: 14px; overflow-x: hidden; }
-    .page-view { display: none; }
+    .page-view { display: none; width: 100%; }
     .page-view.active { display: block; }
 
     /* ===== شريط مكافآت الإحالة والزيارات الحقيقية ===== */
@@ -308,6 +333,30 @@
       margin-bottom: 8px;
       font-size: 0.88rem;
     }
+
+    /* ===== دفتر المبيعات والأرباح الخاص بالمدير ===== */
+    .profit-summary-box {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .profit-stat-card {
+      background: linear-gradient(135deg, #065f46, #047857);
+      color: #fff;
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+    .profit-stat-card.gold-stat {
+      background: linear-gradient(135deg, #b45309, #d97706);
+    }
+    .profit-stat-card span { display: block; font-size: 0.78rem; opacity: 0.9; }
+    .profit-stat-card strong { display: block; font-size: 1.35rem; margin-top: 4px; }
+    .sales-table-wrap { overflow-x: auto; margin-top: 10px; }
+    .sales-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    .sales-table th, .sales-table td { border: 1px solid var(--border); padding: 7px 6px; text-align: right; }
+    .sales-table th { background: var(--badge-bg); color: var(--text); }
 
     /* الشريط الذهبي */
     .featured-box { background: var(--gold-bg); border: 2px solid var(--gold-border); border-radius: 12px; padding: 14px; margin-bottom: 16px; }
@@ -534,6 +583,11 @@
   </div>
 </div>
 
+<!-- شريط وضع المعاينة الآمن لصاحبك -->
+<div class="preview-banner" id="previewBanner">
+  👁️ أنت تتصفح البرنامج في وضع المعاينة (للقراءة فقط — التعديل والأرباح الخاصة مخفية)
+</div>
+
 <!-- ==================== الهيدر ==================== -->
 <header>
   <div class="header-top">
@@ -562,14 +616,16 @@
     <button class="nav-tab" id="tab-add" onclick="switchPage('add')">➕ أضف إعلان</button>
     <button class="nav-tab" id="tab-myads" onclick="switchPage('myads')">👤 إعلاناتي</button>
     <button class="nav-tab" id="tab-vip" onclick="switchPage('vip')">💳 مكان التحويل</button>
+    <!-- التبويب المخفي: يظهر للمدير فقط -->
+    <button class="nav-tab admin-secret-tab" id="tab-admin-desk" style="display:none;" onclick="switchPage('admin-desk')">👑 إدارة ومبيعات</button>
   </div>
 </header>
 
-<div class="container">
+<div class="container" id="mainContainer">
   <!-- ==================== لوحة تحكم المدير ==================== -->
   <div class="admin-panel" id="adminPanel">
     <div class="admin-panel-header">
-      <h3>👑 لوحة تحكم المدير</h3>
+      <h3 id="adminPanelHeading">👑 لوحة تحكم المدير</h3>
       <button type="button" class="btn-admin-logout" onclick="logoutAdmin()">🔒 قفل وخروج</button>
     </div>
 
@@ -830,6 +886,108 @@
       <a class="btn-wa" style="display:block; text-align:center; padding:10px; background:#374151;" href="https://wa.me/970595571070?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%AD%D9%88%D9%91%D9%84%D8%AA%20%D9%84%D8%AA%D8%AB%D8%A8%D9%8A%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20%D9%85%D9%85%D9%8A%D8%B2%20%D9%88%D9%88%D8%A7%D8%AC%D9%87%D8%AA%20%D8%AE%D9%84%D9%84%D8%A7%D9%8B%20/%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%AA%D9%81%D8%B9%D9%8A%D9%84" target="_blank">🛠️ واجهت خللاً في التحويل؟ تواصل مع الإدارة مباشرة</a>
     </div>
   </div>
+
+  <!-- ==================== الصفحة 5 (مخفية): مكتب المدير والمبيعات ==================== -->
+  <div class="page-view" id="page-admin-desk">
+    <!-- 1. إضافة إعلان مباشر بدون تيليجرام -->
+    <div class="form-card">
+      <h2>⚡ نشر إعلان مباشر بدون تيليجرام (للمدير)</h2>
+      <p class="sub">أضف خدمات حقيقية مباشرة إلى الدليل لتعبئة الموقع دون الحاجة لرمز تيليجرام.</p>
+
+      <label>عنوان الخدمة أو الإعلان *</label>
+      <input type="text" id="admDirectTitle" placeholder="مثال: نقطة شحن النور - شحن جوالات وإنترنت" />
+
+      <label>التصنيف والمنطقة *</label>
+      <div style="display:flex; gap:8px;">
+        <select id="admDirectCat"></select>
+        <select id="admDirectArea">
+          <option value="مدينة غزة">مدينة غزة</option>
+          <option value="شمال غزة">شمال غزة</option>
+          <option value="الوسطى (دير البلح / النصيرات)">الوسطى (دير البلح / النصيرات)</option>
+          <option value="خانيونس">خانيونس</option>
+          <option value="رفح">رفح</option>
+        </select>
+      </div>
+
+      <label>⏰ أوقات العمل *</label>
+      <input type="text" id="admDirectHours" value="يومياً من 8:00 صباحاً حتى 10:00 مساءً" placeholder="مثال: متاح 24 ساعة" />
+
+      <label>التفاصيل والعنوان والأسعار *</label>
+      <textarea id="admDirectDetails" rows="3" placeholder="اكتب التفاصيل الكاملة..."></textarea>
+
+      <label>رقم الجوال (واتساب) *</label>
+      <input type="tel" id="admDirectPhone" dir="ltr" style="text-align:right;" placeholder="0595571070" />
+
+      <label>نوع الظهور في الدليل:</label>
+      <select id="admDirectType">
+        <option value="regular">إعلان عادي موثق (✔)</option>
+        <option value="featured">⭐ إعلان مميز (في الشريط الذهبي مباشرة)</option>
+      </select>
+
+      <button type="button" class="btn-add" style="width:100%; justify-content:center; padding:12px; font-size:1rem;" id="admDirectSubmitBtn" onclick="publishDirectAdminAd()">✅ نشر الإعلان في الدليل فوراً</button>
+    </div>
+
+    <!-- 2. دفتر المبيعات والأرباح (للمدير الحقيقي فقط) -->
+    <div class="form-card" id="adminSalesSection">
+      <h2>💰 دفتر المبيعات والأرباح (خاص بالمدير)</h2>
+      <p class="sub">سجّل كل عملية بيع أو اشتراك مميز بعته للزبائن لمتابعة إجمالي أرباحك بدقة.</p>
+
+      <div class="profit-summary-box">
+        <div class="profit-stat-card">
+          <span>إجمالي المبيعات والأرباح</span>
+          <strong id="totalProfitDisplay">0 ₪</strong>
+        </div>
+        <div class="profit-stat-card gold-stat">
+          <span>عدد عمليات البيع</span>
+          <strong id="totalSalesCountDisplay">0</strong>
+        </div>
+      </div>
+
+      <label>اسم الزبون أو المشروع *</label>
+      <input type="text" id="saleCustomerInput" placeholder="مثال: صيدلية الشفاء / أبو أحمد" />
+
+      <div style="display:flex; gap:8px;">
+        <div style="flex:1;">
+          <label>المبلغ (شيكل) *</label>
+          <input type="number" id="saleAmountInput" placeholder="مثال: 10" min="0" />
+        </div>
+        <div style="flex:1;">
+          <label>طريقة الدفع</label>
+          <select id="saleMethodInput">
+            <option value="Jawwal Pay">جوال باي</option>
+            <option value="بنك فلسطين">بنك فلسطين</option>
+            <option value="PalPay بال باي">بال باي</option>
+            <option value="نقداً (كاش)">نقداً (كاش)</option>
+          </select>
+        </div>
+      </div>
+
+      <label>تفاصيل البيع (المدة / الخدمة)</label>
+      <input type="text" id="saleNoteInput" placeholder="مثال: تثبيت 10 أيام في الشريط الذهبي" />
+
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn-add" style="flex:1; justify-content:center; padding:11px;" onclick="addSaleRecord()">➕ تسجيل عملية بيع</button>
+        <button type="button" class="btn-gold" style="padding:11px 14px;" onclick="exportSalesCSV()">📥 تصدير الأرباح (CSV)</button>
+      </div>
+
+      <div class="sales-table-wrap">
+        <table class="sales-table">
+          <thead>
+            <tr>
+              <th>الزبون / المشروع</th>
+              <th>المبلغ</th>
+              <th>الوسيلة</th>
+              <th>التفاصيل والتاريخ</th>
+              <th>حذف</th>
+            </tr>
+          </thead>
+          <tbody id="salesTableBody">
+            <tr><td colspan="5" style="text-align:center; color:var(--muted);">لا توجد مبيعات مسجلة بعد.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
 </div>
 
 <!-- زر الدعم الفني الدائري في الزاوية -->
@@ -853,10 +1011,50 @@
   let selectedCat = '';
   let adminPin = localStorage.getItem('gaza_admin_pin') || '';
   let isAdminAuthenticated = false;
+  let isPreviewMode = false;
   let selectedPayMethod = 'Jawwal Pay';
   let pendingVerifyPhone = '';
   let isFreeRewardClaim = false;
   let verifiedReferralVisits = 0;
+
+  /* ===== 1. التكيف التلقائي مع مقاس الجهاز ومنع البياض أسفل الصفحة ===== */
+  function syncViewportDimensions() {
+    const vw = document.documentElement.clientWidth || window.innerWidth;
+    const vh = (window.visualViewport ? window.visualViewport.height : window.innerHeight);
+    document.documentElement.style.width = vw + 'px';
+    document.body.style.width = vw + 'px';
+    document.body.style.minHeight = vh + 'px';
+  }
+  window.addEventListener('resize', syncViewportDimensions);
+  window.addEventListener('orientationchange', () => setTimeout(syncViewportDimensions, 150));
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', syncViewportDimensions);
+  }
+  syncViewportDimensions();
+
+  /* ===== 2. وضع المعاينة الآمن لصاحبك (?preview=admin) ===== */
+  function initPreviewMode() {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('preview') === 'admin') {
+      isPreviewMode = true;
+      document.getElementById('previewBanner').style.display = 'block';
+      document.getElementById('adminPanelHeading').textContent = '👁️ معاينة لوحة الإدارة (للقراءة فقط)';
+      // إخفاء دفتر الأرباح الحقيقي في وضع المعاينة
+      const salesSec = document.getElementById('adminSalesSection');
+      if (salesSec) {
+        salesSec.innerHTML = '<h2>💰 دفتر المبيعات والأرباح</h2><p class="sub">🔒 هذه الخانة تعرض إجمالي مبيعات وأرباح المدير بالشيكل (مخفية في رابط المعاينة للخصوصية).</p>';
+      }
+      updateAdminUI();
+    }
+  }
+
+  function blockIfPreview() {
+    if (isPreviewMode && !isAdminAuthenticated) {
+      alert('👁️ أنت في وضع المعاينة فقط؛ لا يمكن إجراء تعديلات أو حفظ بيانات بدون كلمة مرور المدير.');
+      return true;
+    }
+    return false;
+  }
 
   /* ===== البوابة السرية للمدير (5 ضغطات متتالية على عنوان الموقع) ===== */
   let secretTapCount = 0;
@@ -890,6 +1088,7 @@
     const todayStr = new Date().toISOString().slice(0, 10);
     localStorage.setItem('gaza_welcome_seen_date', todayStr);
     document.getElementById('welcomeScreen').style.display = 'none';
+    syncViewportDimensions();
   }
   initDailyWelcomeScreen();
 
@@ -1026,6 +1225,7 @@
 
   /* ===== النسخ الاحتياطي الفوري (CSV) ===== */
   function exportListingsCSV() {
+    if (blockIfPreview()) return;
     if (!allListings.length) return alert('لا توجد إعلانات لتصديرها حالياً.');
     const headers = ['العنوان', 'التصنيف', 'المنطقة', 'أوقات العمل', 'التفاصيل', 'رقم الجوال', 'مميز', 'موثق', 'نشط', 'تاريخ الإنشاء'];
     const rows = allListings.map(item => [
@@ -1047,6 +1247,148 @@
     const a = document.createElement('a');
     a.href = url;
     a.download = `gaza-dalil-backup-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  /* ===== 3. نشر إعلان مباشر للمدير بدون تيليجرام ===== */
+  async function publishDirectAdminAd() {
+    if (blockIfPreview()) return;
+    const title = document.getElementById('admDirectTitle').value.trim();
+    const category = document.getElementById('admDirectCat').value;
+    const area = document.getElementById('admDirectArea').value;
+    const workHours = document.getElementById('admDirectHours').value.trim() || 'متاح 24 ساعة';
+    const details = document.getElementById('admDirectDetails').value.trim();
+    const normalizedPhone = validateAndNormalizePhone(document.getElementById('admDirectPhone').value);
+    const adType = document.getElementById('admDirectType').value;
+
+    if (!title) return alert('يرجى كتابة عنوان الخدمة أو الإعلان.');
+    if (!details) return alert('يرجى كتابة التفاصيل.');
+    if (!normalizedPhone) return alert('رقم الجوال غير صحيح! يجب أن يبدأ بـ 059 أو 056.');
+
+    const btn = document.getElementById('admDirectSubmitBtn');
+    btn.disabled = true;
+    btn.textContent = 'جاري النشر الفوري...';
+
+    const autoPin = String(Math.floor(100000 + Math.random() * 900000));
+    const isFeatured = (adType === 'featured');
+
+    const { error } = await db.from('listings').insert([{
+      title,
+      category,
+      area,
+      details,
+      work_hours: workHours,
+      whatsapp: normalizedPhone,
+      is_featured: isFeatured,
+      is_verified: true,
+      is_active: true,
+      owner_pin: autoPin,
+      payment_status: isFeatured ? 'approved_jpay' : 'free'
+    }]);
+
+    btn.disabled = false;
+    btn.textContent = '✅ نشر الإعلان في الدليل فوراً';
+
+    if (error) {
+      alert('حدث خطأ أثناء النشر: ' + error.message);
+      return;
+    }
+
+    document.getElementById('admDirectTitle').value = '';
+    document.getElementById('admDirectDetails').value = '';
+    document.getElementById('admDirectPhone').value = '';
+
+    alert(`✅ تم نشر الإعلان في الدليل بنجاح!\nالرمز السري للإعلان (للتعديل لاحقاً): ${autoPin}`);
+    await loadListings();
+    switchPage('home');
+  }
+
+  /* ===== 4. دفتر المبيعات والأرباح الخاص بالمدير ===== */
+  function getSalesRecords() {
+    try {
+      return JSON.parse(localStorage.getItem('gaza_admin_sales_ledger') || '[]');
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveSalesRecords(list) {
+    localStorage.setItem('gaza_admin_sales_ledger', JSON.stringify(list));
+  }
+
+  function renderSalesLedger() {
+    if (!isAdminAuthenticated) return;
+    const list = getSalesRecords();
+    const tbody = document.getElementById('salesTableBody');
+    const totalProfitEl = document.getElementById('totalProfitDisplay');
+    const totalCountEl = document.getElementById('totalSalesCountDisplay');
+    if (!tbody || !totalProfitEl) return;
+
+    const totalAmount = list.reduce((sum, item) => sum + (parseFloat(item.amount) || 0), 0);
+    totalProfitEl.textContent = totalAmount + ' ₪';
+    totalCountEl.textContent = list.length;
+
+    if (!list.length) {
+      tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:var(--muted);">لا توجد مبيعات مسجلة بعد.</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = list.map((s, idx) => `
+      <tr>
+        <td><strong>${escapeHTML(s.customer)}</strong></td>
+        <td style="color:#16a34a; font-weight:bold;">${escapeHTML(s.amount)} ₪</td>
+        <td>${escapeHTML(s.method)}</td>
+        <td>${escapeHTML(s.note || '-')}<br/><small style="color:var(--muted);">${escapeHTML(s.date)}</small></td>
+        <td><button type="button" class="btn-sm btn-del" onclick="deleteSaleRecord(${idx})">🗑️</button></td>
+      </tr>
+    `).join('');
+  }
+
+  function addSaleRecord() {
+    if (blockIfPreview()) return;
+    const customer = document.getElementById('saleCustomerInput').value.trim();
+    const amount = parseFloat(toEnglishDigits(document.getElementById('saleAmountInput').value));
+    const method = document.getElementById('saleMethodInput').value;
+    const note = document.getElementById('saleNoteInput').value.trim();
+
+    if (!customer) return alert('اكتب اسم الزبون أو المشروع.');
+    if (isNaN(amount) || amount < 0) return alert('أدخل مبلغاً صحيحاً بالشيكل.');
+
+    const list = getSalesRecords();
+    const dateStr = new Date().toLocaleDateString('ar-PS', { year: 'numeric', month: 'short', day: 'numeric' });
+    list.unshift({ customer, amount, method, note, date: dateStr });
+    saveSalesRecords(list);
+
+    document.getElementById('saleCustomerInput').value = '';
+    document.getElementById('saleAmountInput').value = '';
+    document.getElementById('saleNoteInput').value = '';
+    renderSalesLedger();
+    alert('✅ تم تسجيل عملية البيع وإضافتها إلى إجمالي أرباحك!');
+  }
+
+  function deleteSaleRecord(index) {
+    if (blockIfPreview()) return;
+    if (!confirm('حذف سجل البيع هذا؟')) return;
+    const list = getSalesRecords();
+    list.splice(index, 1);
+    saveSalesRecords(list);
+    renderSalesLedger();
+  }
+
+  function exportSalesCSV() {
+    if (blockIfPreview()) return;
+    const list = getSalesRecords();
+    if (!list.length) return alert('لا توجد مبيعات لتصديرها.');
+    const headers = ['الزبون / المشروع', 'المبلغ (شيكل)', 'طريقة الدفع', 'التفاصيل', 'التاريخ'];
+    const rows = list.map(s => [s.customer, s.amount, s.method, s.note, s.date]
+      .map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(','));
+    const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `gaza-dalil-sales-${new Date().toISOString().slice(0, 10)}.csv`;
     a.click();
     URL.revokeObjectURL(url);
   }
@@ -1110,6 +1452,7 @@
     btn.textContent = '⏳ جاري التحديث...';
     await Promise.all([loadAppSettings(), loadCategories(), loadListings(), loadReports(), refreshMyReferralCount(true)]);
     regList.style.minHeight = '';
+    syncViewportDimensions();
     btn.disabled = false;
     btn.textContent = '✅ تم التحديث';
     setTimeout(() => { btn.textContent = '🔄 تحديث الصفحة'; }, 1200);
@@ -1176,6 +1519,7 @@
   }
 
   function handleWelcomeImageUpload(event) {
+    if (blockIfPreview()) return;
     const file = event.target.files[0];
     if (!file) return;
     const reader = new FileReader();
@@ -1200,6 +1544,7 @@
   }
 
   function resetWelcomeImage() {
+    if (blockIfPreview()) return;
     document.getElementById('adminWelcomeImgUrlInput').value = '';
     document.getElementById('adminWelcomeFileInput').value = '';
     document.getElementById('welcomeMediaContainer').innerHTML = DEFAULT_SVG_ART;
@@ -1207,6 +1552,7 @@
   }
 
   async function saveSiteContent() {
+    if (blockIfPreview()) return;
     const newTitle = document.getElementById('adminWelcomeTitleInput').value.trim() || DEFAULT_WELCOME_TITLE;
     const newText = document.getElementById('adminWelcomeTextInput').value.trim() || DEFAULT_WELCOME_TEXT;
     const newImg = document.getElementById('adminWelcomeImgUrlInput').value.trim();
@@ -1259,12 +1605,14 @@
   }
 
   async function saveThemeColor(newColor) {
+    if (blockIfPreview()) return;
     applyThemeColor(newColor);
     const { data, error } = await db.rpc('admin_change_theme', { pin: adminPin, new_color: newColor });
     if (error || !data) alert('تعذر حفظ اللون في قاعدة البيانات.');
   }
 
   async function changeAdminPassword() {
+    if (blockIfPreview()) return;
     const newPin = document.getElementById('newAdminPinInput').value.trim();
     if (newPin.length < 6) return alert('يرجى إدخال كلمة مرور جديدة لا تقل عن 6 أحرف أو أرقام.');
     const { data, error } = await db.rpc('admin_change_pin', { old_pin: adminPin, new_pin: newPin });
@@ -1277,15 +1625,29 @@
 
   function updateAdminUI() {
     const panel = document.getElementById('adminPanel');
-    if (isAdminAuthenticated) {
+    const secretTab = document.getElementById('tab-admin-desk');
+    const showAdminView = isAdminAuthenticated || isPreviewMode;
+
+    if (showAdminView) {
       panel.classList.add('visible');
+      if (secretTab) secretTab.style.display = 'inline-block';
       loadReports();
+      if (isAdminAuthenticated) renderSalesLedger();
     } else {
       panel.classList.remove('visible');
+      if (secretTab) secretTab.style.display = 'none';
+      if (document.getElementById('page-admin-desk').classList.contains('active')) {
+        switchPage('home');
+      }
     }
+    syncViewportDimensions();
   }
 
   function logoutAdmin() {
+    if (isPreviewMode && !isAdminAuthenticated) {
+      window.location.href = window.location.pathname;
+      return;
+    }
     localStorage.removeItem('gaza_admin_pin');
     adminPin = '';
     isAdminAuthenticated = false;
@@ -1316,12 +1678,15 @@
 
   /* ===== تعديل الإعلان من قِبل المدير ===== */
   function toggleAdminEditBox(id) {
+    if (blockIfPreview()) return;
     const box = document.getElementById('admin-edit-' + id);
     if (!box) return;
     box.style.display = (box.style.display === 'block') ? 'none' : 'block';
+    syncViewportDimensions();
   }
 
   async function saveAdminEdit(id) {
+    if (blockIfPreview()) return;
     const title = document.getElementById('adm-title-' + id).value.trim();
     const category = document.getElementById('adm-cat-' + id).value;
     const area = document.getElementById('adm-area-' + id).value;
@@ -1366,7 +1731,7 @@
       alert('تعذر إرسال البلاغ حالياً: ' + error.message);
     } else {
       alert('✅ تم استلام بلاغك بنجاح! ستقوم الإدارة بمراجعته فوراً.');
-      if (isAdminAuthenticated) loadReports();
+      if (isAdminAuthenticated || isPreviewMode) loadReports();
     }
   }
 
@@ -1399,12 +1764,14 @@
   }
 
   async function dismissReport(reportId) {
+    if (blockIfPreview()) return;
     const { error } = await db.rpc('admin_delete_report', { report_id: reportId, pin: adminPin });
     if (error) return alert('تعذر حذف البلاغ.');
     await loadReports();
   }
 
   async function deleteReportedListing(listingId, reportId) {
+    if (blockIfPreview()) return;
     if (!confirm('هل تريد حذف الإعلان المبلغ عنه نهائياً؟')) return;
     await db.rpc('admin_delete_listing', { row_id: listingId, pin: adminPin });
     await db.rpc('admin_delete_report', { report_id: reportId, pin: adminPin });
@@ -1471,9 +1838,12 @@
     }
     document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
     document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
-    document.getElementById('page-' + pageId).classList.add('active');
-    document.getElementById('tab-' + pageId).classList.add('active');
+    const targetPage = document.getElementById('page-' + pageId);
+    const targetTab = document.getElementById('tab-' + pageId);
+    if (targetPage) targetPage.classList.add('active');
+    if (targetTab) targetTab.classList.add('active');
     window.scrollTo({ top: 0, behavior: 'smooth' });
+    syncViewportDimensions();
   }
 
   async function loadCategories() {
@@ -1495,6 +1865,8 @@
     const optsHTML = allCategories.map(c => `<option value="${escapeHTML(c.name)}">${escapeHTML(c.name)}</option>`).join('');
     document.getElementById('fCat').innerHTML = optsHTML;
     document.getElementById('vipCat').innerHTML = optsHTML;
+    const admDirectCat = document.getElementById('admDirectCat');
+    if (admDirectCat) admDirectCat.innerHTML = optsHTML;
 
     const adminListEl = document.getElementById('adminCatList');
     adminListEl.innerHTML = allCategories.map(c => `
@@ -1506,6 +1878,7 @@
   }
 
   async function addNewCategory() {
+    if (blockIfPreview()) return;
     const input = document.getElementById('newCatInput');
     const name = input.value.trim();
     if (!name) return alert('اكتب اسم الخانة الجديدة أولاً.');
@@ -1516,6 +1889,7 @@
   }
 
   async function deleteCategory(id, name) {
+    if (blockIfPreview()) return;
     if (!confirm(`هل تريد حذف خانة "${name}"؟`)) return;
     const { error } = await db.rpc('admin_delete_category', { cat_id: id, pin: adminPin });
     if (error) return alert('تعذر حذف الخانة.');
@@ -1756,6 +2130,7 @@
     }
     allListings = data || [];
     renderListings();
+    syncViewportDimensions();
   }
 
   function setCat(cat) {
@@ -1785,6 +2160,8 @@
       `<option value="${a}" ${a === item.area ? 'selected' : ''}>${a}</option>`
     ).join('');
 
+    const showAdminControls = isAdminAuthenticated || isPreviewMode;
+
     return `
       <div class="card ${item.is_featured ? 'is-featured' : ''}">
         <div class="card-title">
@@ -1804,7 +2181,7 @@
             <button type="button" class="btn-report" onclick="reportListing('${item.id}', '${safeTitle}', '${safePhone}')">🚨 إبلاغ</button>
           </div>
         </div>
-        ${isAdminAuthenticated ? `
+        ${showAdminControls ? `
           <div class="admin-actions">
             <button type="button" class="btn-sm btn-feat-toggle" onclick="toggleFeatured('${item.id}')">
               ${item.is_featured ? '⬇️ إلغاء التمييز' : '⭐ تمييز'}
@@ -1847,13 +2224,14 @@
       pendingOtpBox.innerHTML = `<span class="admin-section-title" style="color:#34d399;">📲 إعلانات بانتظار التفعيل عبر بوت تيليجرام (${unverifiedItems.length}):</span>` +
         unverifiedItems.map(u => {
           const waNum = formatWa(u.whatsapp);
+          const pinText = isPreviewMode && !isAdminAuthenticated ? '****** (مخفي)' : escapeHTML(u.owner_pin);
           const sendPinMsg = encodeURIComponent(`مرحباً بك في دليل خدمات غزة 🇵🇸\nرمز تفعيل وإدارة إعلانك "${u.title}" هو:\n*${u.owner_pin}*\n(أدخل هذا الرمز في الموقع ليظهر إعلانك فوراً، واحتفظ به لتعديل إعلانك لاحقاً)`);
           return `
             <div class="pending-item">
               <div><strong>${escapeHTML(u.title)}</strong> — جوال: <strong dir="ltr">${escapeHTML(u.whatsapp)}</strong></div>
-              <div>الرمز السري للعميل: <strong style="color:#fde68a; font-size:1rem;">${escapeHTML(u.owner_pin)}</strong></div>
+              <div>الرمز السري للعميل: <strong style="color:#fde68a; font-size:1rem;">${pinText}</strong></div>
               <div style="display:flex; gap:6px; margin-top:6px;">
-                <a href="https://wa.me/${waNum}?text=${sendPinMsg}" target="_blank" class="btn-sm" style="background:#16a34a; color:#fff; text-align:center; text-decoration:none;">📤 إرسال يدوي واتساب</a>
+                <a href="${isPreviewMode && !isAdminAuthenticated ? 'javascript:blockIfPreview()' : `https://wa.me/${waNum}?text=${sendPinMsg}`}" ${isPreviewMode && !isAdminAuthenticated ? '' : 'target="_blank"'} class="btn-sm" style="background:#16a34a; color:#fff; text-align:center; text-decoration:none;">📤 إرسال يدوي واتساب</a>
                 <button type="button" class="btn-sm btn-del" onclick="deleteListing('${u.id}')">🗑️ رفض/حذف</button>
               </div>
             </div>
@@ -1899,24 +2277,28 @@
   }
 
   async function approveJpay(id) {
+    if (blockIfPreview()) return;
     const { error } = await db.rpc('admin_approve_payment', { row_id: id, pin: adminPin });
     if (error) alert('تعذر التفعيل.');
     else { alert('تم تفعيل الإعلان في الشريط الذهبي بنجاح!'); loadListings(); }
   }
 
   async function toggleFeatured(id) {
+    if (blockIfPreview()) return;
     const { error } = await db.rpc('admin_toggle_featured', { row_id: id, pin: adminPin });
     if (error) alert('فشلت العملية.');
     else loadListings();
   }
 
   async function deleteListing(id) {
+    if (blockIfPreview()) return;
     if (!confirm('هل أنت متأكد من حذف هذا الإعلان نهائياً؟')) return;
     const { error } = await db.rpc('admin_delete_listing', { row_id: id, pin: adminPin });
     if (error) alert('فشل الحذف.');
     else loadListings();
   }
 
+  initPreviewMode();
   trackIncomingReferralVisit().then(() => refreshMyReferralCount(true));
   loadAppSettings();
   loadCategories();
