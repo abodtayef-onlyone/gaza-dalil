@@ -39,6 +39,7 @@
       margin: 0;
       padding: 0;
       width: 100%;
+      min-height: 100%;
       overflow-x: clip;
       background: var(--bg);
     }
@@ -46,7 +47,7 @@
       margin: 0;
       padding: 0 0 24px 0;
       width: 100%;
-      min-height: 100vh;
+      min-height: 100dvh;
       overflow-x: clip;
       background: var(--bg);
       color: var(--text);
@@ -1095,12 +1096,15 @@
     }
   }
 
-  /* ===== تحديث البيانات يدوياً ===== */
+  /* ===== تحديث البيانات يدوياً مع تثبيت الارتفاع لمنع انكماش الصفحة ===== */
   async function manualRefreshPage() {
     const btn = document.getElementById('refreshBtn');
+    const regList = document.getElementById('regular-list');
+    regList.style.minHeight = regList.offsetHeight + 'px';
     btn.disabled = true;
     btn.textContent = '⏳ جاري التحديث...';
     await Promise.all([loadAppSettings(), loadCategories(), loadListings(), loadReports(), refreshMyReferralCount(true)]);
+    regList.style.minHeight = '';
     btn.disabled = false;
     btn.textContent = '✅ تم التحديث';
     setTimeout(() => { btn.textContent = '🔄 تحديث الصفحة'; }, 1200);
