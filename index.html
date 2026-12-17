@@ -213,6 +213,81 @@
     .page-view { display: none; width: 100%; }
     .page-view.active { display: block; }
 
+    /* شريط تثبيت التطبيق الاحترافي (App Install Banner) */
+    .app-install-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    }
+    .app-banner-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .app-banner-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0f6b46, #064e3b);
+      color: #fde68a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(15, 107, 70, 0.3);
+    }
+    .app-banner-text {
+      min-width: 0;
+    }
+    .app-banner-text strong {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .app-banner-text span {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+    .app-banner-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .btn-install-pro {
+      background: linear-gradient(135deg, #0f6b46, #16a34a);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 0.82rem;
+      font-weight: bold;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-dismiss-banner {
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 4px 6px;
+    }
+
     /* شبكة عرض الإعلانات الاحترافية على اللابتوب */
     .listings-grid {
       display: grid;
@@ -339,7 +414,7 @@
 
     /* الشريط الذهبي والبحث والبطاقات */
     .featured-box { background: var(--gold-bg); border: 2px solid var(--gold-border); border-radius: 14px; padding: 15px; margin-bottom: 16px; }
-    .featured-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; }
+    .featured-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; flex-wrap: wrap; }
     .featured-header h2 { margin: 0; font-size: 1.05rem; color: #d97706; }
     body.dark-mode .featured-header h2 { color: #fbbf24; }
     .btn-gold { background: var(--gold); color: #fff; border: none; padding: 8px 12px; border-radius: 8px; font-weight: bold; font-size: 0.84rem; cursor: pointer; white-space: nowrap; }
@@ -445,6 +520,69 @@
       text-decoration: none; box-shadow: 0 4px 14px rgba(22, 163, 74, 0.45); z-index: 40; border: 2px solid #fff;
     }
     .empty { text-align: center; color: var(--muted); padding: 20px; font-size: 0.92rem; grid-column: 1 / -1; }
+
+    /* نافذة تعليمات تثبيت التطبيق للآيفون (متوافقة مع الوضع الليلي) */
+    .ios-modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(4px);
+      z-index: 99999;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .ios-modal-box {
+      background: var(--card);
+      color: var(--text);
+      width: 100%;
+      max-width: 360px;
+      border-radius: 18px;
+      padding: 22px 20px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.28);
+      border: 1px solid var(--border);
+      direction: rtl;
+      animation: iosModalFadeIn 0.22s ease;
+    }
+    @keyframes iosModalFadeIn {
+      from { opacity: 0; transform: scale(0.92); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .ios-modal-box h3 {
+      margin: 0 0 8px;
+      font-size: 1.15rem;
+      color: var(--gold);
+    }
+    .ios-modal-box p {
+      margin: 0 0 14px;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+    .ios-modal-steps {
+      text-align: right;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      font-size: 0.88rem;
+      line-height: 2;
+      color: var(--text);
+    }
+    .ios-modal-close {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 20px;
+      font-size: 0.95rem;
+      font-weight: bold;
+      cursor: pointer;
+      width: 100%;
+    }
   </style>
 </head>
 <body>
@@ -526,6 +664,22 @@
 
   <!-- الصفحة 1: الدليل الرئيسي -->
   <div class="page-view active" id="page-home">
+
+    <!-- شريط تثبيت التطبيق الاحترافي (يظهر في المتصفح فقط ويختفي تلقائياً داخل التطبيق المثبّت) -->
+    <div class="app-install-banner" id="appInstallBanner">
+      <div class="app-banner-info">
+        <div class="app-banner-icon">🇵🇸</div>
+        <div class="app-banner-text">
+          <strong>تطبيق دليل خدمات غزة</strong>
+          <span>تصفح أسرع كالتطبيقات الرسمية على هاتفك</span>
+        </div>
+      </div>
+      <div class="app-banner-actions">
+        <button type="button" class="btn-install-pro" id="installAppBtn" onclick="installPWA()">تثبيت</button>
+        <button type="button" class="btn-dismiss-banner" onclick="dismissAppBanner()" title="إخفاء">×</button>
+      </div>
+    </div>
+
     <div class="share-reward-banner" id="shareRewardBanner">
       <div class="share-reward-top">
         <div class="share-reward-info" id="shareRewardText">
@@ -545,7 +699,6 @@
       <div class="featured-header">
         <h2>⭐ إعلانات مميزة (الشريط الذهبي)</h2>
         <button class="btn-gold" onclick="switchPage('vip')">★ ميّز إعلانك (1₪/يوم)</button>
-        <button id="installAppBtn" onclick="installPWA()" style="display:inline-block; background:#d97706; color:#fff; border:none; padding:6px 12px; border-radius:20px; font-weight:bold; font-size:12px; cursor:pointer; margin-right:6px;">📲 تثبيت التطبيق</button>
       </div>
       <div id="featured-list" class="listings-grid"><div class="empty">جاري التحميل...</div></div>
     </div>
@@ -707,7 +860,6 @@
   <!-- الصفحة 5 (مخفية): مكتب المدير والمبيعات -->
   <div class="page-view" id="page-admin-desk">
 
-    <!-- لوحة تحكم المدير مدمجة هنا لتبقى الرئيسية نظيفة -->
     <div class="admin-panel" id="adminPanel">
       <div class="admin-panel-header">
         <h3 id="adminPanelHeading">👑 لوحة تحكم المدير</h3>
@@ -773,7 +925,6 @@
       <div class="admin-section" id="pendingPaymentsBox"></div>
     </div>
 
-    <!-- 1. إضافة إعلان مباشر بدون تيليجرام -->
     <div class="form-card">
       <h2>⚡ نشر إعلان مباشر بدون تيليجرام (للمدير)</h2>
       <p class="sub">أضف خدمات حقيقية مباشرة إلى الدليل لتعبئة الموقع دون الحاجة لرمز تيليجرام.</p>
@@ -809,7 +960,6 @@
       <button type="button" class="btn-add" style="width:100%; justify-content:center; padding:12px; font-size:1rem;" id="admDirectSubmitBtn" onclick="publishDirectAdminAd()">✅ نشر الإعلان في الدليل فوراً</button>
     </div>
 
-    <!-- 2. دفتر المبيعات والأرباح السحابي -->
     <div class="form-card" id="adminSalesSection">
       <h2>💰 دفتر المبيعات والأرباح (سحابي للمدير فقط)</h2>
       <p class="sub">سجّل كل عملية بيع أو اشتراك مميز بعته للزبائن؛ محفوظ في قاعدة البيانات ويظهر لك من أي جهاز.</p>
@@ -875,6 +1025,20 @@
   <footer class="site-footer">
     جميع الحقوق محفوظة © 2026 <strong>دليل خدمات غزة</strong> — المنصة الرسمية للخدمات الموثقة في قطاع غزة 🇵🇸
   </footer>
+</div>
+
+<!-- نافذة تعليمات تثبيت التطبيق للآيفون (Modal أنيق) -->
+<div id="iosInstallModal" class="ios-modal-overlay" onclick="if(event.target===this) closeIosModal()">
+  <div class="ios-modal-box">
+    <h3>📲 تثبيت دليل خدمات غزة</h3>
+    <p>لتثبيت التطبيق على الآيفون وتشغيله كأيقونة مستقلة:</p>
+    <div class="ios-modal-steps">
+      1️⃣ اضغط على زر <b>المشاركة</b> (مربع بسهم للأعلى) في شريط المتصفح.<br>
+      2️⃣ اختر <b>"إضافة إلى الصفحة الرئيسية"</b> (Add to Home Screen).<br>
+      3️⃣ اضغط <b>إضافة (Add)</b> في أعلى الشاشة.
+    </div>
+    <button type="button" class="ios-modal-close" onclick="closeIosModal()">فهمت، إغلاق</button>
+  </div>
 </div>
 
 <!-- زر الدعم الفني -->
@@ -1643,7 +1807,7 @@
 
     const myAds = allListings.filter(item => validateAndNormalizePhone(item.whatsapp) === normalizedPhone && item.owner_pin === pin);
     if (!myAds.length) {
-      container.innerHTML = '<div class="form-card empty">لم يتم العور على إعلانات مطابقة.</div>';
+      container.innerHTML = '<div class="form-card empty">لم يتم العثور على إعلانات مطابقة.</div>';
       return;
     }
 
@@ -1895,36 +2059,71 @@
     loadListings();
   }
 
+  /* === نظام تثبيت التطبيق الاحترافي (PWA) === */
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/sw.js').catch(() => {});
+  }
+
+  let deferredPrompt;
+
+  // إخفاء البانر بالكامل داخل التطبيق المثبّت أو إذا أغلقه المستخدم
+  function checkStandaloneMode() {
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    const isDismissed = localStorage.getItem('gaza_app_banner_dismissed') === '1';
+    const banner = document.getElementById('appInstallBanner');
+    if ((isStandalone || isDismissed) && banner) {
+      banner.style.display = 'none';
+    }
+  }
+
+  function dismissAppBanner() {
+    localStorage.setItem('gaza_app_banner_dismissed', '1');
+    const banner = document.getElementById('appInstallBanner');
+    if (banner) banner.style.display = 'none';
+  }
+
+  function openIosModal() {
+    const modal = document.getElementById('iosInstallModal');
+    if (modal) modal.style.display = 'flex';
+  }
+
+  function closeIosModal() {
+    const modal = document.getElementById('iosInstallModal');
+    if (modal) modal.style.display = 'none';
+  }
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    checkStandaloneMode();
+  });
+
+  window.addEventListener('appinstalled', () => {
+    const banner = document.getElementById('appInstallBanner');
+    if (banner) banner.style.display = 'none';
+    deferredPrompt = null;
+  });
+
+  async function installPWA() {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      if (outcome === 'accepted') {
+        const banner = document.getElementById('appInstallBanner');
+        if (banner) banner.style.display = 'none';
+      }
+      deferredPrompt = null;
+    } else {
+      openIosModal();
+    }
+  }
+
   initPreviewMode();
   trackIncomingReferralVisit().then(() => refreshMyReferralCount(true));
   loadAppSettings();
   loadCategories();
   loadListings();
-  if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('/sw.js').catch(() => {});
-}
-
-let deferredPrompt;
-window.addEventListener('beforeinstallprompt', (e) => {
-  e.preventDefault();
-  deferredPrompt = e;
-  const btn = document.getElementById('installAppBtn');
-  if (btn) btn.style.display = 'inline-block';
-});
-
-async function installPWA() {
-  if (!deferredPrompt) {
-    alert('لتثبيت التطبيق على الآيفون: اضغط على زر المشاركة (مربع بسهم للأعلى) في أسفل المتصفح ثم اختر "إضافة إلى الصفحة الرئيسية" (Add to Home Screen).');
-    return;
-  }
-  deferredPrompt.prompt();
-  const { outcome } = await deferredPrompt.userChoice;
-  if (outcome === 'accepted') {
-    const btn = document.getElementById('installAppBtn');
-    if (btn) btn.style.display = 'none';
-  }
-  deferredPrompt = null;
-}
+  checkStandaloneMode();
 </script>
 </body>
 </html>
