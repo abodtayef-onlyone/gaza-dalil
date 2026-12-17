@@ -171,16 +171,19 @@
       overflow: hidden;
       white-space: nowrap;
       contain: layout paint;
+      direction: rtl;
     }
     .ticker-marquee span {
       display: inline-block;
+      padding-inline-start: 100%;
       font-size: 0.82rem;
       font-weight: 600;
       color: #fef08a;
-      animation: aljazeeraScroll 18s linear infinite;
+      animation: aljazeeraScroll 22s linear infinite;
+      will-change: transform;
     }
     @keyframes aljazeeraScroll {
-      0% { transform: translateX(-100%); }
+      0% { transform: translateX(0%); }
       100% { transform: translateX(100%); }
     }
 
@@ -590,7 +593,7 @@
 <!-- شاشة الترحيب الافتتاحية -->
 <div class="welcome-screen" id="welcomeScreen">
   <div class="welcome-card">
-    <h1 id="welcomeTitleDisplay">أهلاً بك في دليل خدمات غزة 🇵🇸</h1>
+    <h1 id="welcomeTitleDisplay">أهلاً بك في دليل خدمات غزة</h1>
     <p id="welcomeTextDisplay">منصتك الشاملة للوصول السريع إلى نقاط الشحن، الإنترنت، المواد الغذائية، الصيدليات، والخدمات الحية في غزة والوسطى وخانيونس.</p>
     <div class="gaza-art-box" id="welcomeMediaContainer">
       <svg viewBox="0 0 400 220" width="100%" height="205" xmlns="http://www.w3.org/2000/svg" style="display:block;">
@@ -617,7 +620,7 @@
           <polygon points="342,105 354,105 348,90" />
         </g>
         <rect x="0" y="192" width="400" height="28" fill="rgba(0,0,0,0.45)" />
-        <text x="200" y="210" text-anchor="middle" fill="#fde68a" font-size="12.5" font-weight="bold">غزة العزّة — بحرها، نخيلها، وأهلها الطيبون 🇵🇸</text>
+        <text x="200" y="210" text-anchor="middle" fill="#fde68a" font-size="12.5" font-weight="bold">غزة العزّة — بحرها، نخيلها، وأهلها الطيبون</text>
       </svg>
     </div>
     <button type="button" class="btn-next-welcome" onclick="dismissWelcomeScreen()">التالي — دخول الدليل ⬅️</button>
@@ -632,7 +635,7 @@
 <!-- الهيدر -->
 <header>
   <div class="header-top">
-    <h1 id="secretAdminTrigger" onclick="handleSecretHeaderTap()">دليل خدمات غزة 🇵🇸</h1>
+    <h1 id="secretAdminTrigger" onclick="handleSecretHeaderTap()">دليل خدمات غزة</h1>
     <div class="header-tools">
       <button type="button" class="dark-toggle-btn" id="darkToggleBtn" onclick="toggleDarkMode()">🌙 ليلي</button>
     </div>
@@ -642,7 +645,7 @@
     <div class="news-ticker-box">
       <span class="ticker-badge">📢 تنويه</span>
       <div class="ticker-marquee">
-        <span id="liveTickerText">أهلاً بكم في دليل خدمات غزة — أضف خدمتك مجاناً ووثّق رقمك فوراً عبر تيليجرام 🇵🇸</span>
+        <span id="liveTickerText">أهلاً بكم في دليل خدمات غزة — أضف خدمتك مجاناً ووثّق رقمك فوراً عبر تيليجرام</span>
       </div>
     </div>
     <div class="live-clock">
@@ -668,7 +671,7 @@
     <!-- شريط تثبيت التطبيق الاحترافي (يظهر في المتصفح فقط ويختفي تلقائياً داخل التطبيق المثبّت) -->
     <div class="app-install-banner" id="appInstallBanner">
       <div class="app-banner-info">
-        <div class="app-banner-icon">🇵🇸</div>
+        <div class="app-banner-icon">📲</div>
         <div class="app-banner-text">
           <strong>تطبيق دليل خدمات غزة</strong>
           <span>تصفح أسرع كالتطبيقات الرسمية على هاتفك</span>
@@ -1023,7 +1026,7 @@
 
   <!-- تذييل حقوق النشر -->
   <footer class="site-footer">
-    جميع الحقوق محفوظة © 2026 <strong>دليل خدمات غزة</strong> — المنصة الرسمية للخدمات الموثقة في قطاع غزة 🇵🇸
+    جميع الحقوق محفوظة © 2026 <strong>دليل خدمات غزة</strong> — المنصة الرسمية للخدمات الموثقة في قطاع غزة
   </footer>
 </div>
 
@@ -1051,9 +1054,9 @@
   const SUPABASE_KEY = 'sb_publishable_QqCIJ4FIrgr29-BKMriE9A_Kg-JbzfP';
   const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-  const DEFAULT_WELCOME_TITLE = 'أهلاً بك في دليل خدمات غزة 🇵🇸';
+  const DEFAULT_WELCOME_TITLE = 'أهلاً بك في دليل خدمات غزة';
   const DEFAULT_WELCOME_TEXT = 'منصتك الشاملة للوصول السريع إلى نقاط الشحن، الإنترنت، المواد الغذائية، الصيدليات، والخدمات الحية في غزة والوسطى وخانيونس.';
-  const DEFAULT_TICKER_TEXT = 'أهلاً بكم في دليل خدمات غزة — أضف خدمتك مجاناً ووثّق رقمك فوراً عبر تيليجرام 🇵🇸';
+  const DEFAULT_TICKER_TEXT = 'أهلاً بكم في دليل خدمات غزة — أضف خدمتك مجاناً ووثّق رقمك فوراً عبر تيليجرام';
   const DEFAULT_SVG_ART = document.getElementById('welcomeMediaContainer').innerHTML;
   const ALLOWED_AREAS = ['مدينة غزة', 'الوسطى (دير البلح / النصيرات)', 'خانيونس'];
 
@@ -2025,7 +2028,7 @@
         unverifiedItems.map(u => {
           const waNum = formatWa(u.whatsapp);
           const pinText = isPreviewMode && !isAdminAuthenticated ? '****** (مخفي)' : escapeHTML(u.owner_pin);
-          const sendPinMsg = encodeURIComponent(`مرحباً بك في دليل خدمات غزة 🇵🇸\nرمز تفعيل وإدارة إعلانك "${u.title}" هو:\n*${u.owner_pin}*`);
+          const sendPinMsg = encodeURIComponent(`مرحباً بك في دليل خدمات غزة\nرمز تفعيل وإدارة إعلانك "${u.title}" هو:\n*${u.owner_pin}*`);
           return `
             <div class="pending-item">
               <div><strong>${escapeHTML(u.title)}</strong> — <strong dir="ltr">${escapeHTML(u.whatsapp)}</strong></div>
