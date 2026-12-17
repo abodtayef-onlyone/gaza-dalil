@@ -1027,15 +1027,15 @@
   </footer>
 </div>
 
-<!-- نافذة تعليمات تثبيت التطبيق للآيفون (Modal أنيق) -->
+<!-- نافذة تعليمات تثبيت التطبيق للآيفون (Modal أنيق مع عزل اتجاه النص الإنجليزي) -->
 <div id="iosInstallModal" class="ios-modal-overlay" onclick="if(event.target===this) closeIosModal()">
   <div class="ios-modal-box">
     <h3>📲 تثبيت دليل خدمات غزة</h3>
     <p>لتثبيت التطبيق على الآيفون وتشغيله كأيقونة مستقلة:</p>
     <div class="ios-modal-steps">
       1️⃣ اضغط على زر <b>المشاركة</b> (مربع بسهم للأعلى) في شريط المتصفح.<br>
-      2️⃣ اختر <b>"إضافة إلى الصفحة الرئيسية"</b> (Add to Home Screen).<br>
-      3️⃣ اضغط <b>إضافة (Add)</b> في أعلى الشاشة.
+      2️⃣ اختر <b>"إضافة إلى الصفحة الرئيسية"</b> (<bdi dir="ltr">Add to Home Screen</bdi>).<br>
+      3️⃣ اضغط <b>إضافة (<bdi dir="ltr">Add</bdi>)</b> في أعلى الشاشة.
     </div>
     <button type="button" class="ios-modal-close" onclick="closeIosModal()">فهمت، إغلاق</button>
   </div>
@@ -1069,6 +1069,9 @@
   let pendingVerifyPhone = '';
   let isFreeRewardClaim = false;
   let verifiedReferralVisits = 0;
+
+  let adminReportsLoaded = false;
+  let adminSalesLoaded = false;
 
   /* وضع المعاينة الآمن (?preview=admin) */
   function initPreviewMode() {
@@ -1280,16 +1283,20 @@
     switchPage('home');
   }
 
-  /* دفتر المبيعات والأرباح السحابي */
-  async function renderSalesLedger() {
+  /* دفتر المبيعات والأرباح السحابي (يُحمّل عند الحاجة فقط) */
+  async function renderSalesLedger(forceReload = false) {
     if (!isAdminAuthenticated) return;
+    if (adminSalesLoaded && !forceReload) return;
     const tbody = document.getElementById('salesTableBody');
     const totalProfitEl = document.getElementById('totalProfitDisplay');
     const totalCountEl = document.getElementById('totalSalesCountDisplay');
     if (!tbody || !totalProfitEl) return;
 
+    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:var(--muted);">⏳ جاري تحميل المبيعات...</td></tr>';
+
     const { data, error } = await db.rpc('admin_get_sales', { pin: adminPin });
     cloudSalesList = (!error && data) ? data : [];
+    adminSalesLoaded = true;
 
     const totalAmount = cloudSalesList.reduce((sum, item) => sum + (parseFloat(item.amount) || 0), 0);
     totalProfitEl.textContent = totalAmount + ' ₪';
@@ -1333,7 +1340,7 @@
     document.getElementById('saleCustomerInput').value = '';
     document.getElementById('saleAmountInput').value = '';
     document.getElementById('saleNoteInput').value = '';
-    await renderSalesLedger();
+    await renderSalesLedger(true);
     alert('✅ تم تسجيل عملية البيع وحفظها سحابياً!');
   }
 
@@ -1342,7 +1349,7 @@
     if (!confirm('حذف سجل البيع هذا نهائياً؟')) return;
     const { data, error } = await db.rpc('admin_delete_sale', { pin: adminPin, sale_id: saleId });
     if (error || !data) return alert('تعذر الحذف.');
-    await renderSalesLedger();
+    await renderSalesLedger(true);
   }
 
   function exportSalesCSV() {
@@ -1395,7 +1402,11 @@
   async function manualRefreshPage() {
     const btn = document.getElementById('refreshBtn');
     btn.disabled = true; btn.textContent = '⏳ جاري التحديث...';
-    await Promise.all([loadAppSettings(), loadCategories(), loadListings(), loadReports(), refreshMyReferralCount(true)]);
+    const tasks = [loadAppSettings(), loadCategories(), loadListings(), refreshMyReferralCount(true)];
+    if (isAdminAuthenticated && document.getElementById('page-admin-desk').classList.contains('active')) {
+      tasks.push(loadReports(true), renderSalesLedger(true));
+    }
+    await Promise.all(tasks);
     btn.disabled = false; btn.textContent = '✅ تم التحديث';
     setTimeout(() => { btn.textContent = '🔄 تحديث الصفحة'; }, 1200);
   }
@@ -1538,8 +1549,6 @@
     if (showAdminView) {
       panel.classList.add('visible');
       if (secretTab) secretTab.style.display = 'inline-block';
-      loadReports();
-      if (isAdminAuthenticated) renderSalesLedger();
     } else {
       panel.classList.remove('visible');
       if (secretTab) secretTab.style.display = 'none';
@@ -1551,6 +1560,7 @@
     if (isPreviewMode && !isAdminAuthenticated) { window.location.href = window.location.pathname; return; }
     localStorage.removeItem('gaza_admin_pin');
     adminPin = ''; isAdminAuthenticated = false;
+    adminReportsLoaded = false; adminSalesLoaded = false;
     updateAdminUI(); renderListings(); switchPage('home');
   }
 
@@ -1562,17 +1572,48 @@
     if (ok) {
       adminPin = pin; isAdminAuthenticated = true;
       localStorage.setItem('gaza_admin_pin', pin);
-      updateAdminUI(); renderCategories(); renderListings();
+      updateAdminUI();
+      renderCategories();
+      renderListings();
       switchPage('admin-desk');
     } else {
       alert('الرمز السري غير صحيح!');
     }
   }
 
+  /* بناء نموذج تعديل الإعلان عند الضغط فقط (يمنع تعليق المتصفح) */
   function toggleAdminEditBox(id) {
     if (blockIfPreview()) return;
     const box = document.getElementById('admin-edit-' + id);
-    if (box) box.style.display = (box.style.display === 'block') ? 'none' : 'block';
+    if (!box) return;
+    if (box.style.display === 'block') {
+      box.style.display = 'none';
+      return;
+    }
+    if (!box.dataset.ready) {
+      const item = allListings.find(x => String(x.id) === String(id));
+      if (!item) return;
+      const catOptions = allCategories.map(c => `<option value="${escapeHTML(c.name)}" ${c.name === item.category ? 'selected' : ''}>${escapeHTML(c.name)}</option>`).join('');
+      const areaOptions = ALLOWED_AREAS.map(a => `<option value="${a}" ${a === item.area ? 'selected' : ''}>${a}</option>`).join('');
+      box.innerHTML = `
+        <label>عنوان الإعلان</label>
+        <input type="text" id="adm-title-${item.id}" value="${escapeHTML(item.title)}" />
+        <label>التصنيف</label>
+        <select id="adm-cat-${item.id}">${catOptions}</select>
+        <label>المنطقة</label>
+        <select id="adm-area-${item.id}">${areaOptions}</select>
+        <label>أوقات العمل</label>
+        <input type="text" id="adm-hours-${item.id}" value="${escapeHTML(item.work_hours || '')}" />
+        <label>التفاصيل</label>
+        <textarea id="adm-details-${item.id}" rows="3">${escapeHTML(item.details)}</textarea>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="btn-sm" style="background:#10b981; color:#fff;" onclick="saveAdminEdit('${item.id}')">💾 حفظ التعديل</button>
+          <button type="button" class="btn-sm" style="background:#4b5563; color:#fff;" onclick="toggleAdminEditBox('${item.id}')">إلغاء</button>
+        </div>
+      `;
+      box.dataset.ready = '1';
+    }
+    box.style.display = 'block';
   }
 
   async function saveAdminEdit(id) {
@@ -1591,20 +1632,27 @@
     await loadListings();
   }
 
-  /* البلاغات */
+  /* البلاغات (تُحمّل عند فتح لوحة الإدارة فقط) */
   async function reportListing(id, title, phone) {
     const reason = prompt(`🚨 الإبلاغ عن إعلان: "${title}"\n\nاكتب سبب البلاغ:`);
     if (!reason || !reason.trim()) return;
     const { error } = await db.from('reports').insert([{ listing_id: id, listing_title: title, listing_phone: phone, reason: reason.trim() }]);
     if (!error) {
       alert('✅ تم استلام بلاغك بنجاح!');
-      if (isAdminAuthenticated || isPreviewMode) loadReports();
+      if (isAdminAuthenticated || isPreviewMode) loadReports(true);
     }
   }
 
-  async function loadReports() {
+  async function loadReports(forceReload = false) {
+    if (adminReportsLoaded && !forceReload) return;
+    const box = document.getElementById('adminReportsBox');
+    if (box) box.innerHTML = '<span style="font-size:0.82rem; color:#9ca3af;">⏳ جاري تحميل البلاغات...</span>';
     const { data, error } = await db.from('reports').select('*').order('created_at', { ascending: false });
-    if (!error && data) { allReports = data; renderReportsBox(); }
+    if (!error && data) {
+      allReports = data;
+      adminReportsLoaded = true;
+      renderReportsBox();
+    }
   }
 
   function renderReportsBox() {
@@ -1630,7 +1678,7 @@
   async function dismissReport(reportId) {
     if (blockIfPreview()) return;
     await db.rpc('admin_delete_report', { report_id: reportId, pin: adminPin });
-    await loadReports();
+    await loadReports(true);
   }
 
   async function deleteReportedListing(listingId, reportId) {
@@ -1638,7 +1686,7 @@
     if (!confirm('حذف الإعلان المبلغ عنه نهائياً؟')) return;
     await db.rpc('admin_delete_listing', { row_id: listingId, pin: adminPin });
     await db.rpc('admin_delete_report', { report_id: reportId, pin: adminPin });
-    await loadListings(); await loadReports();
+    await loadListings(); await loadReports(true);
   }
 
   function toggleCustomHours(prefix) {
@@ -1695,6 +1743,11 @@
     if (targetPage) targetPage.classList.add('active');
     if (targetTab) targetTab.classList.add('active');
     window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    if (pageId === 'admin-desk' && (isAdminAuthenticated || isPreviewMode)) {
+      loadReports();
+      if (isAdminAuthenticated) renderSalesLedger();
+    }
   }
 
   async function loadCategories() {
@@ -1920,9 +1973,6 @@
     const hoursBadge = (item.work_hours && item.work_hours !== 'غير محدد') ? `<span class="badge badge-time">⏰ ${escapeHTML(item.work_hours)}</span>` : '';
     const safeTitle = escapeHTML(item.title).replace(/'/g, "\\'");
     const safePhone = escapeHTML(item.whatsapp).replace(/'/g, "\\'");
-
-    const catOptions = allCategories.map(c => `<option value="${escapeHTML(c.name)}" ${c.name === item.category ? 'selected' : ''}>${escapeHTML(c.name)}</option>`).join('');
-    const areaOptions = ALLOWED_AREAS.map(a => `<option value="${a}" ${a === item.area ? 'selected' : ''}>${a}</option>`).join('');
     const showAdminControls = isAdminAuthenticated || isPreviewMode;
 
     return `
@@ -1953,22 +2003,7 @@
               <button type="button" class="btn-sm btn-edit" onclick="toggleAdminEditBox('${item.id}')">✏️ تعديل</button>
               <button type="button" class="btn-sm btn-del" onclick="deleteListing('${item.id}')">🗑️ حذف</button>
             </div>
-            <div class="admin-edit-box" id="admin-edit-${item.id}">
-              <label>عنوان الإعلان</label>
-              <input type="text" id="adm-title-${item.id}" value="${escapeHTML(item.title)}" />
-              <label>التصنيف</label>
-              <select id="adm-cat-${item.id}">${catOptions}</select>
-              <label>المنطقة</label>
-              <select id="adm-area-${item.id}">${areaOptions}</select>
-              <label>أوقات العمل</label>
-              <input type="text" id="adm-hours-${item.id}" value="${escapeHTML(item.work_hours || '')}" />
-              <label>التفاصيل</label>
-              <textarea id="adm-details-${item.id}" rows="3">${escapeHTML(item.details)}</textarea>
-              <div style="display:flex; gap:6px;">
-                <button type="button" class="btn-sm" style="background:#10b981; color:#fff;" onclick="saveAdminEdit('${item.id}')">💾 حفظ التعديل</button>
-                <button type="button" class="btn-sm" style="background:#4b5563; color:#fff;" onclick="toggleAdminEditBox('${item.id}')">إلغاء</button>
-              </div>
-            </div>
+            <div class="admin-edit-box" id="admin-edit-${item.id}"></div>
           ` : ''}
         </div>
       </div>
@@ -2066,13 +2101,17 @@
 
   let deferredPrompt;
 
-  // إخفاء البانر بالكامل داخل التطبيق المثبّت أو إذا أغلقه المستخدم
   function checkStandaloneMode() {
-    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    const isStandalone =
+      window.matchMedia('(display-mode: standalone)').matches ||
+      window.matchMedia('(display-mode: minimal-ui)').matches ||
+      window.matchMedia('(display-mode: window-controls-overlay)').matches ||
+      window.navigator.standalone === true ||
+      document.referrer.includes('android-app://');
     const isDismissed = localStorage.getItem('gaza_app_banner_dismissed') === '1';
     const banner = document.getElementById('appInstallBanner');
-    if ((isStandalone || isDismissed) && banner) {
-      banner.style.display = 'none';
+    if (banner) {
+      banner.style.display = (isStandalone || isDismissed) ? 'none' : 'flex';
     }
   }
 
