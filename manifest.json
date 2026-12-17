@@ -1,19 +1,26 @@
 {
   "name": "دليل خدمات غزة",
   "short_name": "دليل غزة",
-  "description": "منصة خدمات وإعلانات أهالي قطاع غزة الموثقة",
-  "start_url": "/",
+  "description": "دليل الخدمات الموثقة في غزة",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#f3f4f6",
-  "theme_color": "#0f6b46",
   "orientation": "portrait",
+  "background_color": "#111827",
+  "theme_color": "#111827",
   "dir": "rtl",
   "lang": "ar",
   "icons": [
     {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='110' fill='%230f6b46'/%3E%3Ctext x='50%25' y='54%25' font-size='260' text-anchor='middle' dominant-baseline='middle' fill='white'%3E🇵🇸%3C/text%3E%3C/svg%3E",
+      "src": "icon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon.png",
       "sizes": "512x512",
-      "type": "image/svg+xml",
+      "type": "image/png",
       "purpose": "any maskable"
     }
   ]
