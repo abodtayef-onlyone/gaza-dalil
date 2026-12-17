@@ -13,7 +13,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
-        :root {
+    :root {
       --primary: #0f6b46;
       --gold: #d97706;
       --gold-bg: #292112;
@@ -28,7 +28,7 @@
       --badge-text: #e2e8f0;
     }
 
-     body.dark-mode {
+    body.dark-mode {
       --bg: #0b1120;
       --card: #1e293b;
       --text: #f1f5f9;
@@ -776,6 +776,7 @@
         3. اكتب الرمز هنا ليتم نشر إعلانك فوراً:
       </p>
       <a id="waRequestCodeLink" href="https://t.me/gaza_dalil_verify_bot?start=verify" target="_blank" class="btn-tg" style="margin-bottom:14px;">✈️ فتح بوت تيليجرام واستلام الرمز الآن</a>
+
       <label>أدخل الرمز الذي وصلك من البوت (6 أرقام):</label>
       <input type="number" id="verifyOtpInput" placeholder="اكتب الرمز المكون من 6 أرقام هنا..." />
       <button type="button" class="btn-add" style="width:100%; justify-content:center; padding:12px; font-size:1rem; margin-bottom:8px;" id="confirmOtpBtn" onclick="confirmOtpAndPublish()">✅ تفعيل ونشر الإعلان الآن</button>
@@ -865,7 +866,6 @@
 
   <!-- الصفحة 5 (مخفية): مكتب المدير والمبيعات -->
   <div class="page-view" id="page-admin-desk">
-
     <div class="admin-panel" id="adminPanel">
       <div class="admin-panel-header">
         <h3 id="adminPanelHeading">👑 لوحة تحكم المدير</h3>
@@ -884,13 +884,17 @@
         <span class="admin-section-title">📢 شريط الحالة المتحرك + شاشة الترحيب الافتتاحية:</span>
         <label style="color:#fde68a; font-size:0.8rem;">نص شريط الأخبار المتحرك:</label>
         <input type="text" id="adminTickerInput" class="admin-field" />
+
         <label style="color:#fde68a; font-size:0.8rem;">عنوان شاشة الترحيب:</label>
         <input type="text" id="adminWelcomeTitleInput" class="admin-field" />
+
         <label style="color:#fde68a; font-size:0.8rem;">الكلام الترحيبي أسفل العنوان:</label>
         <textarea id="adminWelcomeTextInput" rows="2" class="admin-field"></textarea>
+
         <label style="color:#fde68a; font-size:0.8rem;">صورة شاشة الترحيب:</label>
         <input type="file" id="adminWelcomeFileInput" accept="image/*" class="admin-field" style="padding:6px;" onchange="handleWelcomeImageUpload(event)" />
         <input type="text" id="adminWelcomeImgUrlInput" class="admin-field" dir="ltr" placeholder="أو رابط صورة مباشر" />
+
         <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:4px;">
           <button type="button" class="admin-btn-save" id="saveSiteContentBtn" onclick="saveSiteContent()">💾 حفظ شريط الأخبار والترحيب</button>
           <button type="button" class="admin-btn-reset" onclick="resetWelcomeImage()">🔄 استعادة الرسمة الافتراضية</button>
@@ -934,10 +938,8 @@
     <div class="form-card">
       <h2>⚡ نشر إعلان مباشر بدون تيليجرام (للمدير)</h2>
       <p class="sub">أضف خدمات حقيقية مباشرة إلى الدليل لتعبئة الموقع دون الحاجة لرمز تيليجرام.</p>
-
       <label>عنوان الخدمة أو الإعلان *</label>
       <input type="text" id="admDirectTitle" placeholder="مثال: نقطة شحن النور - شحن جوالات وإنترنت" />
-
       <label>التصنيف والمنطقة *</label>
       <div style="display:flex; gap:8px;">
         <select id="admDirectCat"></select>
@@ -947,22 +949,17 @@
           <option value="خانيونس">خانيونس</option>
         </select>
       </div>
-
       <label>⏰ أوقات العمل *</label>
       <input type="text" id="admDirectHours" value="يومياً من 8:00 صباحاً حتى 10:00 مساءً" />
-
       <label>التفاصيل والعنوان والأسعار *</label>
       <textarea id="admDirectDetails" rows="3" placeholder="اكتب التفاصيل الكاملة..."></textarea>
-
       <label>رقم الجوال (واتساب) *</label>
       <input type="tel" id="admDirectPhone" dir="ltr" style="text-align:right;" placeholder="0595571070" />
-
       <label>نوع الظهور في الدليل:</label>
       <select id="admDirectType">
         <option value="regular">إعلان عادي موثق (✔)</option>
         <option value="featured">⭐ إعلان مميز (في الشريط الذهبي مباشرة)</option>
       </select>
-
       <button type="button" class="btn-add" style="width:100%; justify-content:center; padding:12px; font-size:1rem;" id="admDirectSubmitBtn" onclick="publishDirectAdminAd()">✅ نشر الإعلان في الدليل فوراً</button>
     </div>
 
@@ -1075,7 +1072,6 @@
   let pendingVerifyPhone = '';
   let isFreeRewardClaim = false;
   let verifiedReferralVisits = 0;
-
   let adminReportsLoaded = false;
   let adminSalesLoaded = false;
 
@@ -1146,7 +1142,6 @@
     const base = window.location.origin + window.location.pathname;
     return phone ? `${base}?ref=${encodeURIComponent(phone)}` : base;
   }
-
   async function trackIncomingReferralVisit() {
     const rawRef = new URLSearchParams(window.location.search).get('ref');
     if (!rawRef) return;
@@ -1157,7 +1152,6 @@
     const { error } = await db.from('referral_visits').insert([{ referrer_phone: refPhone, visitor_token: getOrCreateVisitorToken() }]);
     if (!error) localStorage.setItem(visitedKey, '1');
   }
-
   async function refreshMyReferralCount(silent = false) {
     const myPhone = getSavedMyRefPhone();
     const textEl = document.getElementById('shareRewardText');
@@ -1179,7 +1173,6 @@
     }
     if (!silent) alert(`📊 رصيد الزيارات الحقيقية المؤكدة لرقمك (${myPhone}): ${verifiedReferralVisits} من 10 زوار.`);
   }
-
   async function setupOrCopyMyReferralLink() {
     let myPhone = getSavedMyRefPhone();
     if (!myPhone) {
@@ -1200,7 +1193,6 @@
     }
     await refreshMyReferralCount(true);
   }
-
   function claimFreeVipDay() {
     const myPhone = getSavedMyRefPhone();
     if (!myPhone || verifiedReferralVisits < 10) return alert('تحتاج إلى 10 زوار حقيقيين مؤكدين.');
@@ -1216,7 +1208,6 @@
     document.getElementById('vipRef').readOnly = true;
     document.getElementById('vipSubmitBtn').textContent = '🎁 إرسال الإعلان للتثبيت المجاني (يوم واحد)';
   }
-
   function resetVipFormToPaid() {
     isFreeRewardClaim = false;
     document.getElementById('vipDays').readOnly = false;
@@ -1258,29 +1249,22 @@
     const details = document.getElementById('admDirectDetails').value.trim();
     const normalizedPhone = validateAndNormalizePhone(document.getElementById('admDirectPhone').value);
     const adType = document.getElementById('admDirectType').value;
-
     if (!title) return alert('يرجى كتابة عنوان الخدمة أو الإعلان.');
     if (!details) return alert('يرجى كتابة التفاصيل.');
     if (!normalizedPhone) return alert('رقم الجوال غير صحيح! يجب أن يبدأ بـ 059 أو 056.');
-
     const btn = document.getElementById('admDirectSubmitBtn');
     btn.disabled = true;
     btn.textContent = 'جاري النشر الفوري...';
-
     const autoPin = String(Math.floor(100000 + Math.random() * 900000));
     const isFeatured = (adType === 'featured');
-
     const { error } = await db.from('listings').insert([{
       title, category, area, details, work_hours: workHours,
       whatsapp: normalizedPhone, is_featured: isFeatured, is_verified: true,
       is_active: true, owner_pin: autoPin, payment_status: isFeatured ? 'approved_jpay' : 'free'
     }]);
-
     btn.disabled = false;
     btn.textContent = '✅ نشر الإعلان في الدليل فوراً';
-
     if (error) return alert('حدث خطأ أثناء النشر: ' + error.message);
-
     document.getElementById('admDirectTitle').value = '';
     document.getElementById('admDirectDetails').value = '';
     document.getElementById('admDirectPhone').value = '';
@@ -1297,22 +1281,17 @@
     const totalProfitEl = document.getElementById('totalProfitDisplay');
     const totalCountEl = document.getElementById('totalSalesCountDisplay');
     if (!tbody || !totalProfitEl) return;
-
     tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:var(--muted);">⏳ جاري تحميل المبيعات...</td></tr>';
-
     const { data, error } = await db.rpc('admin_get_sales', { pin: adminPin });
     cloudSalesList = (!error && data) ? data : [];
     adminSalesLoaded = true;
-
     const totalAmount = cloudSalesList.reduce((sum, item) => sum + (parseFloat(item.amount) || 0), 0);
     totalProfitEl.textContent = totalAmount + ' ₪';
     totalCountEl.textContent = cloudSalesList.length;
-
     if (!cloudSalesList.length) {
       tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:var(--muted);">لا توجد مبيعات مسجلة بعد.</td></tr>';
       return;
     }
-
     tbody.innerHTML = cloudSalesList.map(s => {
       const dateStr = s.created_at ? new Date(s.created_at).toLocaleDateString('ar-PS', { year: 'numeric', month: 'short', day: 'numeric' }) : '';
       return `
@@ -1326,30 +1305,24 @@
       `;
     }).join('');
   }
-
   async function addSaleRecord() {
     if (blockIfPreview()) return;
     const customer = document.getElementById('saleCustomerInput').value.trim();
     const amount = parseFloat(toEnglishDigits(document.getElementById('saleAmountInput').value));
     const method = document.getElementById('saleMethodInput').value;
     const note = document.getElementById('saleNoteInput').value.trim();
-
     if (!customer) return alert('اكتب اسم الزبون أو المشروع.');
     if (isNaN(amount) || amount < 0) return alert('أدخل مبلغاً صحيحاً بالشيكل.');
-
     const { data, error } = await db.rpc('admin_add_sale', {
       pin: adminPin, p_customer: customer, p_amount: amount, p_method: method, p_note: note
     });
-
     if (error || !data) return alert('تعذر حفظ البيع في قاعدة البيانات.');
-
     document.getElementById('saleCustomerInput').value = '';
     document.getElementById('saleAmountInput').value = '';
     document.getElementById('saleNoteInput').value = '';
     await renderSalesLedger(true);
     alert('✅ تم تسجيل عملية البيع وحفظها سحابياً!');
   }
-
   async function deleteSaleRecord(saleId) {
     if (blockIfPreview()) return;
     if (!confirm('حذف سجل البيع هذا نهائياً؟')) return;
@@ -1357,7 +1330,6 @@
     if (error || !data) return alert('تعذر الحذف.');
     await renderSalesLedger(true);
   }
-
   function exportSalesCSV() {
     if (blockIfPreview()) return;
     if (!cloudSalesList.length) return alert('لا توجد مبيعات لتصديرها.');
@@ -1393,7 +1365,6 @@
     const shareText = `📍 *${item.title}*\n🏷️ التصنيف: ${item.category} | المنطقة: ${item.area}\n` +
       (item.work_hours ? `⏰ الأوقات: ${item.work_hours}\n` : '') +
       `📝 التفاصيل: ${item.details}\n📞 للتواصل واتساب: ${item.whatsapp}\n\n🔗 دليل خدمات غزة:\n${shareUrl}`;
-
     if (navigator.share) {
       try { await navigator.share({ title: item.title, text: shareText }); return; } catch (e) { if (e.name === 'AbortError') return; }
     }
@@ -1419,7 +1390,8 @@
 
   /* الوضع الليلي */
   function applySavedDarkMode() {
-    const isDark = localStorage.getItem('gaza_dark_mode') === '1';
+    const saved = localStorage.getItem('gaza_dark_mode');
+    const isDark = saved === null ? true : saved === '1';
     document.body.classList.toggle('dark-mode', isDark);
     const btn = document.getElementById('darkToggleBtn');
     if (btn) btn.textContent = isDark ? '☀️ نهاري' : '🌙 ليلي';
@@ -1648,7 +1620,6 @@
       if (isAdminAuthenticated || isPreviewMode) loadReports(true);
     }
   }
-
   async function loadReports(forceReload = false) {
     if (adminReportsLoaded && !forceReload) return;
     const box = document.getElementById('adminReportsBox');
@@ -1660,7 +1631,6 @@
       renderReportsBox();
     }
   }
-
   function renderReportsBox() {
     const box = document.getElementById('adminReportsBox');
     if (!box) return;
@@ -1680,13 +1650,11 @@
       box.innerHTML = '<span style="font-size:0.82rem; color:#9ca3af;">✅ لا توجد بلاغات من الزوار حالياً.</span>';
     }
   }
-
   async function dismissReport(reportId) {
     if (blockIfPreview()) return;
     await db.rpc('admin_delete_report', { report_id: reportId, pin: adminPin });
     await loadReports(true);
   }
-
   async function deleteReportedListing(listingId, reportId) {
     if (blockIfPreview()) return;
     if (!confirm('حذف الإعلان المبلغ عنه نهائياً؟')) return;
@@ -1749,7 +1717,6 @@
     if (targetPage) targetPage.classList.add('active');
     if (targetTab) targetTab.classList.add('active');
     window.scrollTo({ top: 0, behavior: 'smooth' });
-
     if (pageId === 'admin-desk' && (isAdminAuthenticated || isPreviewMode)) {
       loadReports();
       if (isAdminAuthenticated) renderSalesLedger();
@@ -1771,13 +1738,11 @@
     const filtersEl = document.getElementById('catFilters');
     filtersEl.innerHTML = `<button class="cat-btn ${selectedCat === '' ? 'active' : ''}" onclick="setCat('')">الكل</button>` +
       allCategories.map(c => `<button class="cat-btn ${selectedCat === c.name ? 'active' : ''}" onclick="setCat('${escapeHTML(c.name)}')">${escapeHTML(c.name)}</button>`).join('');
-
     const optsHTML = allCategories.map(c => `<option value="${escapeHTML(c.name)}">${escapeHTML(c.name)}</option>`).join('');
     document.getElementById('fCat').innerHTML = optsHTML;
     document.getElementById('vipCat').innerHTML = optsHTML;
     const admDirectCat = document.getElementById('admDirectCat');
     if (admDirectCat) admDirectCat.innerHTML = optsHTML;
-
     document.getElementById('adminCatList').innerHTML = allCategories.map(c => `
       <span class="admin-cat-tag">${escapeHTML(c.name)} <button onclick="deleteCategory('${c.id}', '${escapeHTML(c.name)}')">×</button></span>
     `).join('');
@@ -1808,23 +1773,18 @@
     const workHours = getSelectedWorkHours('f');
     const details = document.getElementById('fDetails').value.trim();
     const normalizedPhone = validateAndNormalizePhone(document.getElementById('fWa').value);
-
     if (!title || !details) return alert('يرجى تعبئة العنوان والتفاصيل.');
     if (!normalizedPhone) return alert('رقم الجوال غير صحيح!');
-
     const secretOtpPin = String(Math.floor(100000 + Math.random() * 900000));
     const btn = document.getElementById('saveBtn');
     btn.disabled = true; btn.textContent = 'جاري التجهيز...';
-
     const { error } = await db.from('listings').insert([{
       title, category, area, details, work_hours: workHours,
       whatsapp: normalizedPhone, is_featured: false, is_verified: false,
       is_active: false, owner_pin: secretOtpPin, payment_status: 'free'
     }]);
-
     btn.disabled = false; btn.textContent = '✈️ التالي: استلام رمز التفعيل عبر تيليجرام';
     if (error) return alert('تعذر تسجيل الطلب: ' + error.message);
-
     pendingVerifyPhone = normalizedPhone;
     document.getElementById('pendingPhoneDisplay').textContent = normalizedPhone;
     document.getElementById('addStep1Form').style.display = 'none';
@@ -1837,12 +1797,9 @@
     if (enteredPin.length < 4) return alert('أدخل الرمز المكون من 6 أرقام.');
     const btn = document.getElementById('confirmOtpBtn');
     btn.disabled = true; btn.textContent = 'جاري التحقق...';
-
     const { data: isOk, error } = await db.rpc('verify_and_activate_listing', { p_phone: pendingVerifyPhone, p_pin: enteredPin });
     btn.disabled = false; btn.textContent = '✅ تفعيل ونشر الإعلان الآن';
-
     if (error || !isOk) return alert('❌ الرمز المدخل غير صحيح!');
-
     alert('🎉 تم تفعيل ونشر إعلانك بنجاح! احتفظ بالرمز (' + enteredPin + ') لتعديل إعلانك مستقبلاً.');
     document.getElementById('fTitle').value = '';
     document.getElementById('fDetails').value = '';
@@ -1863,13 +1820,11 @@
     const pin = toEnglishDigits(document.getElementById('myPinInput').value.trim());
     const container = document.getElementById('myAdsResults');
     if (!normalizedPhone || !pin) return alert('أدخل رقم الجوال والرمز السري.');
-
     const myAds = allListings.filter(item => validateAndNormalizePhone(item.whatsapp) === normalizedPhone && item.owner_pin === pin);
     if (!myAds.length) {
       container.innerHTML = '<div class="form-card empty">لم يتم العثور على إعلانات مطابقة.</div>';
       return;
     }
-
     container.innerHTML = myAds.map(item => `
       <div class="form-card">
         <h3 style="margin:0 0 10px; color:var(--primary);">✏️ تعديل إعلانك</h3>
@@ -1927,17 +1882,13 @@
     const details = document.getElementById('vipDetails').value.trim();
     const normalizedPhone = validateAndNormalizePhone(document.getElementById('vipPhone').value);
     const ref = document.getElementById('vipRef').value.trim();
-
     if (!title || !details || !ref || !normalizedPhone) return alert('يرجى تعبئة جميع الحقول بشكل صحيح.');
-
     const btn = document.getElementById('vipSubmitBtn');
     btn.disabled = true; btn.textContent = 'جاري الإرسال...';
-
     if (isFreeRewardClaim) {
       const { data: claimedOk } = await db.rpc('claim_referral_reward', { p_phone: normalizedPhone });
       if (!claimedOk) { btn.disabled = false; return alert('لم يكتمل رصيد الزيارات المؤكدة.'); }
     }
-
     const { error } = await db.from('listings').insert([{
       title, category, area, details, work_hours: workHours, whatsapp: normalizedPhone,
       is_featured: false, is_verified: true, is_active: true,
@@ -1945,10 +1896,8 @@
       payment_status: 'pending_jpay', payment_method: methodLabel,
       payment_days: days, payment_amount: amount, payment_ref: ref
     }]);
-
     btn.disabled = false;
     if (error) return alert('حدث خطأ: ' + error.message);
-
     if (isFreeRewardClaim) { resetVipFormToPaid(); await refreshMyReferralCount(true); }
     else btn.textContent = '✅ تأكيد التحويل وإرسال الإعلان للتثبيت';
     alert('تم إرسال طلب التثبيت بنجاح!');
@@ -1966,7 +1915,6 @@
   }
 
   function setCat(cat) { selectedCat = cat; renderCategories(); renderListings(); }
-
   function formatWa(num) {
     let clean = toEnglishDigits(num).replace(/\D/g, '');
     if (clean.startsWith('05')) clean = '970' + clean.substring(1);
@@ -1980,7 +1928,6 @@
     const safeTitle = escapeHTML(item.title).replace(/'/g, "\\'");
     const safePhone = escapeHTML(item.whatsapp).replace(/'/g, "\\'");
     const showAdminControls = isAdminAuthenticated || isPreviewMode;
-
     return `
       <div class="card ${item.is_featured ? 'is-featured' : ''}">
         <div>
@@ -2023,7 +1970,6 @@
   function renderListings() {
     const q = document.getElementById('searchInput').value.trim().toLowerCase();
     const area = document.getElementById('areaFilter').value;
-
     const pendingOtpBox = document.getElementById('pendingOtpBox');
     const unverifiedItems = allListings.filter(i => i.is_active === false);
     if (unverifiedItems.length) {
@@ -2046,7 +1992,6 @@
     } else {
       pendingOtpBox.innerHTML = '<span style="font-size:0.82rem; color:#9ca3af;">لا توجد إعلانات بانتظار التفعيل.</span>';
     }
-
     const pendingBox = document.getElementById('pendingPaymentsBox');
     const pendingItems = allListings.filter(i => i.payment_status === 'pending_jpay');
     if (pendingItems.length) {
@@ -2061,20 +2006,17 @@
     } else {
       pendingBox.innerHTML = '<span style="font-size:0.82rem; color:#9ca3af;">لا توجد طلبات تثبيت معلقة.</span>';
     }
-
     const activeListings = allListings.filter(i => i.is_active !== false);
     const featured = activeListings.filter(i => i.is_featured);
     document.getElementById('featured-list').innerHTML = featured.length
       ? featured.map(createCardHTML).join('')
       : '<div class="empty">☆ لا توجد إعلانات مميزة حالياً — احجز مكانك بـ 1 شيكل/يوم!</div>';
-
     const filtered = activeListings.filter(i => {
       const matchQ = !q || i.title.toLowerCase().includes(q) || i.details.toLowerCase().includes(q);
       const matchA = !area || i.area === area;
       const matchC = !selectedCat || i.category === selectedCat;
       return matchQ && matchA && matchC;
     });
-
     document.getElementById('listCount').textContent = `أحدث الإعلانات (${filtered.length})`;
     document.getElementById('regular-list').innerHTML = filtered.length
       ? filtered.map(createCardHTML).join('')
@@ -2104,13 +2046,10 @@
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('sw.js').catch(() => {});
   }
-
   let deferredPrompt;
-
   function isIosDevice() {
     return /iphone|ipad|ipod/i.test(navigator.userAgent);
   }
-
   function checkStandaloneMode() {
     const isStandalone =
       window.matchMedia('(display-mode: standalone)').matches ||
@@ -2124,35 +2063,29 @@
       banner.style.display = (isStandalone || isDismissed) ? 'none' : 'flex';
     }
   }
-
   function dismissAppBanner() {
     localStorage.setItem('gaza_app_banner_dismissed', '1');
     const banner = document.getElementById('appInstallBanner');
     if (banner) banner.style.display = 'none';
   }
-
   function openIosModal() {
     const modal = document.getElementById('iosInstallModal');
     if (modal) modal.style.display = 'flex';
   }
-
   function closeIosModal() {
     const modal = document.getElementById('iosInstallModal');
     if (modal) modal.style.display = 'none';
   }
-
   window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
     deferredPrompt = e;
     checkStandaloneMode();
   });
-
   window.addEventListener('appinstalled', () => {
     const banner = document.getElementById('appInstallBanner');
     if (banner) banner.style.display = 'none';
     deferredPrompt = null;
   });
-
   async function installPWA() {
     if (deferredPrompt) {
       deferredPrompt.prompt();
