@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>دليل خدمات غزة | المنصة الرسمية للخدمات الموثقة</title>
-  <link rel="manifest" href="/manifest.json" />
+  <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#0f6b46" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -1188,7 +1188,7 @@
       localStorage.setItem('gaza_my_ref_phone', myPhone);
     }
     const refUrl = buildReferralUrl(myPhone);
-    const shareMsg = `🇵🇸 تصفح *دليل خدمات غزة* — أسرع دليل لنقاط الشحن، الإنترنت، الصيدليات، والمواد الغذائية في غزة:\n${refUrl}`;
+    const shareMsg = `تصفح *دليل خدمات غزة* — أسرع دليل لنقاط الشحن، الإنترنت، الصيدليات، والمواد الغذائية في غزة:\n${refUrl}`;
     try {
       await navigator.clipboard.writeText(shareMsg);
       alert(`✅ تم نسخ رابط الإحالة الخاص برقمك (${myPhone})!`);
@@ -2099,10 +2099,14 @@
 
   /* === نظام تثبيت التطبيق الاحترافي (PWA) === */
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('/sw.js').catch(() => {});
+    navigator.serviceWorker.register('sw.js').catch(() => {});
   }
 
   let deferredPrompt;
+
+  function isIosDevice() {
+    return /iphone|ipad|ipod/i.test(navigator.userAgent);
+  }
 
   function checkStandaloneMode() {
     const isStandalone =
@@ -2155,8 +2159,10 @@
         if (banner) banner.style.display = 'none';
       }
       deferredPrompt = null;
-    } else {
+    } else if (isIosDevice()) {
       openIosModal();
+    } else {
+      alert('لتثبيت التطبيق على جهازك: افتح قائمة المتصفح (⋮) واختر "تثبيت التطبيق" أو "إضافة إلى الشاشة الرئيسية" (وإذا كان مثبّتاً فابحث عن أيقونة التثبيت في شريط العنوان).');
     }
   }
 
