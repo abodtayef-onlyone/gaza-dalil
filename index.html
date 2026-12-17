@@ -334,8 +334,6 @@
     .admin-field { width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid #4b5563; font-size: 0.88rem; margin-bottom: 8px; background: #fff; color: #111827; }
     .admin-btn-save { background: #10b981; color: #fff; border: none; padding: 9px 14px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 0.85rem; }
     .admin-btn-reset { background: #4b5563; color: #fff; border: none; padding: 9px 12px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 0.82rem; }
-    .color-swatches { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 6px; }
-    .swatch-btn { width: 32px; height: 32px; border-radius: 50%; border: 2px solid #fff; cursor: pointer; }
     .admin-cat-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
     .admin-cat-tag { background: #374151; padding: 5px 10px; border-radius: 20px; font-size: 0.82rem; display: flex; align-items: center; gap: 6px; }
     .admin-cat-tag button { background: #ef4444; color: #fff; border: none; border-radius: 50%; width: 18px; height: 18px; font-size: 0.72rem; cursor: pointer; line-height: 1; }
@@ -715,7 +713,7 @@
       <textarea id="fDetails" rows="4" placeholder="اكتب العنوان الدقيق، الخدمات المتوفرة، وأي تفاصيل مهمة للزبون..."></textarea>
 
       <label>رقم التواصل (واتساب / اتصال) *</label>
-      <input type="text" id="fPhone" placeholder="مثال: 0599000000 أو 970599000000" />
+      <input type="text" id="fPhone" placeholder="مثال: 0595571070" />
       <div class="hint-text">سيتم إرسال رمز التحقق إلى حساب تيليجرام المرتبط بهذا الرقم.</div>
 
       <button type="button" class="btn-add" style="width:100%; justify-content:center;" id="btnSendOtp" onclick="requestTelegramOtp()">
@@ -747,7 +745,7 @@
       <p class="sub">أدخل رقم هاتفك الموثق لعرض إعلاناتك أو إدارتها أو تمييزها في الشريط الذهبي.</p>
       <label>رقم الهاتف الموثق</label>
       <div style="display:flex; gap:8px;">
-        <input type="text" id="myAdsPhoneInput" placeholder="مثال: 0599000000" style="margin-bottom:0;" />
+        <input type="text" id="myAdsPhoneInput" placeholder="مثال: 0595571070" style="margin-bottom:0;" />
         <button type="button" class="btn-add" onclick="loadMyAds()">عرض</button>
       </div>
     </div>
@@ -764,13 +762,13 @@
       <div class="pay-methods">
         <button type="button" class="pay-method-btn active" id="pm-jpay" onclick="selectPayMethod('jpay')">📱 جوال باي (Jawwal Pay)</button>
         <button type="button" class="pay-method-btn" id="pm-palpay" onclick="selectPayMethod('palpay')">💳 بال باي (PalPay)</button>
-        <button type="button" class="pay-method-btn" id="pm-cash" onclick="selectPayMethod('cash')">💵 كاش / نقطة معتمدة</button>
+        <button type="button" class="pay-method-btn" id="pm-bank" onclick="selectPayMethod('bank')">🏦 بنك فلسطين</button>
       </div>
 
       <div class="jpay-box" id="payDetailsBox">
         <div style="font-weight:bold; margin-bottom:4px;">حساب التحويل المعتمد (Jawwal Pay):</div>
         <div class="jpay-num">
-          <strong id="vipAccountNumberDisplay">0599000000</strong>
+          <strong id="vipAccountNumberDisplay">0595571070</strong>
           <button type="button" class="btn-copy" onclick="copyVipAccount()">نسخ الرقم</button>
         </div>
         <div style="font-size:0.82rem;">حوّل المبلغ المطلوب ثم أدخل بيانات إعلانك ورقم العملية أو اسم المحوّل أدناه.</div>
@@ -780,7 +778,7 @@
       <select id="vipAdSelect"><option value="">أدخل رقم هاتفك في خانة الإعلان أو اختر إعلاناً...</option></select>
 
       <label>رقم هاتف صاحب الإعلان (للتحقق)</label>
-      <input type="text" id="vipPhoneInput" placeholder="مثال: 0599000000" onchange="populateUserAdsForVip()" />
+      <input type="text" id="vipPhoneInput" placeholder="مثال: 0595571070" onchange="populateUserAdsForVip()" />
 
       <label>3. عدد أيام التمييز (1 شيكل / يوم)</label>
       <select id="vipDaysSelect" onchange="updateVipPrice()">
@@ -794,7 +792,7 @@
       <div class="price-summary" id="vipPriceSummary">المبلغ المطلوب: 7 شيكل (لمدة 7 أيام)</div>
 
       <label>4. رقم العملية / اسم المحوّل / ملاحظة التحويل *</label>
-      <input type="text" id="vipTxRef" placeholder="مثال: حوالة باسم أحمد محمد أو رقم العملية #12345" />
+      <input type="text" id="vipTxRef" placeholder="مثال: حوالة باسم فلان أو رقم العملية #12345" />
 
       <button type="button" class="btn-gold" style="width:100%; padding:12px; font-size:0.98rem;" onclick="submitVipRequest()">
         🚀 إرسال طلب التمييز وتأكيد التحويل
@@ -845,11 +843,11 @@
 
       <!-- رقم التحويل وحساب الدعم -->
       <div class="admin-section">
-        <span class="admin-section-title">💳 رقم حساب التحويل (Jawwal Pay) ورقم الدعم</span>
-        <label style="color:#d1d5db; font-size:0.8rem;">رقم التحويل:</label>
-        <input type="text" class="admin-field" id="adminVipAccountInput" placeholder="0599000000" />
-        <label style="color:#d1d5db; font-size:0.8rem;">رقم واتساب الدعم الفني (بدون + أو أصفار دولية زائدة):</label>
-        <input type="text" class="admin-field" id="adminSupportPhoneInput" placeholder="972599000000" />
+        <span class="admin-section-title">💳 رقم حساب التحويل ورقم الدعم الخاص بك</span>
+        <label style="color:#d1d5db; font-size:0.8rem;">رقم التحويل الخاص بك:</label>
+        <input type="text" class="admin-field" id="adminVipAccountInput" placeholder="0595571070" />
+        <label style="color:#d1d5db; font-size:0.8rem;">رقم واتساب الدعم الفني الخاص بك (بدون +):</label>
+        <input type="text" class="admin-field" id="adminSupportPhoneInput" placeholder="972595571070" />
         <button type="button" class="admin-btn-save" onclick="savePaymentAndSupportSettings()">حفظ إعدادات التحويل والدعم</button>
       </div>
 
@@ -943,7 +941,7 @@
 </div>
 
 <!-- زر الدعم الفني العائم -->
-<a id="floatingSupportLink" href="https://wa.me/972599000000" target="_blank" rel="noopener" class="floating-support-btn" title="الدعم الفني عبر واتساب">
+<a id="floatingSupportLink" href="https://wa.me/972595571070" target="_blank" rel="noopener" class="floating-support-btn" title="الدعم الفني عبر واتساب">
   💬
 </a>
 
@@ -952,6 +950,9 @@
 </footer>
 
 <script>
+  const MY_TRANSFER_ACCOUNT = "0595571070";
+  const MY_SUPPORT_PHONE = "972595571070";
+
   const SUPABASE_URL = "https://qoxxvhxqxvqxvqxvqxvq.supabase.co";
   const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFveHh2aHh4dnF4dnF4dnF4dnEiLCJyb2xlIjoiYW5vbiIsImlhdCI6MTcwMDAwMDAwMCwiZXhwIjoyMDAwMDAwMDAwfQ.demo_key_placeholder";
   const TG_BOT_USERNAME = "Gaza_Dalil_Bot";
@@ -990,8 +991,8 @@
 
   let siteSettings = {
     tickerText: "أهلاً بكم في دليل خدمات غزة — أضف خدمتك مجاناً ووثّق رقمك فوراً عبر تيليجرام",
-    vipAccount: "0599000000",
-    supportPhone: "972599000000",
+    vipAccount: MY_TRANSFER_ACCOUNT,
+    supportPhone: MY_SUPPORT_PHONE,
     welcomeTitle: "أهلاً بك في دليل خدمات غزة",
     welcomeText: "منصتك الشاملة للوصول السريع إلى نقاط الشحن، الإنترنت، المواد الغذائية، الصيدليات، والخدمات الحية في غزة والوسطى وخانيونس.",
     welcomeImg: "",
@@ -1095,6 +1096,7 @@
     if (pageName === "vip") {
       populateUserAdsForVip();
       updateVipPrice();
+      selectPayMethod(selectedPayMethod);
     } else if (pageName === "admin-desk" && isAdminLoggedIn) {
       renderAdminDesk();
     }
@@ -1344,17 +1346,19 @@
 
   function selectPayMethod(method) {
     selectedPayMethod = method;
-    ["jpay", "palpay", "cash"].forEach(m => {
+    ["jpay", "palpay", "bank"].forEach(m => {
       const btn = document.getElementById("pm-" + m);
       if (btn) btn.classList.toggle("active", m === method);
     });
     const box = document.getElementById("payDetailsBox");
     if (!box) return;
+    const acc = siteSettings.vipAccount || MY_TRANSFER_ACCOUNT;
+
     if (method === "jpay") {
       box.innerHTML = `
         <div style="font-weight:bold; margin-bottom:4px;">حساب التحويل المعتمد (Jawwal Pay):</div>
         <div class="jpay-num">
-          <strong id="vipAccountNumberDisplay">${escapeHtml(siteSettings.vipAccount)}</strong>
+          <strong id="vipAccountNumberDisplay">${escapeHtml(acc)}</strong>
           <button type="button" class="btn-copy" onclick="copyVipAccount()">نسخ الرقم</button>
         </div>
         <div style="font-size:0.82rem;">حوّل المبلغ المطلوب ثم أدخل بيانات إعلانك ورقم العملية أو اسم المحوّل أدناه.</div>
@@ -1363,21 +1367,25 @@
       box.innerHTML = `
         <div style="font-weight:bold; margin-bottom:4px;">حساب التحويل المعتمد (PalPay):</div>
         <div class="jpay-num">
-          <strong id="vipAccountNumberDisplay">${escapeHtml(siteSettings.vipAccount)}</strong>
+          <strong id="vipAccountNumberDisplay">${escapeHtml(acc)}</strong>
           <button type="button" class="btn-copy" onclick="copyVipAccount()">نسخ الرقم</button>
         </div>
         <div style="font-size:0.82rem;">أتمم التحويل عبر محفظة PalPay ثم أرسل المرجع أدناه.</div>
       `;
     } else {
       box.innerHTML = `
-        <div style="font-weight:bold; margin-bottom:4px;">الدفع النقدي / نقطة معتمدة:</div>
-        <div style="font-size:0.84rem; line-height:1.5;">تواصل مع الدعم الفني لتأكيد نقطة الدفع أو التسليم، ثم أدخل بياناتك أدناه لإرسال طلب التمييز.</div>
+        <div style="font-weight:bold; margin-bottom:4px;">حساب التحويل المعتمد (بنك فلسطين):</div>
+        <div class="jpay-num">
+          <strong id="vipAccountNumberDisplay">${escapeHtml(acc)}</strong>
+          <button type="button" class="btn-copy" onclick="copyVipAccount()">نسخ الرقم</button>
+        </div>
+        <div style="font-size:0.82rem;">حوّل المبلغ عبر حساب بنك فلسطين ثم أدخل رقم العملية أو اسم المحوّل أدناه.</div>
       `;
     }
   }
 
   function copyVipAccount() {
-    const num = siteSettings.vipAccount || "0599000000";
+    const num = siteSettings.vipAccount || MY_TRANSFER_ACCOUNT;
     if (navigator.clipboard) {
       navigator.clipboard.writeText(num).then(() => alert("تم نسخ الرقم: " + num));
     }
@@ -1444,8 +1452,8 @@
     document.getElementById("adminActiveVipCount").textContent = String(activeVipCount);
 
     document.getElementById("adminTickerInput").value = siteSettings.tickerText || "";
-    document.getElementById("adminVipAccountInput").value = siteSettings.vipAccount || "";
-    document.getElementById("adminSupportPhoneInput").value = siteSettings.supportPhone || "";
+    document.getElementById("adminVipAccountInput").value = siteSettings.vipAccount || MY_TRANSFER_ACCOUNT;
+    document.getElementById("adminSupportPhoneInput").value = siteSettings.supportPhone || MY_SUPPORT_PHONE;
     document.getElementById("adminWelcomeTitleInput").value = siteSettings.welcomeTitle || "";
     document.getElementById("adminWelcomeTextInput").value = siteSettings.welcomeText || "";
     document.getElementById("adminWelcomeImgInput").value = siteSettings.welcomeImg || "";
@@ -1581,10 +1589,11 @@
   }
 
   function savePaymentAndSupportSettings() {
-    siteSettings.vipAccount = document.getElementById("adminVipAccountInput").value.trim() || siteSettings.vipAccount;
-    siteSettings.supportPhone = document.getElementById("adminSupportPhoneInput").value.trim() || siteSettings.supportPhone;
+    siteSettings.vipAccount = document.getElementById("adminVipAccountInput").value.trim() || MY_TRANSFER_ACCOUNT;
+    siteSettings.supportPhone = document.getElementById("adminSupportPhoneInput").value.trim() || MY_SUPPORT_PHONE;
     persistSettings();
     applySettingsToUI();
+    selectPayMethod(selectedPayMethod);
     alert("تم حفظ إعدادات التحويل والدعم.");
   }
 
@@ -1637,7 +1646,7 @@
 
     const supportBtn = document.getElementById("floatingSupportLink");
     if (supportBtn) {
-      const cleanSup = String(siteSettings.supportPhone || "972599000000").replace(/[^\d]/g, "");
+      const cleanSup = String(siteSettings.supportPhone || MY_SUPPORT_PHONE).replace(/[^\d]/g, "");
       supportBtn.href = `https://wa.me/${cleanSup}`;
     }
 
@@ -1701,8 +1710,7 @@
 
   function isIosSafari() {
     const ua = window.navigator.userAgent;
-    const isIOS = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
-    return isIOS;
+    return /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
   }
 
   function dismissAppBanner() {
@@ -1771,6 +1779,7 @@
     }
 
     applySettingsToUI();
+    selectPayMethod(selectedPayMethod);
     populateCategorySelects();
     renderListings();
     refreshMyReferralCount();
