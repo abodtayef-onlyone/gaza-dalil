@@ -71,18 +71,6 @@
       pointer-events: none;
     }
 
-    .preview-banner {
-      display: none;
-      background: #7c3aed;
-      color: #fff;
-      text-align: center;
-      padding: 7px 12px;
-      font-size: 0.8rem;
-      font-weight: bold;
-      border-bottom: 1px solid rgba(255,255,255,0.25);
-    }
-
-    /* شاشة الترحيب الافتتاحية */
     .welcome-screen {
       position: fixed;
       inset: 0;
@@ -129,7 +117,6 @@
       cursor: pointer;
     }
 
-    /* الهيدر وشريط الأخبار المتحرك */
     header { background: var(--primary); color: #fff; padding: 12px 14px 0; text-align: center; position: sticky; top: 0; z-index: 30; box-shadow: 0 2px 10px rgba(0,0,0,0.18); width: 100%; }
     .header-top { display: flex; justify-content: space-between; align-items: center; max-width: 980px; margin: 0 auto 8px; gap: 8px; }
     header h1 { margin: 0; font-size: 1.18rem; text-align: right; white-space: nowrap; user-select: none; cursor: default; display: flex; align-items: center; gap: 6px; }
@@ -214,12 +201,10 @@
     .nav-tab.admin-secret-tab { background: rgba(245, 158, 11, 0.28); color: #fde68a; border: 1px solid rgba(251, 191, 36, 0.45); border-bottom: none; }
     .nav-tab.admin-secret-tab.active { background: var(--bg); color: #d97706; }
 
-    /* حاوية متجاوبة للجوال واللابتوب */
     .container { width: 100%; max-width: 980px; margin: 0 auto; padding: 16px; }
     .page-view { display: none; width: 100%; }
     .page-view.active { display: block; }
 
-    /* شريط تثبيت التطبيق الاحترافي */
     .app-install-banner {
       display: flex;
       align-items: center;
@@ -278,7 +263,6 @@
       padding: 4px 6px;
     }
 
-    /* شبكة عرض الإعلانات الاحترافية على اللابتوب */
     .listings-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
     @media (min-width: 768px) {
       .listings-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
@@ -286,7 +270,6 @@
       .controls-row input, .controls-row select { margin-bottom: 10px; }
     }
 
-    /* شريط مكافآت الإحالة */
     .share-reward-banner {
       background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
       color: #fff;
@@ -320,7 +303,6 @@
       cursor: pointer;
     }
 
-    /* لوحة الإدارة داخل تبويب الإدارة */
     .admin-panel { display: none; background: #1f2937; color: #fff; border-radius: 14px; padding: 16px; margin-bottom: 18px; border: 2px solid #f59e0b; }
     .admin-panel.visible { display: block; }
     .admin-panel-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
@@ -359,7 +341,6 @@
       font-size: 0.88rem;
     }
 
-    /* دفتر المبيعات والأرباح */
     .profit-summary-box { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
     .profit-stat-card {
       background: linear-gradient(135deg, #065f46, #047857);
@@ -376,7 +357,6 @@
     .sales-table th, .sales-table td { border: 1px solid var(--border); padding: 8px 6px; text-align: right; }
     .sales-table th { background: var(--badge-bg); color: var(--text); }
 
-    /* الشريط الذهبي والبحث والبطاقات */
     .featured-box { background: var(--gold-bg); border: 2px solid var(--gold-border); border-radius: 14px; padding: 15px; margin-bottom: 16px; }
     .featured-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; flex-wrap: wrap; }
     .featured-header h2 { margin: 0; font-size: 1.05rem; color: #fbbf24; }
@@ -433,7 +413,6 @@
     }
     .btn-tg { display: block; text-align: center; background: #229ED9; color: #fff; text-decoration: none; padding: 11px; border-radius: 8px; font-weight: bold; font-size: 0.95rem; }
 
-    /* النماذج */
     .form-card { background: var(--card); border-radius: 14px; padding: 20px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); margin-bottom: 16px; max-width: 680px; margin-left: auto; margin-right: auto; }
     .form-card h2 { margin: 0 0 8px; font-size: 1.18rem; color: #34d399; }
     body.light-mode .form-card h2 { color: #0f6b46; }
@@ -484,7 +463,6 @@
     }
     .empty { text-align: center; color: var(--muted); padding: 20px; font-size: 0.92rem; grid-column: 1 / -1; }
 
-    /* نافذة تعليمات تثبيت التطبيق للآيفون */
     .ios-modal-overlay {
       display: none;
       position: fixed;
@@ -507,11 +485,6 @@
       box-shadow: 0 20px 40px rgba(0, 0, 0, 0.28);
       border: 1px solid var(--border);
       direction: rtl;
-      animation: iosModalFadeIn 0.22s ease;
-    }
-    @keyframes iosModalFadeIn {
-      from { opacity: 0; transform: scale(0.92); }
-      to { opacity: 1; transform: scale(1); }
     }
     .ios-modal-box h3 { margin: 0 0 8px; font-size: 1.15rem; color: var(--gold); }
     .ios-modal-box p { margin: 0 0 14px; font-size: 0.88rem; line-height: 1.6; color: var(--muted); }
@@ -541,7 +514,6 @@
 </head>
 <body>
 
-<!-- شاشة الترحيب الافتتاحية -->
 <div class="welcome-screen" id="welcomeScreen">
   <div class="welcome-card">
     <h1 id="welcomeTitleDisplay">أهلاً بك في دليل خدمات غزة</h1>
@@ -578,12 +550,6 @@
   </div>
 </div>
 
-<!-- شريط وضع المعاينة الآمن -->
-<div class="preview-banner" id="previewBanner">
-  👁️ أنت تتصفح البرنامج في وضع المعاينة (للقراءة فقط — التعديل والأرباح الخاصة مخفية)
-</div>
-
-<!-- الهيدر -->
 <header>
   <div class="header-top">
     <h1 id="secretAdminTrigger" onclick="handleSecretHeaderTap()">دليل خدمات غزة</h1>
@@ -616,10 +582,7 @@
 
 <div class="container" id="mainContainer">
 
-  <!-- الصفحة 1: الدليل الرئيسي -->
   <div class="page-view active" id="page-home">
-
-    <!-- شريط تثبيت التطبيق الاحترافي -->
     <div class="app-install-banner" id="appInstallBanner">
       <div class="app-banner-info">
         <div class="app-banner-icon">
@@ -679,11 +642,10 @@
     <div id="regular-list" class="listings-grid"><div class="empty">جاري تحميل الإعلانات...</div></div>
   </div>
 
-  <!-- الصفحة 2: إضافة إعلان -->
   <div class="page-view" id="page-add">
     <div class="form-card" id="addStep1Form">
       <h2>➕ نشر خدمة أو إعلان مجاني موثق</h2>
-      <p class="sub">لضمان الأمان وعدم انتحال أرقام الآخرين، لن يُنشر إعلانك إلا بعد تأكيد رقمك تلقائياً عبر بوت تيليجرام وإدخال الرمز الذي يصلك.</p>
+      <p class="sub">لضمان الأمان وعدم انتحال أرقام الآخرين، لن يُنشر إعلانك إلا بعد تأكيد رقمك عبر بوت تيليجرام وإدخال الرمز الذي يصلك. <strong>احتفظ بالرمز لتعديل أو حذف إعلانك لاحقاً.</strong></p>
 
       <label>عنوان الخدمة أو الإعلان *</label>
       <input type="text" id="fTitle" placeholder="مثال: نقطة شحن الأمل - شحن جوالات وبطاريات" />
@@ -724,7 +686,7 @@
     <div class="otp-verify-card" id="addStep2Otp" style="display:none;">
       <h3 style="margin:0 0 8px;">🔐 تأكيد رقم الهاتف عبر تيليجرام</h3>
       <p style="margin:0 0 10px; font-size:0.88rem; line-height:1.6;" id="otpInstructionsText">
-        تم توليد رمز التحقق لرقمك. افتح البوت أدناه واضغط <strong>Start / بدء</strong> وأرسل رقمك إذا طُلب منك، ثم أدخل الرمز هنا:
+        تم توليد رمز التحقق لرقمك. افتح بوت تيليجرام واضغط <strong>Start / بدء</strong>، ثم أدخل الرمز هنا:
       </p>
       <a id="tgBotVerifyLink" href="https://t.me/Gaza_Dalil_Bot" target="_blank" rel="noopener" class="btn-tg" style="margin-bottom:12px;">
         🤖 فتح بوت التحقق على تيليجرام
@@ -738,21 +700,21 @@
     </div>
   </div>
 
-  <!-- الصفحة 3: إعلاناتي -->
   <div class="page-view" id="page-myads">
     <div class="form-card">
       <h2>👤 إعلاناتي الموثقة</h2>
-      <p class="sub">أدخل رقم هاتفك الموثق لعرض إعلاناتك أو إدارتها أو تمييزها في الشريط الذهبي.</p>
-      <label>رقم الهاتف الموثق</label>
+      <p class="sub">أدخل <strong>رقم هاتفك الموثق</strong> و<strong>كود التحقق</strong> الخاص بإعلانك لعرضه أو تعديله أو حذفه.</p>
+      <label>رقم الهاتف الموثق *</label>
+      <input type="text" id="myAdsPhoneInput" placeholder="مثال: 0595571070" />
+      <label>كود التحقق (الذي احتفظت به عند النشر) *</label>
       <div style="display:flex; gap:8px;">
-        <input type="text" id="myAdsPhoneInput" placeholder="مثال: 0595571070" style="margin-bottom:0;" />
-        <button type="button" class="btn-add" onclick="loadMyAds()">عرض</button>
+        <input type="text" id="myAdsOtpInput" maxlength="6" placeholder="أدخل الكود (6 أرقام)" style="margin-bottom:0;" />
+        <button type="button" class="btn-add" onclick="loadMyAds()">تحقق وعرض</button>
       </div>
     </div>
     <div id="myAdsList" class="listings-grid"></div>
   </div>
 
-  <!-- الصفحة 4: مكان التحويل والتمييز -->
   <div class="page-view" id="page-vip">
     <div class="form-card">
       <h2>💳 مكان التحويل وتمييز الإعلانات (1₪ / يوم)</h2>
@@ -800,7 +762,6 @@
     </div>
   </div>
 
-  <!-- الصفحة 5: لوحة الإدارة والمبيعات (تظهر فقط للإدارة) -->
   <div class="page-view" id="page-admin-desk">
     <div class="admin-panel" id="adminPanel">
       <div class="admin-panel-header">
@@ -808,7 +769,6 @@
         <button type="button" class="btn-admin-logout" onclick="logoutAdmin()">خروج 🔒</button>
       </div>
 
-      <!-- إحصائيات المبيعات والأرباح -->
       <div class="profit-summary-box">
         <div class="profit-stat-card">
           <span>💰 إجمالي الأرباح المؤكدة</span>
@@ -820,19 +780,16 @@
         </div>
       </div>
 
-      <!-- طلبات التمييز والتحويل المعلقة -->
       <div class="admin-section">
         <span class="admin-section-title">💳 طلبات التمييز والتحويل المعلقة</span>
         <div id="adminVipRequestsList"><div style="color:#9ca3af; font-size:0.84rem;">جاري تحميل الطلبات...</div></div>
       </div>
 
-      <!-- البلاغات الواردة -->
       <div class="admin-section">
         <span class="admin-section-title">🚨 البلاغات على الإعلانات</span>
         <div id="adminReportsList"><div style="color:#9ca3af; font-size:0.84rem;">لا توجد بلاغات حالياً.</div></div>
       </div>
 
-      <!-- الشريط الإخباري المتحرك -->
       <div class="admin-section">
         <span class="admin-section-title">📢 نص الشريط الإخباري المتحرك</span>
         <div class="admin-row">
@@ -841,7 +798,6 @@
         </div>
       </div>
 
-      <!-- رقم التحويل وحساب الدعم -->
       <div class="admin-section">
         <span class="admin-section-title">💳 رقم حساب التحويل ورقم الدعم الخاص بك</span>
         <label style="color:#d1d5db; font-size:0.8rem;">رقم التحويل الخاص بك:</label>
@@ -851,14 +807,13 @@
         <button type="button" class="admin-btn-save" onclick="savePaymentAndSupportSettings()">حفظ إعدادات التحويل والدعم</button>
       </div>
 
-      <!-- شاشة الترحيب -->
       <div class="admin-section">
         <span class="admin-section-title">🖼️ تخصيص شاشة الترحيب</span>
         <label style="color:#d1d5db; font-size:0.8rem;">عنوان الترحيب:</label>
         <input type="text" class="admin-field" id="adminWelcomeTitleInput" />
         <label style="color:#d1d5db; font-size:0.8rem;">نص الترحيب:</label>
         <textarea class="admin-field" rows="2" id="adminWelcomeTextInput"></textarea>
-        <label style="color:#d1d5db; font-size:0.8rem;">رابط صورة ترحيبية (اختياري — اتركه فارغاً للرسم التراثي):</label>
+        <label style="color:#d1d5db; font-size:0.8rem;">رابط صورة ترحيبية (اختياري):</label>
         <input type="text" class="admin-field" id="adminWelcomeImgInput" placeholder="https://..." />
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button type="button" class="admin-btn-save" onclick="saveWelcomeSettings()">حفظ الترحيب</button>
@@ -866,7 +821,6 @@
         </div>
       </div>
 
-      <!-- إدارة التصنيفات -->
       <div class="admin-section">
         <span class="admin-section-title">🗂️ إدارة تصنيفات الخدمات</span>
         <div class="admin-row">
@@ -876,7 +830,6 @@
         <div class="admin-cat-list" id="adminCatList"></div>
       </div>
 
-      <!-- سجل المبيعات -->
       <div class="admin-section">
         <span class="admin-section-title">📊 سجل عمليات التمييز المؤكدة</span>
         <div class="sales-table-wrap">
@@ -895,38 +848,36 @@
           </table>
         </div>
       </div>
+    </div>
+  </div>
 
-      <!-- نموذج تعديل إعلان للمدير -->
-      <div class="admin-edit-box" id="adminEditListingBox">
-        <h4 style="margin:0 0 8px; color:#60a5fa;">✏️ تعديل بيانات الإعلان</h4>
-        <input type="hidden" id="editListingId" />
-        <label>العنوان:</label>
-        <input type="text" id="editListingTitle" />
-        <label>التصنيف:</label>
-        <select id="editListingCat"></select>
-        <label>المنطقة:</label>
-        <select id="editListingArea">
-          <option value="مدينة غزة">مدينة غزة</option>
-          <option value="الوسطى (دير البلح / النصيرات)">الوسطى (دير البلح / النصيرات)</option>
-          <option value="خانيونس">خانيونس</option>
-        </select>
-        <label>أوقات العمل:</label>
-        <input type="text" id="editListingHours" />
-        <label>رقم الهاتف:</label>
-        <input type="text" id="editListingPhone" />
-        <label>التفاصيل:</label>
-        <textarea id="editListingDetails" rows="3"></textarea>
-        <div style="display:flex; gap:8px;">
-          <button type="button" class="admin-btn-save" onclick="saveEditedListing()">💾 حفظ التعديلات</button>
-          <button type="button" class="admin-btn-reset" onclick="closeEditListingBox()">إلغاء</button>
-        </div>
-      </div>
+  <div class="admin-edit-box" id="adminEditListingBox" style="max-width:680px; margin:14px auto;">
+    <h4 style="margin:0 0 8px; color:#60a5fa;">✏️ تعديل بيانات الإعلان</h4>
+    <input type="hidden" id="editListingId" />
+    <label>العنوان:</label>
+    <input type="text" id="editListingTitle" />
+    <label>التصنيف:</label>
+    <select id="editListingCat"></select>
+    <label>المنطقة:</label>
+    <select id="editListingArea">
+      <option value="مدينة غزة">مدينة غزة</option>
+      <option value="الوسطى (دير البلح / النصيرات)">الوسطى (دير البلح / النصيرات)</option>
+      <option value="خانيونس">خانيونس</option>
+    </select>
+    <label>أوقات العمل:</label>
+    <input type="text" id="editListingHours" />
+    <label>رقم الهاتف:</label>
+    <input type="text" id="editListingPhone" />
+    <label>التفاصيل:</label>
+    <textarea id="editListingDetails" rows="3"></textarea>
+    <div style="display:flex; gap:8px;">
+      <button type="button" class="admin-btn-save" onclick="saveEditedListing()">💾 حفظ التعديلات</button>
+      <button type="button" class="admin-btn-reset" onclick="closeEditListingBox()">إلغاء</button>
     </div>
   </div>
 
 </div>
 
-<!-- نافذة تعليمات تثبيت التطبيق للآيفون -->
 <div class="ios-modal-overlay" id="iosInstallModal" onclick="if(event.target===this) closeIosInstallModal()">
   <div class="ios-modal-box">
     <h3>📲 تثبيت تطبيق دليل خدمات غزة</h3>
@@ -940,10 +891,7 @@
   </div>
 </div>
 
-<!-- زر الدعم الفني العائم -->
-<a id="floatingSupportLink" href="https://wa.me/972595571070" target="_blank" rel="noopener" class="floating-support-btn" title="الدعم الفني عبر واتساب">
-  💬
-</a>
+<a id="floatingSupportLink" href="https://wa.me/972595571070" target="_blank" rel="noopener" class="floating-support-btn" title="الدعم الفني عبر واتساب">💬</a>
 
 <footer class="site-footer">
   دليل خدمات غزة — منصة مجتمعية لربط الأهالي بالخدمات الموثقة في القطاع.
@@ -952,11 +900,11 @@
 <script>
   const MY_TRANSFER_ACCOUNT = "0595571070";
   const MY_SUPPORT_PHONE = "972595571070";
+  const TG_BOT_USERNAME = "Gaza_Dalil_Bot";
+  const ADMIN_PASSCODE = "gaza2026admin";
 
   const SUPABASE_URL = "https://qoxxvhxqxvqxvqxvqxvq.supabase.co";
   const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFveHh2aHh4dnF4dnF4dnF4dnEiLCJyb2xlIjoiYW5vbiIsImlhdCI6MTcwMDAwMDAwMCwiZXhwIjoyMDAwMDAwMDAwfQ.demo_key_placeholder";
-  const TG_BOT_USERNAME = "Gaza_Dalil_Bot";
-  const ADMIN_PASSCODE = "gaza2026admin";
 
   const DEFAULT_CATEGORIES = [
     "الكل",
@@ -974,15 +922,14 @@
     if (window.supabase && SUPABASE_URL.startsWith("https://")) {
       supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
     }
-  } catch (e) {
-    console.warn("Supabase init skipped:", e);
-  }
+  } catch (e) {}
 
   let allListings = [];
   let vipRequests = [];
   let reportsList = [];
   let currentCategory = "الكل";
   let isAdminLoggedIn = false;
+  let verifiedOwnerSession = { phone: "", otp: "" };
   let selectedPayMethod = "jpay";
   let pendingOtpSession = null;
   let secretTapCount = 0;
@@ -1032,20 +979,15 @@
   function updateDarkToggleLabel() {
     const btn = document.getElementById("darkToggleBtn");
     if (!btn) return;
-    const isLight = document.body.classList.contains("light-mode");
-    btn.textContent = isLight ? "🌙 ليلي" : "☀️ نهاري";
+    btn.textContent = document.body.classList.contains("light-mode") ? "🌙 ليلي" : "☀️ نهاري";
   }
 
   function updateClock() {
     const now = new Date();
     const timeEl = document.getElementById("clockTime");
     const dateEl = document.getElementById("clockDate");
-    if (timeEl) {
-      timeEl.textContent = now.toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-    }
-    if (dateEl) {
-      dateEl.textContent = now.toLocaleDateString("ar-EG", { weekday: "short", day: "numeric", month: "short" });
-    }
+    if (timeEl) timeEl.textContent = now.toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    if (dateEl) dateEl.textContent = now.toLocaleDateString("ar-EG", { weekday: "short", day: "numeric", month: "short" });
   }
 
   function dismissWelcomeScreen() {
@@ -1081,6 +1023,7 @@
     isAdminLoggedIn = false;
     document.getElementById("tab-admin-desk").style.display = "none";
     document.getElementById("adminPanel").classList.remove("visible");
+    closeEditListingBox();
     switchPage("home");
   }
 
@@ -1166,6 +1109,7 @@
         work_hours: workHours,
         details,
         phone,
+        otp_code: code,
         verified: true,
         featured: false,
         featured_until: null,
@@ -1175,7 +1119,8 @@
 
     document.getElementById("otpInstructionsText").innerHTML =
       `تم تجهيز رمز التحقق للرقم <strong>${escapeHtml(phone)}</strong>.<br>` +
-      `افتح بوت تيليجرام واضغط <strong>Start</strong> ثم أدخل الرمز الظاهر هنا (<strong>${code}</strong>) لتأكيد النشر:`;
+      `افتح بوت تيليجرام واضغط <strong>Start</strong> ثم أدخل الرمز الظاهر هنا (<strong>${code}</strong>) لتأكيد النشر.<br>` +
+      `⚠️ <strong>احتفظ بهذا الرمز لتعديل أو حذف إعلانك من خانة إعلاناتي.</strong>`;
     document.getElementById("tgBotVerifyLink").href = `https://t.me/${TG_BOT_USERNAME}?start=verify_${encodeURIComponent(phone)}`;
     document.getElementById("addStep1Form").style.display = "none";
     document.getElementById("addStep2Otp").style.display = "block";
@@ -1202,9 +1147,7 @@
     if (supabaseClient) {
       try {
         await supabaseClient.from("listings").insert([newAd]);
-      } catch (e) {
-        console.warn("Supabase insert fallback:", e);
-      }
+      } catch (e) {}
     }
 
     document.getElementById("fTitle").value = "";
@@ -1223,17 +1166,31 @@
     return new Date(item.featured_until).getTime() > Date.now();
   }
 
-  function renderCardHtml(item, isFeaturedCard) {
+  function canEditListing(item) {
+    if (isAdminLoggedIn) return true;
+    if (!verifiedOwnerSession.phone || !verifiedOwnerSession.otp) return false;
+    return String(item.phone || "").trim() === verifiedOwnerSession.phone &&
+           String(item.otp_code || "").trim() === verifiedOwnerSession.otp;
+  }
+
+  function renderCardHtml(item, isFeaturedCard, forceOwnerActions) {
     const cleanPhone = String(item.phone || "").replace(/[^\d]/g, "");
     const waPhone = cleanPhone.startsWith("0") ? "972" + cleanPhone.slice(1) : cleanPhone;
     const waUrl = `https://wa.me/${waPhone}?text=${encodeURIComponent("مرحباً، تواصلت معك بخصوص إعلان (" + item.title + ") في دليل خدمات غزة.")}`;
     const shareText = `${item.title} (${item.area}) - ${item.work_hours || ""} - عبر دليل خدمات غزة`;
 
-    let adminButtons = "";
+    let actionButtons = "";
     if (isAdminLoggedIn) {
-      adminButtons = `
+      actionButtons = `
         <div class="admin-actions">
           <button type="button" class="btn-sm btn-feat-toggle" onclick="toggleFeatureListing('${item.id}')">${isFeaturedCard ? "إلغاء التمييز" : "⭐ تمييز"}</button>
+          <button type="button" class="btn-sm btn-edit" onclick="openEditListing('${item.id}')">✏️ تعديل</button>
+          <button type="button" class="btn-sm btn-del" onclick="deleteListing('${item.id}')">🗑️ حذف</button>
+        </div>
+      `;
+    } else if (forceOwnerActions && canEditListing(item)) {
+      actionButtons = `
+        <div class="admin-actions">
           <button type="button" class="btn-sm btn-edit" onclick="openEditListing('${item.id}')">✏️ تعديل</button>
           <button type="button" class="btn-sm btn-del" onclick="deleteListing('${item.id}')">🗑️ حذف</button>
         </div>
@@ -1262,7 +1219,7 @@
               <button type="button" class="btn-report" onclick="reportListing('${item.id}', '${escapeHtml(item.title)}')">بلاغ</button>
             </div>
           </div>
-          ${adminButtons}
+          ${actionButtons}
         </div>
       </div>
     `;
@@ -1292,16 +1249,14 @@
 
     if (featContainer) {
       featContainer.innerHTML = featuredItems.length
-        ? featuredItems.map(i => renderCardHtml(i, true)).join("")
+        ? featuredItems.map(i => renderCardHtml(i, true, false)).join("")
         : `<div class="empty">لا توجد إعلانات مميزة حالياً في هذا القسم.</div>`;
     }
-
     if (regContainer) {
       regContainer.innerHTML = regularItems.length
-        ? regularItems.map(i => renderCardHtml(i, false)).join("")
+        ? regularItems.map(i => renderCardHtml(i, false, false)).join("")
         : `<div class="empty">لا توجد إعلانات مطابقة للبحث حالياً.</div>`;
     }
-
     if (countEl) {
       countEl.textContent = `أحدث الإعلانات (${regularItems.length})`;
     }
@@ -1333,15 +1288,28 @@
 
   function loadMyAds() {
     const phone = (document.getElementById("myAdsPhoneInput").value || "").trim();
+    const otp = (document.getElementById("myAdsOtpInput").value || "").trim();
     const box = document.getElementById("myAdsList");
-    if (!phone) {
-      box.innerHTML = `<div class="empty">يرجى إدخال رقم الهاتف أولاً.</div>`;
+
+    if (!phone || !otp) {
+      verifiedOwnerSession = { phone: "", otp: "" };
+      box.innerHTML = `<div class="empty">يرجى إدخال رقم الهاتف وكود التحقق معاً.</div>`;
       return;
     }
-    const mine = allListings.filter(i => String(i.phone || "").trim() === phone);
-    box.innerHTML = mine.length
-      ? mine.map(i => renderCardHtml(i, isListingFeatured(i))).join("")
-      : `<div class="empty">لا توجد إعلانات مسجلة بهذا الرقم.</div>`;
+
+    const mine = allListings.filter(i =>
+      String(i.phone || "").trim() === phone &&
+      String(i.otp_code || "").trim() === otp
+    );
+
+    if (!mine.length) {
+      verifiedOwnerSession = { phone: "", otp: "" };
+      box.innerHTML = `<div class="empty">رقم الهاتف أو كود التحقق غير صحيح، أو لا توجد إعلانات مطابقة.</div>`;
+      return;
+    }
+
+    verifiedOwnerSession = { phone, otp };
+    box.innerHTML = mine.map(i => renderCardHtml(i, isListingFeatured(i), true)).join("");
   }
 
   function selectPayMethod(method) {
@@ -1354,34 +1322,24 @@
     if (!box) return;
     const acc = siteSettings.vipAccount || MY_TRANSFER_ACCOUNT;
 
-    if (method === "jpay") {
-      box.innerHTML = `
-        <div style="font-weight:bold; margin-bottom:4px;">حساب التحويل المعتمد (Jawwal Pay):</div>
-        <div class="jpay-num">
-          <strong id="vipAccountNumberDisplay">${escapeHtml(acc)}</strong>
-          <button type="button" class="btn-copy" onclick="copyVipAccount()">نسخ الرقم</button>
-        </div>
-        <div style="font-size:0.82rem;">حوّل المبلغ المطلوب ثم أدخل بيانات إعلانك ورقم العملية أو اسم المحوّل أدناه.</div>
-      `;
-    } else if (method === "palpay") {
-      box.innerHTML = `
-        <div style="font-weight:bold; margin-bottom:4px;">حساب التحويل المعتمد (PalPay):</div>
-        <div class="jpay-num">
-          <strong id="vipAccountNumberDisplay">${escapeHtml(acc)}</strong>
-          <button type="button" class="btn-copy" onclick="copyVipAccount()">نسخ الرقم</button>
-        </div>
-        <div style="font-size:0.82rem;">أتمم التحويل عبر محفظة PalPay ثم أرسل المرجع أدناه.</div>
-      `;
-    } else {
-      box.innerHTML = `
-        <div style="font-weight:bold; margin-bottom:4px;">حساب التحويل المعتمد (بنك فلسطين):</div>
-        <div class="jpay-num">
-          <strong id="vipAccountNumberDisplay">${escapeHtml(acc)}</strong>
-          <button type="button" class="btn-copy" onclick="copyVipAccount()">نسخ الرقم</button>
-        </div>
-        <div style="font-size:0.82rem;">حوّل المبلغ عبر حساب بنك فلسطين ثم أدخل رقم العملية أو اسم المحوّل أدناه.</div>
-      `;
+    let label = "حساب التحويل المعتمد (Jawwal Pay):";
+    let note = "حوّل المبلغ المطلوب ثم أدخل بيانات إعلانك ورقم العملية أو اسم المحوّل أدناه.";
+    if (method === "palpay") {
+      label = "حساب التحويل المعتمد (PalPay):";
+      note = "أتمم التحويل عبر محفظة PalPay ثم أرسل المرجع أدناه.";
+    } else if (method === "bank") {
+      label = "حساب التحويل المعتمد (بنك فلسطين):";
+      note = "حوّل المبلغ عبر حساب بنك فلسطين ثم أدخل رقم العملية أو اسم المحوّل أدناه.";
     }
+
+    box.innerHTML = `
+      <div style="font-weight:bold; margin-bottom:4px;">${label}</div>
+      <div class="jpay-num">
+        <strong id="vipAccountNumberDisplay">${escapeHtml(acc)}</strong>
+        <button type="button" class="btn-copy" onclick="copyVipAccount()">نسخ الرقم</button>
+      </div>
+      <div style="font-size:0.82rem;">${note}</div>
+    `;
   }
 
   function copyVipAccount() {
@@ -1395,23 +1353,16 @@
     const phone = (document.getElementById("vipPhoneInput").value || "").trim();
     const sel = document.getElementById("vipAdSelect");
     if (!sel) return;
-    const matches = phone
-      ? allListings.filter(i => String(i.phone || "").trim() === phone)
-      : allListings;
-    if (!matches.length) {
-      sel.innerHTML = `<option value="">لا توجد إعلانات متاحة</option>`;
-      return;
-    }
-    sel.innerHTML = matches.map(i => `<option value="${escapeHtml(i.id)}">${escapeHtml(i.title)} (${escapeHtml(i.area)})</option>`).join("");
+    const matches = phone ? allListings.filter(i => String(i.phone || "").trim() === phone) : allListings;
+    sel.innerHTML = matches.length
+      ? matches.map(i => `<option value="${escapeHtml(i.id)}">${escapeHtml(i.title)} (${escapeHtml(i.area)})</option>`).join("")
+      : `<option value="">لا توجد إعلانات متاحة</option>`;
   }
 
   function updateVipPrice() {
     const days = parseInt(document.getElementById("vipDaysSelect").value || "1", 10);
-    const total = days * 1;
     const summary = document.getElementById("vipPriceSummary");
-    if (summary) {
-      summary.textContent = `المبلغ المطلوب: ${total} شيكل (لمدة ${days} ${days === 1 ? "يوم" : "أيام"})`;
-    }
+    if (summary) summary.textContent = `المبلغ المطلوب: ${days} شيكل (لمدة ${days} ${days === 1 ? "يوم" : "أيام"})`;
   }
 
   function submitVipRequest() {
@@ -1433,7 +1384,7 @@
       phone,
       method: selectedPayMethod,
       days,
-      amount: days * 1,
+      amount: days,
       tx_ref: txRef,
       status: "pending",
       created_at: new Date().toLocaleString("ar-EG")
@@ -1446,10 +1397,8 @@
   function renderAdminDesk() {
     const confirmed = vipRequests.filter(r => r.status === "approved");
     const totalProfit = confirmed.reduce((sum, r) => sum + Number(r.amount || 0), 0);
-    const activeVipCount = allListings.filter(isListingFeatured).length;
-
     document.getElementById("adminTotalProfit").textContent = `${totalProfit} ₪`;
-    document.getElementById("adminActiveVipCount").textContent = String(activeVipCount);
+    document.getElementById("adminActiveVipCount").textContent = String(allListings.filter(isListingFeatured).length);
 
     document.getElementById("adminTickerInput").value = siteSettings.tickerText || "";
     document.getElementById("adminVipAccountInput").value = siteSettings.vipAccount || MY_TRANSFER_ACCOUNT;
@@ -1459,8 +1408,7 @@
     document.getElementById("adminWelcomeImgInput").value = siteSettings.welcomeImg || "";
 
     const pendingReqs = vipRequests.filter(r => r.status === "pending");
-    const reqBox = document.getElementById("adminVipRequestsList");
-    reqBox.innerHTML = pendingReqs.length
+    document.getElementById("adminVipRequestsList").innerHTML = pendingReqs.length
       ? pendingReqs.map(r => `
         <div class="pending-item">
           <div><strong>${escapeHtml(r.listing_title)}</strong> — ${r.days} يوم (${r.amount} ₪) [${escapeHtml(r.method)}]</div>
@@ -1473,8 +1421,7 @@
       `).join("")
       : `<div style="color:#9ca3af; font-size:0.84rem;">لا توجد طلبات تمييز معلقة.</div>`;
 
-    const repBox = document.getElementById("adminReportsList");
-    repBox.innerHTML = reportsList.length
+    document.getElementById("adminReportsList").innerHTML = reportsList.length
       ? reportsList.map(rep => `
         <div class="pending-item">
           <div><strong>${escapeHtml(rep.listing_title)}</strong>: ${escapeHtml(rep.reason)}</div>
@@ -1483,26 +1430,12 @@
       `).join("")
       : `<div style="color:#9ca3af; font-size:0.84rem;">لا توجد بلاغات حالياً.</div>`;
 
-    const catListEl = document.getElementById("adminCatList");
-    catListEl.innerHTML = siteSettings.categories
+    document.getElementById("adminCatList").innerHTML = siteSettings.categories
       .filter(c => c !== "الكل")
-      .map(c => `
-        <span class="admin-cat-tag">
-          ${escapeHtml(c)}
-          <button type="button" onclick="removeCategory('${escapeHtml(c)}')">×</button>
-        </span>
-      `).join("");
+      .map(c => `<span class="admin-cat-tag">${escapeHtml(c)}<button type="button" onclick="removeCategory('${escapeHtml(c)}')">×</button></span>`).join("");
 
-    const salesBody = document.getElementById("adminSalesTableBody");
-    salesBody.innerHTML = confirmed.length
-      ? confirmed.map(r => `
-        <tr>
-          <td>${escapeHtml(r.listing_title)}</td>
-          <td>${r.days} يوم</td>
-          <td>${r.amount} ₪</td>
-          <td>${escapeHtml(r.tx_ref)}</td>
-        </tr>
-      `).join("")
+    document.getElementById("adminSalesTableBody").innerHTML = confirmed.length
+      ? confirmed.map(r => `<tr><td>${escapeHtml(r.listing_title)}</td><td>${r.days} يوم</td><td>${r.amount} ₪</td><td>${escapeHtml(r.tx_ref)}</td></tr>`).join("")
       : `<tr><td colspan="4" style="text-align:center; color:#9ca3af;">لا توجد عمليات مؤكدة بعد</td></tr>`;
 
     renderListings();
@@ -1531,7 +1464,7 @@
 
   function toggleFeatureListing(id) {
     const ad = allListings.find(i => i.id === id);
-    if (!ad) return;
+    if (!ad || !isAdminLoggedIn) return;
     const currentlyFeat = isListingFeatured(ad);
     ad.featured = !currentlyFeat;
     ad.featured_until = !currentlyFeat ? new Date(Date.now() + 7 * 86400000).toISOString() : null;
@@ -1541,7 +1474,10 @@
 
   function openEditListing(id) {
     const ad = allListings.find(i => i.id === id);
-    if (!ad) return;
+    if (!ad || !canEditListing(ad)) {
+      alert("يجب التحقق برقم الهاتف وكود التحقق الخاص بالإعلان أولاً.");
+      return;
+    }
     populateCategorySelects();
     document.getElementById("editListingId").value = ad.id;
     document.getElementById("editListingTitle").value = ad.title || "";
@@ -1556,13 +1492,14 @@
   }
 
   function closeEditListingBox() {
-    document.getElementById("adminEditListingBox").style.display = "none";
+    const box = document.getElementById("adminEditListingBox");
+    if (box) box.style.display = "none";
   }
 
   function saveEditedListing() {
     const id = document.getElementById("editListingId").value;
     const ad = allListings.find(i => i.id === id);
-    if (!ad) return;
+    if (!ad || !canEditListing(ad)) return;
     ad.title = document.getElementById("editListingTitle").value.trim();
     ad.category = document.getElementById("editListingCat").value;
     ad.area = document.getElementById("editListingArea").value;
@@ -1571,14 +1508,24 @@
     ad.details = document.getElementById("editListingDetails").value.trim();
     setLocal("gaza_dalil_listings", allListings);
     closeEditListingBox();
-    renderAdminDesk();
+    renderListings();
+    if (isAdminLoggedIn) renderAdminDesk();
+    if (verifiedOwnerSession.phone && verifiedOwnerSession.otp) loadMyAds();
+    alert("تم حفظ التعديلات بنجاح.");
   }
 
   function deleteListing(id) {
+    const ad = allListings.find(i => i.id === id);
+    if (!ad || !canEditListing(ad)) {
+      alert("غير مصرح بحذف هذا الإعلان بدون كود التحقق الصحيح.");
+      return;
+    }
     if (!confirm("هل أنت متأكد من حذف هذا الإعلان نهائياً؟")) return;
     allListings = allListings.filter(i => i.id !== id);
     setLocal("gaza_dalil_listings", allListings);
-    renderAdminDesk();
+    renderListings();
+    if (isAdminLoggedIn) renderAdminDesk();
+    if (verifiedOwnerSession.phone && verifiedOwnerSession.otp) loadMyAds();
   }
 
   function saveTickerText() {
@@ -1636,9 +1583,7 @@
     renderAdminDesk();
   }
 
-  function persistSettings() {
-    setLocal("gaza_dalil_settings", siteSettings);
-  }
+  function persistSettings() { setLocal("gaza_dalil_settings", siteSettings); }
 
   function applySettingsToUI() {
     const tickerEl = document.getElementById("liveTickerText");
@@ -1671,12 +1616,9 @@
 
   function setupOrCopyMyReferralLink() {
     const code = getMyRefCode();
-    const baseUrl = window.location.origin + window.location.pathname;
-    const link = `${baseUrl}?ref=${encodeURIComponent(code)}`;
+    const link = `${window.location.origin + window.location.pathname}?ref=${encodeURIComponent(code)}`;
     if (navigator.clipboard) {
-      navigator.clipboard.writeText(link).then(() => {
-        alert("تم نسخ رابط الإحالة الخاص بك:\n" + link);
-      });
+      navigator.clipboard.writeText(link).then(() => alert("تم نسخ رابط الإحالة الخاص بك:\n" + link));
     } else {
       prompt("انسخ رابط الإحالة الخاص بك:", link);
     }
@@ -1685,20 +1627,16 @@
   function refreshMyReferralCount() {
     const code = getMyRefCode();
     const counts = getLocal("gaza_dalil_ref_counts", {});
-    const count = counts[code] || 0;
     const badge = document.getElementById("shareCountBadge");
-    if (badge) badge.textContent = `${count % 10} / 10`;
+    if (badge) badge.textContent = `${(counts[code] || 0) % 10} / 10`;
   }
 
   function trackIncomingReferral() {
-    const params = new URLSearchParams(window.location.search);
-    const ref = params.get("ref");
-    if (!ref) return;
-    const myCode = getMyRefCode();
-    if (ref === myCode) return;
-    const visitedKey = "gaza_dalil_counted_ref_" + ref;
-    if (localStorage.getItem(visitedKey)) return;
-    localStorage.setItem(visitedKey, "1");
+    const ref = new URLSearchParams(window.location.search).get("ref");
+    if (!ref || ref === getMyRefCode()) return;
+    const key = "gaza_dalil_counted_ref_" + ref;
+    if (localStorage.getItem(key)) return;
+    localStorage.setItem(key, "1");
     const counts = getLocal("gaza_dalil_ref_counts", {});
     counts[ref] = (counts[ref] || 0) + 1;
     setLocal("gaza_dalil_ref_counts", counts);
@@ -1709,8 +1647,7 @@
   }
 
   function isIosSafari() {
-    const ua = window.navigator.userAgent;
-    return /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
+    return /iPad|iPhone|iPod/.test(window.navigator.userAgent) && !window.MSStream;
   }
 
   function dismissAppBanner() {
@@ -1728,9 +1665,7 @@
     if (deferredInstallPrompt) {
       deferredInstallPrompt.prompt();
       const { outcome } = await deferredInstallPrompt.userChoice;
-      if (outcome === "accepted") {
-        dismissAppBanner();
-      }
+      if (outcome === "accepted") dismissAppBanner();
       deferredInstallPrompt = null;
       return;
     }
@@ -1773,9 +1708,7 @@
           allListings = data;
           setLocal("gaza_dalil_listings", allListings);
         }
-      } catch (e) {
-        console.warn("Supabase fetch fallback:", e);
-      }
+      } catch (e) {}
     }
 
     applySettingsToUI();
