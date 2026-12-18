@@ -14,6 +14,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
+      color-scheme: dark;
       --primary: #0f6b46;
       --gold: #d97706;
       --gold-bg: #292112;
@@ -28,17 +29,59 @@
       --badge-text: #e2e8f0;
     }
 
-    body.dark-mode {
-      --bg: #0b1120;
-      --card: #1e293b;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --border: #334155;
-      --input-bg: #0f172a;
-      --gold-bg: #292112;
-      --gold-border: #b45309;
-      --badge-bg: #334155;
-      --badge-text: #e2e8f0;
+    body.light-mode {
+      color-scheme: light;
+      --gold-bg: #fffbeb;
+      --gold-border: #f59e0b;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --input-bg: #ffffff;
+      --badge-bg: #e2e8f0;
+      --badge-text: #1e293b;
+    }
+
+    body.light-mode .pay-method-btn.active {
+      background: #eff6ff;
+      border-color: #2563eb;
+      color: #1d4ed8;
+    }
+    body.light-mode .jpay-num {
+      background: #ffffff;
+      border-color: #bfdbfe;
+    }
+    body.light-mode .jpay-num strong {
+      color: #1d4ed8;
+    }
+    body.light-mode .price-summary {
+      background: #fef3c7;
+      color: #92400e;
+    }
+    body.light-mode .nav-tab.active {
+      color: var(--primary);
+    }
+    body.light-mode .featured-header h2 {
+      color: #d97706;
+    }
+    body.light-mode .btn-share {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border-color: #bfdbfe;
+    }
+    body.light-mode .form-card h2 {
+      color: var(--primary);
+    }
+    body.light-mode .otp-verify-card {
+      background: #fffbeb;
+      border-color: #f59e0b;
+      color: #78350f;
+    }
+    body.light-mode .jpay-box {
+      background: #eff6ff;
+      border-color: #93c5fd;
+      color: #1e3a8a;
     }
 
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
@@ -49,6 +92,7 @@
       width: 100%;
       overflow-y: auto;
       scroll-behavior: smooth;
+      background-color: #0b1120;
     }
 
     body {
@@ -209,8 +253,7 @@
     .nav-tabs { display: flex; gap: 6px; max-width: 980px; margin: 0 auto; overflow-x: auto; scrollbar-width: none; }
     .nav-tabs::-webkit-scrollbar { display: none; }
     .nav-tab { flex: 1; background: rgba(255,255,255,0.14); color: #fff; border: none; padding: 10px 8px; border-radius: 10px 10px 0 0; font-size: 0.84rem; font-weight: bold; cursor: pointer; white-space: nowrap; transition: background 0.2s; }
-    .nav-tab.active { background: var(--bg); color: var(--primary); }
-    body.dark-mode .nav-tab.active { color: #34d399; }
+    .nav-tab.active { background: var(--bg); color: #34d399; }
     .nav-tab.admin-secret-tab { background: rgba(245, 158, 11, 0.28); color: #fde68a; border: 1px solid rgba(251, 191, 36, 0.45); border-bottom: none; }
     .nav-tab.admin-secret-tab.active { background: var(--bg); color: #d97706; }
 
@@ -421,8 +464,7 @@
     /* الشريط الذهبي والبحث والبطاقات */
     .featured-box { background: var(--gold-bg); border: 2px solid var(--gold-border); border-radius: 14px; padding: 15px; margin-bottom: 16px; }
     .featured-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; flex-wrap: wrap; }
-    .featured-header h2 { margin: 0; font-size: 1.05rem; color: #d97706; }
-    body.dark-mode .featured-header h2 { color: #fbbf24; }
+    .featured-header h2 { margin: 0; font-size: 1.05rem; color: #fbbf24; }
     .btn-gold { background: var(--gold); color: #fff; border: none; padding: 8px 12px; border-radius: 8px; font-weight: bold; font-size: 0.84rem; cursor: pointer; white-space: nowrap; }
 
     .controls { background: var(--card); padding: 14px; border-radius: 14px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); margin-bottom: 16px; }
@@ -466,10 +508,9 @@
       padding: 7px 12px; border-radius: 8px; font-weight: bold; font-size: 0.81rem; white-space: nowrap;
     }
     .btn-share {
-      background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe;
+      background: #172554; color: #93c5fd; border: 1px solid #1e40af;
       padding: 6px 10px; border-radius: 8px; font-size: 0.78rem; font-weight: bold; cursor: pointer; white-space: nowrap;
     }
-    body.dark-mode .btn-share { background: #172554; color: #93c5fd; border-color: #1e40af; }
     .btn-report {
       background: transparent; color: var(--muted); border: 1px solid var(--border);
       padding: 6px 10px; border-radius: 8px; font-size: 0.78rem; cursor: pointer; white-space: nowrap;
@@ -478,32 +519,29 @@
 
     /* النماذج */
     .form-card { background: var(--card); border-radius: 14px; padding: 20px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); margin-bottom: 16px; max-width: 680px; margin-left: auto; margin-right: auto; }
-    .form-card h2 { margin: 0 0 8px; font-size: 1.18rem; color: var(--primary); }
-    body.dark-mode .form-card h2 { color: #34d399; }
+    .form-card h2 { margin: 0 0 8px; font-size: 1.18rem; color: #34d399; }
     .form-card p.sub { margin: 0 0 14px; font-size: 0.86rem; color: var(--muted); line-height: 1.55; }
     label { display: block; font-size: 0.86rem; font-weight: bold; margin-bottom: 5px; color: var(--text); }
     input, select, textarea { width: 100%; padding: 10px 12px; margin-bottom: 12px; border: 1px solid var(--border); background: var(--input-bg); color: var(--text); border-radius: 8px; font-size: 0.95rem; }
     .hint-text { font-size: 0.79rem; color: var(--muted); margin-top: -8px; margin-bottom: 12px; }
 
     .otp-verify-card {
-      background: #fffbeb; border: 2px solid #f59e0b; border-radius: 14px;
-      padding: 18px; margin-bottom: 16px; color: #78350f; max-width: 680px; margin-left: auto; margin-right: auto;
+      background: #292112; border: 2px solid #d97706; border-radius: 14px;
+      padding: 18px; margin-bottom: 16px; color: #fde68a; max-width: 680px; margin-left: auto; margin-right: auto;
     }
-    body.dark-mode .otp-verify-card { background: #292112; border-color: #d97706; color: #fde68a; }
 
     .pay-methods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
     .pay-method-btn {
       background: var(--input-bg); border: 2px solid var(--border); border-radius: 10px;
       padding: 10px 6px; text-align: center; font-size: 0.82rem; font-weight: bold; cursor: pointer; color: var(--text);
     }
-    .pay-method-btn.active { background: #eff6ff; border-color: #2563eb; color: #1d4ed8; }
+    .pay-method-btn.active { background: #172554; border-color: #3b82f6; color: #dbeafe; }
 
-    .jpay-box { background: #eff6ff; border: 2px solid #93c5fd; border-radius: 12px; padding: 14px; margin-bottom: 14px; color: #1e3a8a; }
-    body.dark-mode .jpay-box { background: #172554; border-color: #3b82f6; color: #dbeafe; }
-    .jpay-num { display: flex; justify-content: space-between; align-items: center; background: #fff; padding: 10px 12px; border-radius: 8px; border: 1px solid #bfdbfe; margin: 8px 0; }
-    .jpay-num strong { font-size: 1.1rem; color: #1d4ed8; letter-spacing: 0.5px; }
+    .jpay-box { background: #172554; border: 2px solid #3b82f6; border-radius: 12px; padding: 14px; margin-bottom: 14px; color: #dbeafe; }
+    .jpay-num { display: flex; justify-content: space-between; align-items: center; background: #0f172a; padding: 10px 12px; border-radius: 8px; border: 1px solid #1e40af; margin: 8px 0; }
+    .jpay-num strong { font-size: 1.1rem; color: #93c5fd; letter-spacing: 0.5px; }
     .btn-copy { background: #2563eb; color: #fff; border: none; padding: 6px 12px; border-radius: 6px; font-size: 0.82rem; font-weight: bold; cursor: pointer; }
-    .price-summary { background: #fef3c7; color: #92400e; padding: 10px; border-radius: 8px; font-weight: bold; text-align: center; margin-bottom: 12px; font-size: 1rem; }
+    .price-summary { background: #451a03; color: #fde68a; padding: 10px; border-radius: 8px; font-weight: bold; text-align: center; margin-bottom: 12px; font-size: 1rem; }
 
     .admin-actions { display: flex; gap: 6px; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); }
     .btn-sm { flex: 1; padding: 8px 4px; border: none; border-radius: 6px; font-size: 0.8rem; font-weight: bold; cursor: pointer; }
@@ -592,6 +630,16 @@
   </style>
 </head>
 <body>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('gaza_dark_mode');
+        if (saved === '0') {
+          document.body.classList.add('light-mode');
+        }
+      } catch (e) {}
+    })();
+  </script>
 
 <!-- شاشة الترحيب الافتتاحية -->
 <div class="welcome-screen" id="welcomeScreen">
@@ -640,7 +688,7 @@
   <div class="header-top">
     <h1 id="secretAdminTrigger" onclick="handleSecretHeaderTap()">دليل خدمات غزة</h1>
     <div class="header-tools">
-      <button type="button" class="dark-toggle-btn" id="darkToggleBtn" onclick="toggleDarkMode()">🌙 ليلي</button>
+      <button type="button" class="dark-toggle-btn" id="darkToggleBtn" onclick="toggleDarkMode()">☀️ نهاري</button>
     </div>
   </div>
 
@@ -1391,16 +1439,16 @@
   /* الوضع الليلي */
   function applySavedDarkMode() {
     const saved = localStorage.getItem('gaza_dark_mode');
-    const isDark = saved === null ? true : saved === '1';
-    document.body.classList.toggle('dark-mode', isDark);
+    const isLight = saved === '0';
+    document.body.classList.toggle('light-mode', isLight);
     const btn = document.getElementById('darkToggleBtn');
-    if (btn) btn.textContent = isDark ? '☀️ نهاري' : '🌙 ليلي';
+    if (btn) btn.textContent = isLight ? '🌙 ليلي' : '☀️ نهاري';
   }
   function toggleDarkMode() {
-    const isDark = !document.body.classList.contains('dark-mode');
-    document.body.classList.toggle('dark-mode', isDark);
-    localStorage.setItem('gaza_dark_mode', isDark ? '1' : '0');
-    document.getElementById('darkToggleBtn').textContent = isDark ? '☀️ نهاري' : '🌙 ليلي';
+    const isLight = !document.body.classList.contains('light-mode');
+    document.body.classList.toggle('light-mode', isLight);
+    localStorage.setItem('gaza_dark_mode', isLight ? '0' : '1');
+    document.getElementById('darkToggleBtn').textContent = isLight ? '🌙 ليلي' : '☀️ نهاري';
   }
   applySavedDarkMode();
 
