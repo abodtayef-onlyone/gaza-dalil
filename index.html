@@ -15,7 +15,7 @@
   <style>
     :root {
       color-scheme: dark;
-      --primary: #0f6b46;
+      --primary: #0b1120;
       --gold: #d97706;
       --gold-bg: #292112;
       --gold-border: #b45309;
@@ -60,7 +60,7 @@
       color: #92400e;
     }
     body.light-mode .nav-tab.active {
-      color: var(--primary);
+      color: #0f172a;
     }
     body.light-mode .featured-header h2 {
       color: #d97706;
@@ -145,7 +145,6 @@
       max-width: 460px;
       width: 100%;
       background: rgba(255, 255, 255, 0.1);
-      backdrop-filter: blur(8px);
       border: 1px solid rgba(255, 255, 255, 0.2);
       border-radius: 20px;
       padding: 22px 18px;
@@ -571,7 +570,6 @@
       position: fixed;
       inset: 0;
       background: rgba(0, 0, 0, 0.65);
-      backdrop-filter: blur(4px);
       z-index: 99999;
       align-items: center;
       justify-content: center;
@@ -959,7 +957,7 @@
           <button class="swatch-btn" style="background:#6d28d9" onclick="saveThemeColor('#6d28d9')"></button>
           <button class="swatch-btn" style="background:#0f766e" onclick="saveThemeColor('#0f766e')"></button>
           <button class="swatch-btn" style="background:#1f2937" onclick="saveThemeColor('#1f2937')"></button>
-          <input type="color" id="customColorPicker" value="#0f6b46" style="width:42px; height:32px; padding:0; margin:0; border:none; cursor:pointer;" onchange="saveThemeColor(this.value)" />
+          <input type="color" id="customColorPicker" value="#0b1120" style="width:42px; height:32px; padding:0; margin:0; border:none; cursor:pointer;" onchange="saveThemeColor(this.value)" />
         </div>
       </div>
 
