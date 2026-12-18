@@ -463,7 +463,7 @@
       <textarea id="vipDetails" rows="3" placeholder="اكتب تفاصيل العرض، العنوان، والأسعار..."></textarea>
       <label>رقم جوالك *</label>
       <input type="tel" id="vipPhone" dir="ltr" style="text-align:right;" placeholder="0595571070" />
-      <label>رقم الحوالة المرجعي (فريد غير مكرر) *</label>
+      <label>رقم الحوالة المرجعي (اختياري — فريد غير مكرر)</label>
       <input type="text" id="vipRef" placeholder="مثال: 84920" onblur="checkRefDuplicateUI()" />
       <div id="vipRefCheckMsg" class="hint-text"></div>
       <label>صورة إشعار الدفع (للمراجعة السريعة)</label>
@@ -797,8 +797,8 @@
     const normalizedPhone = validateAndNormalizePhone(document.getElementById('vipPhone').value);
     const ref = document.getElementById('vipRef').value.trim();
     const receiptFile = document.getElementById('vipReceiptFile').files[0];
-    if (!title || !details || !ref || !normalizedPhone) return alert('يرجى تعبئة جميع الحقول المطلوبة.');
-    if (!isFreeRewardClaim) {
+    if (!title || !details || !normalizedPhone) return alert('يرجى تعبئة جميع الحقول المطلوبة.');
+    if (!isFreeRewardClaim && ref) {
       const { data: dup } = await db.rpc('check_duplicate_payment_ref', { p_ref: ref });
       if (dup) return alert('⚠️ رقم الحوالة مستخدم مسبقاً.');
     }
@@ -814,7 +814,7 @@
       is_featured: false, is_verified: true, is_active: true,
       owner_pin: String(Math.floor(100000 + Math.random() * 900000)),
       payment_status: 'pending_jpay', payment_method: methodLabel,
-      payment_days: days, payment_amount: amount, payment_ref: ref, receipt_url: receiptUrl || null
+      payment_days: days, payment_amount: amount, payment_ref: ref || null, receipt_url: receiptUrl || null
     }]);
     btn.disabled = false; btn.textContent = '✅ تأكيد التحويل وإرسال الإعلان للتثبيت';
     if (error) return alert('حدث خطأ: ' + error.message);
