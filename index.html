@@ -1,3 +1,406 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>دليل خدمات غزة | المنصة الرسمية للخدمات الموثقة</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0b1120" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon.png" />
+  <link rel="apple-touch-icon" href="icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --primary: #0b1120;
+      --gold: #d97706;
+      --gold-bg: #292112;
+      --gold-border: #b45309;
+      --bg: #0b1120;
+      --card: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #334155;
+      --input-bg: #0f172a;
+      --badge-bg: #334155;
+      --badge-text: #e2e8f0;
+    }
+
+    body.light-mode {
+      color-scheme: light;
+      --gold-bg: #fffbeb;
+      --gold-border: #f59e0b;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --input-bg: #ffffff;
+      --badge-bg: #e2e8f0;
+      --badge-text: #1e293b;
+    }
+
+    body.light-mode .pay-method-btn.active { background: #eff6ff; border-color: #2563eb; color: #1d4ed8; }
+    body.light-mode .jpay-num { background: #ffffff; border-color: #bfdbfe; }
+    body.light-mode .jpay-num strong { color: #1d4ed8; }
+    body.light-mode .price-summary { background: #fef3c7; color: #92400e; }
+    body.light-mode .nav-tab.active { color: #0f172a; }
+    body.light-mode .featured-header h2 { color: #d97706; }
+    body.light-mode .btn-share { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+    body.light-mode .form-card h2 { color: var(--primary); }
+    body.light-mode .otp-verify-card { background: #fffbeb; border-color: #f59e0b; color: #78350f; }
+    body.light-mode .jpay-box { background: #eff6ff; border-color: #93c5fd; color: #1e3a8a; }
+
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+
+    html { margin: 0; padding: 0; width: 100%; overflow-y: auto; scroll-behavior: smooth; background-color: #0b1120; }
+    body { margin: 0; padding: 0 0 28px 0; width: 100%; overflow-x: hidden; background-color: var(--bg); color: var(--text); min-height: 100dvh; transition: background-color 0.25s, color 0.25s; }
+    html::after { content: ""; position: fixed; inset: 0; background-color: var(--bg); z-index: -1; pointer-events: none; }
+
+    .preview-banner { display: none; background: #7c3aed; color: #fff; text-align: center; padding: 7px 12px; font-size: 0.8rem; font-weight: bold; border-bottom: 1px solid rgba(255,255,255,0.25); }
+
+    .welcome-screen { position: fixed; inset: 0; background: linear-gradient(160deg, #0b1120 0%, #050811 100%); color: #fff; z-index: 100; display: none; flex-direction: column; align-items: center; justify-content: center; padding: 20px; text-align: center; overflow-y: auto; }
+    .welcome-card { max-width: 460px; width: 100%; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 20px; padding: 22px 18px; box-shadow: 0 12px 30px rgba(0,0,0,0.3); }
+    .welcome-card h1 { margin: 0 0 6px; font-size: 1.55rem; color: #fde68a; }
+    .welcome-card p { margin: 0 0 14px; font-size: 0.92rem; line-height: 1.6; color: #e5e7eb; white-space: pre-line; }
+    .gaza-art-box { border-radius: 14px; overflow: hidden; border: 2px solid #fde68a; margin: 12px 0 16px; box-shadow: 0 6px 18px rgba(0,0,0,0.25); }
+    .gaza-art-box img { width: 100%; max-height: 220px; object-fit: cover; display: block; }
+    .btn-next-welcome { width: 100%; background: #f59e0b; color: #111827; border: none; padding: 14px; border-radius: 12px; font-size: 1.08rem; font-weight: bold; cursor: pointer; }
+
+    header { background: var(--primary); color: #fff; padding: 18px 14px 0; text-align: center; position: sticky; top: 0; z-index: 30; box-shadow: 0 2px 10px rgba(0,0,0,0.18); width: 100%; }
+    .header-top { display: flex; justify-content: space-between; align-items: center; max-width: 980px; margin: 4px auto 10px; gap: 8px; }
+    header h1 { margin: 0; font-size: 1.18rem; text-align: right; white-space: nowrap; user-select: none; cursor: default; display: flex; align-items: center; gap: 6px; }
+    .header-tools { display: flex; align-items: center; gap: 6px; }
+    .dark-toggle-btn { background: rgba(0, 0, 0, 0.28); color: #fde68a; border: 1px solid rgba(255, 255, 255, 0.25); padding: 6px 12px; border-radius: 10px; font-size: 0.8rem; font-weight: bold; cursor: pointer; white-space: nowrap; }
+
+    .status-clock-row { display: flex; align-items: stretch; gap: 8px; max-width: 980px; margin: 0 auto 12px; }
+    .news-ticker-box { flex: 1; min-width: 0; background: rgba(0, 0, 0, 0.28); border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 10px; padding: 5px 10px; display: flex; align-items: center; gap: 8px; overflow: hidden; }
+    .ticker-badge { background: #dc2626; color: #fff; font-size: 0.72rem; font-weight: bold; padding: 2px 8px; border-radius: 6px; white-space: nowrap; flex-shrink: 0; }
+    .ticker-marquee { flex: 1; overflow: hidden; white-space: nowrap; contain: layout paint; direction: rtl; }
+    .ticker-marquee span { display: inline-block; padding-inline-start: 100%; font-size: 0.82rem; font-weight: 600; color: #fef08a; animation: aljazeeraScroll 22s linear infinite; will-change: transform; }
+    @keyframes aljazeeraScroll { 0% { transform: translateX(0%); } 100% { transform: translateX(100%); } }
+
+    .live-clock { background: rgba(0, 0, 0, 0.28); border: 1px solid rgba(255, 255, 255, 0.22); padding: 5px 10px; border-radius: 10px; font-size: 0.74rem; line-height: 1.25; text-align: left; white-space: nowrap; flex-shrink: 0; display: flex; flex-direction: column; justify-content: center; }
+    .live-clock strong { color: #fde68a; display: block; font-size: 0.82rem; direction: ltr; }
+
+    .nav-tabs { display: flex; gap: 6px; max-width: 980px; margin: 2px auto 0; overflow-x: auto; scrollbar-width: none; }
+    .nav-tabs::-webkit-scrollbar { display: none; }
+    .nav-tab { flex: 1; background: rgba(255,255,255,0.14); color: #fff; border: none; padding: 10px 8px; border-radius: 10px 10px 0 0; font-size: 0.84rem; font-weight: bold; cursor: pointer; white-space: nowrap; transition: background 0.2s; }
+    .nav-tab.active { background: var(--bg); color: #34d399; }
+    .nav-tab.admin-secret-tab { background: rgba(245, 158, 11, 0.28); color: #fde68a; border: 1px solid rgba(251, 191, 36, 0.45); border-bottom: none; }
+    .nav-tab.admin-secret-tab.active { background: var(--bg); color: #d97706; }
+
+    .container { width: 100%; max-width: 980px; margin: 0 auto; padding: 16px; }
+    .page-view { display: none; width: 100%; }
+    .page-view.active { display: block; }
+
+    .app-install-banner { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 10px 14px; margin-bottom: 14px; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08); }
+    .app-banner-info { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .app-banner-icon { width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg, #0f6b46, #064e3b); color: #fde68a; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+    .app-banner-text strong { display: block; font-size: 0.92rem; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .app-banner-text span { display: block; font-size: 0.76rem; color: var(--muted); }
+    .app-banner-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .btn-install-pro { background: linear-gradient(135deg, #0f6b46, #16a34a); color: #fff; border: none; border-radius: 10px; padding: 8px 14px; font-size: 0.82rem; font-weight: bold; cursor: pointer; white-space: nowrap; }
+    .btn-dismiss-banner { background: transparent; color: var(--muted); border: none; font-size: 20px; line-height: 1; cursor: pointer; padding: 4px 6px; }
+
+    .listings-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 768px) {
+      .listings-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+      .controls-row { display: grid; grid-template-columns: 2fr 1fr; gap: 10px; }
+      .controls-row input, .controls-row select { margin-bottom: 10px; }
+    }
+
+    .share-reward-banner { background: linear-gradient(135deg, #1e3a8a, #1d4ed8); color: #fff; border-radius: 14px; padding: 13px 16px; margin-bottom: 16px; box-shadow: 0 4px 12px rgba(29, 78, 216, 0.22); }
+    .share-reward-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .share-reward-info { font-size: 0.85rem; line-height: 1.5; }
+    .share-reward-info strong { color: #fde047; }
+    .share-progress-pill { background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.35); padding: 5px 12px; border-radius: 20px; font-weight: bold; font-size: 0.82rem; white-space: nowrap; flex-shrink: 0; }
+    .share-reward-controls { display: flex; gap: 8px; margin-top: 9px; flex-wrap: wrap; }
+    .btn-ref-action { background: rgba(255,255,255,0.18); color: #fff; border: 1px solid rgba(255,255,255,0.35); padding: 6px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: bold; cursor: pointer; }
+    .btn-claim-free { background: #f59e0b; color: #111827; border: none; padding: 7px 14px; border-radius: 8px; font-weight: bold; font-size: 0.84rem; cursor: pointer; white-space: nowrap; }
+
+    .admin-panel { display: none; background: #1f2937; color: #fff; border-radius: 14px; padding: 16px; margin-bottom: 18px; border: 2px solid #f59e0b; }
+    .admin-panel.visible { display: block; }
+    .admin-panel-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .admin-panel h3 { margin: 0; font-size: 1.08rem; color: #fbbf24; }
+    .btn-admin-logout { background: #dc2626; color: #fff; border: none; padding: 6px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: bold; cursor: pointer; }
+    .admin-section { background: #111827; border-radius: 10px; padding: 12px; margin-bottom: 10px; border: 1px solid #374151; }
+    .admin-section-title { font-size: 0.88rem; font-weight: bold; color: #93c5fd; margin-bottom: 8px; display: block; }
+    .admin-row { display: flex; gap: 8px; align-items: center; }
+    .admin-row input { flex: 1; padding: 8px 10px; border-radius: 8px; border: none; font-size: 0.88rem; margin-bottom: 0; background: #fff; color: #111827; }
+    .admin-row button { background: #f59e0b; color: #111827; border: none; padding: 9px 12px; border-radius: 8px; font-weight: bold; cursor: pointer; white-space: nowrap; font-size: 0.84rem; }
+    .admin-field { width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid #4b5563; font-size: 0.88rem; margin-bottom: 8px; background: #fff; color: #111827; }
+    .admin-btn-save { background: #10b981; color: #fff; border: none; padding: 9px 14px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 0.85rem; }
+    .admin-btn-reset { background: #4b5563; color: #fff; border: none; padding: 9px 12px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 0.82rem; }
+    .color-swatches { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 6px; }
+    .swatch-btn { width: 32px; height: 32px; border-radius: 50%; border: 2px solid #fff; cursor: pointer; }
+    .admin-cat-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .admin-cat-tag { background: #374151; padding: 5px 10px; border-radius: 20px; font-size: 0.82rem; display: flex; align-items: center; gap: 6px; }
+    .admin-cat-tag button { background: #ef4444; color: #fff; border: none; border-radius: 50%; width: 18px; height: 18px; font-size: 0.72rem; cursor: pointer; line-height: 1; }
+    .pending-item { border-bottom: 1px solid #374151; padding: 10px 0; font-size: 0.85rem; }
+    .pending-item:last-child { border-bottom: none; }
+    .receipt-preview-img { max-width: 220px; max-height: 180px; border-radius: 8px; border: 1px solid #4b5563; margin-top: 6px; display: block; }
+    .warn-pill { display: inline-block; background: #7f1d1d; color: #fecaca; border: 1px solid #ef4444; padding: 2px 8px; border-radius: 6px; font-size: 0.76rem; font-weight: bold; margin-top: 4px; }
+    .ok-pill { display: inline-block; background: #064e3b; color: #a7f3d0; border: 1px solid #10b981; padding: 2px 8px; border-radius: 6px; font-size: 0.76rem; font-weight: bold; margin-top: 4px; }
+
+    .admin-edit-box { display: none; background: #111827; border: 1px solid #3b82f6; border-radius: 10px; padding: 12px; margin-top: 10px; color: #f3f4f6; }
+    .admin-edit-box label { color: #93c5fd; font-size: 0.8rem; margin-bottom: 4px; }
+    .admin-edit-box input, .admin-edit-box select, .admin-edit-box textarea { background: #1f2937; color: #fff; border: 1px solid #4b5563; padding: 8px; margin-bottom: 8px; font-size: 0.88rem; }
+
+    .profit-summary-box { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
+    .profit-stat-card { background: linear-gradient(135deg, #065f46, #047857); color: #fff; border-radius: 12px; padding: 14px; text-align: center; }
+    .profit-stat-card.gold-stat { background: linear-gradient(135deg, #b45309, #d97706); }
+    .profit-stat-card span { display: block; font-size: 0.8rem; opacity: 0.92; }
+    .profit-stat-card strong { display: block; font-size: 1.4rem; margin-top: 4px; }
+    .sales-table-wrap { overflow-x: auto; margin-top: 12px; }
+    .sales-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    .sales-table th, .sales-table td { border: 1px solid var(--border); padding: 8px 6px; text-align: right; }
+    .sales-table th { background: var(--badge-bg); color: var(--text); }
+
+    .featured-box { background: var(--gold-bg); border: 2px solid var(--gold-border); border-radius: 14px; padding: 15px; margin-bottom: 16px; }
+    .featured-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; flex-wrap: wrap; }
+    .featured-header h2 { margin: 0; font-size: 1.05rem; color: #fbbf24; }
+    .btn-gold { background: var(--gold); color: #fff; border: none; padding: 8px 12px; border-radius: 8px; font-weight: bold; font-size: 0.84rem; cursor: pointer; white-space: nowrap; }
+
+    .controls { background: var(--card); padding: 14px; border-radius: 14px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); margin-bottom: 16px; }
+    .controls input, .controls select { width: 100%; padding: 10px 12px; border: 1px solid var(--border); background: var(--input-bg); color: var(--text); border-radius: 8px; font-size: 0.95rem; margin-bottom: 10px; }
+    .cats { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; }
+    .cat-btn { background: var(--badge-bg); color: var(--badge-text); border: 1px solid var(--border); padding: 6px 14px; border-radius: 20px; font-size: 0.86rem; white-space: nowrap; cursor: pointer; }
+    .cat-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); font-weight: bold; }
+
+    .section-title { display: flex; justify-content: space-between; align-items: center; margin: 14px 0; }
+    .section-title h3 { margin: 0; font-size: 1.08rem; }
+    .btn-add { background: #0f6b46; color: #fff; border: none; padding: 9px 15px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 6px; }
+    .btn-refresh { background: var(--primary); color: #fff; border: 1px solid var(--border); padding: 7px 13px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 5px; }
+
+    .card { background: var(--card); border-radius: 14px; padding: 15px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); border-right: 4px solid #334155; word-wrap: break-word; display: flex; flex-direction: column; justify-content: space-between; }
+    .card.is-featured { border-right-color: var(--gold); }
+    .card-title { font-weight: bold; font-size: 1.06rem; margin: 0 0 8px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .verified-tag { background: #dcfce7; color: #15803d; font-size: 0.74rem; padding: 3px 8px; border-radius: 12px; font-weight: bold; white-space: nowrap; flex-shrink: 0; }
+    .countdown-tag { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; font-size: 0.74rem; padding: 3px 8px; border-radius: 12px; font-weight: bold; white-space: nowrap; }
+    .badges { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+    .badge { background: var(--badge-bg); color: var(--badge-text); padding: 4px 9px; border-radius: 6px; font-size: 0.79rem; }
+    .badge-area { background: #dcfce7; color: #166534; font-weight: 600; }
+    .badge-time { background: #e0f2fe; color: #0369a1; font-weight: 600; }
+    .card-details { margin: 0 0 12px; font-size: 0.93rem; line-height: 1.55; color: var(--text); opacity: 0.92; white-space: pre-line; flex: 1; }
+
+    .card-footer-actions { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 8px; padding-top: 10px; border-top: 1px solid var(--border); flex-wrap: wrap; }
+    .card-secondary-actions { display: flex; align-items: center; gap: 6px; }
+    .btn-wa { display: inline-flex; align-items: center; justify-content: center; gap: 5px; background: #16a34a; color: #fff; text-decoration: none; padding: 7px 12px; border-radius: 8px; font-weight: bold; font-size: 0.81rem; white-space: nowrap; }
+    .btn-share { background: #172554; color: #93c5fd; border: 1px solid #1e40af; padding: 6px 10px; border-radius: 8px; font-size: 0.78rem; font-weight: bold; cursor: pointer; white-space: nowrap; }
+    .btn-report { background: transparent; color: var(--muted); border: 1px solid var(--border); padding: 6px 10px; border-radius: 8px; font-size: 0.78rem; cursor: pointer; white-space: nowrap; }
+    .btn-tg { display: block; text-align: center; background: #229ED9; color: #fff; text-decoration: none; padding: 11px; border-radius: 8px; font-weight: bold; font-size: 0.95rem; }
+
+    .form-card { background: var(--card); border-radius: 14px; padding: 20px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); margin-bottom: 16px; max-width: 680px; margin-left: auto; margin-right: auto; }
+    .form-card h2 { margin: 0 0 8px; font-size: 1.18rem; color: #34d399; }
+    .form-card p.sub { margin: 0 0 14px; font-size: 0.86rem; color: var(--muted); line-height: 1.55; }
+    label { display: block; font-size: 0.86rem; font-weight: bold; margin-bottom: 5px; color: var(--text); }
+    input, select, textarea { width: 100%; padding: 10px 12px; margin-bottom: 12px; border: 1px solid var(--border); background: var(--input-bg); color: var(--text); border-radius: 8px; font-size: 0.95rem; }
+    .hint-text { font-size: 0.79rem; color: var(--muted); margin-top: -8px; margin-bottom: 12px; }
+
+    .otp-verify-card { background: #292112; border: 2px solid #d97706; border-radius: 14px; padding: 18px; margin-bottom: 16px; color: #fde68a; max-width: 680px; margin-left: auto; margin-right: auto; }
+    .bot-status-box { background: rgba(15, 23, 42, 0.75); border: 1px solid #38bdf8; border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; font-size: 0.84rem; color: #e0f2fe; }
+
+    .pay-methods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .pay-method-btn { background: var(--input-bg); border: 2px solid var(--border); border-radius: 10px; padding: 10px 6px; text-align: center; font-size: 0.82rem; font-weight: bold; cursor: pointer; color: var(--text); }
+    .pay-method-btn.active { background: #172554; border-color: #3b82f6; color: #dbeafe; }
+
+    .jpay-box { background: #172554; border: 2px solid #3b82f6; border-radius: 12px; padding: 14px; margin-bottom: 14px; color: #dbeafe; }
+    .jpay-num { display: flex; justify-content: space-between; align-items: center; background: #0f172a; padding: 10px 12px; border-radius: 8px; border: 1px solid #1e40af; margin: 8px 0; }
+    .jpay-num strong { font-size: 1.1rem; color: #93c5fd; letter-spacing: 0.5px; }
+    .btn-copy { background: #2563eb; color: #fff; border: none; padding: 6px 12px; border-radius: 6px; font-size: 0.82rem; font-weight: bold; cursor: pointer; }
+    .price-summary { background: #451a03; color: #fde68a; padding: 10px; border-radius: 8px; font-weight: bold; text-align: center; margin-bottom: 12px; font-size: 1rem; }
+
+    .admin-actions { display: flex; gap: 6px; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); flex-wrap: wrap; }
+    .btn-sm { flex: 1; padding: 8px 6px; border: none; border-radius: 6px; font-size: 0.8rem; font-weight: bold; cursor: pointer; min-width: 72px; }
+    .btn-feat-toggle { background: #fef3c7; color: #b45309; }
+    .btn-edit { background: #dbeafe; color: #1e40af; }
+    .btn-del { background: #fee2e2; color: #b91c1c; }
+
+    .site-footer { text-align: center; padding: 16px 12px; font-size: 0.82rem; color: var(--muted); border-top: 1px solid var(--border); margin-top: 24px; }
+    .floating-support-btn { position: fixed; bottom: 18px; right: 18px; width: 50px; height: 50px; border-radius: 50%; background: #16a34a; color: #fff; display: flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 0 4px 14px rgba(22, 163, 74, 0.45); z-index: 40; border: 2px solid #fff; }
+    .empty { text-align: center; color: var(--muted); padding: 20px; font-size: 0.92rem; grid-column: 1 / -1; }
+
+    .ios-modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.65); z-index: 99999; align-items: center; justify-content: center; padding: 16px; }
+    .ios-modal-box { background: var(--card); color: var(--text); width: 100%; max-width: 360px; border-radius: 18px; padding: 22px 20px; text-align: center; border: 1px solid var(--border); direction: rtl; }
+    .ios-modal-box h3 { margin: 0 0 8px; font-size: 1.15rem; color: var(--gold); }
+    .ios-modal-box p { margin: 0 0 14px; font-size: 0.88rem; line-height: 1.6; color: var(--muted); }
+    .ios-modal-close { background: linear-gradient(135deg, #f59e0b, #d97706); color: #ffffff; border: none; border-radius: 12px; padding: 11px 20px; font-size: 0.95rem; font-weight: bold; cursor: pointer; width: 100%; }
+  </style>
+</head>
+<body>
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('gaza_dark_mode') === '0') document.body.classList.add('light-mode');
+      } catch (e) {}
+    })();
+  </script>
+
+<div class="welcome-screen" id="welcomeScreen">
+  <div class="welcome-card">
+    <h1 id="welcomeTitleDisplay">أهلاً بك في دليل خدمات غزة</h1>
+    <p id="welcomeTextDisplay">منصتك الشاملة للوصول السريع إلى نقاط الشحن، الإنترنت، المواد الغذائية، الصيدليات، والخدمات الحية في غزة والوسطى وخانيونس.</p>
+    <div class="gaza-art-box" id="welcomeMediaContainer">
+      <svg viewBox="0 0 400 220" width="100%" height="205" xmlns="http://www.w3.org/2000/svg" style="display:block;">
+        <defs>
+          <linearGradient id="gazaSunset" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1e3a8a"/>
+            <stop offset="40%" stop-color="#b45309"/>
+            <stop offset="75%" stop-color="#f59e0b"/>
+            <stop offset="100%" stop-color="#fde68a"/>
+          </linearGradient>
+          <linearGradient id="gazaSea" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0284c7"/>
+            <stop offset="100%" stop-color="#0f766e"/>
+          </linearGradient>
+        </defs>
+        <rect x="0" y="0" width="400" height="145" fill="url(#gazaSunset)" />
+        <circle cx="200" cy="118" r="34" fill="#fef08a" opacity="0.92" />
+        <rect x="0" y="138" width="400" height="52" fill="url(#gazaSea)" />
+        <path d="M 0 182 Q 200 172 400 185 L 400 220 L 0 220 Z" fill="#064e3b" />
+        <rect x="0" y="192" width="400" height="28" fill="rgba(0,0,0,0.45)" />
+        <text x="200" y="210" text-anchor="middle" fill="#fde68a" font-size="12.5" font-weight="bold">غزة العزّة — بحرها، نخيلها، وأهلها الطيبون</text>
+      </svg>
+    </div>
+    <button type="button" class="btn-next-welcome" onclick="dismissWelcomeScreen()">التالي — دخول الدليل ⬅️</button>
+  </div>
+</div>
+
+<div class="preview-banner" id="previewBanner">👁️ أنت تتصفح البرنامج في وضع المعاينة (للقراءة فقط)</div>
+
+<header>
+  <div class="header-top">
+    <h1 id="secretAdminTrigger" onclick="handleSecretHeaderTap()">دليل خدمات غزة</h1>
+    <div class="header-tools">
+      <button type="button" class="dark-toggle-btn" id="darkToggleBtn" onclick="toggleDarkMode()">☀️ نهاري</button>
+    </div>
+  </div>
+
+  <div class="status-clock-row">
+    <div class="news-ticker-box">
+      <span class="ticker-badge">📢 تنويه</span>
+      <div class="ticker-marquee">
+        <span id="liveTickerText">أهلاً بكم في دليل خدمات غزة — أضف خدمتك مجاناً ووثّق رقمك فوراً عبر تيليجرام</span>
+      </div>
+    </div>
+    <div class="live-clock">
+      <strong id="clockTime">--:--:--</strong>
+      <span id="clockDate">جاري ضبط الوقت...</span>
+    </div>
+  </div>
+
+  <div class="nav-tabs">
+    <button class="nav-tab active" id="tab-home" onclick="switchPage('home')">🏠 الدليل</button>
+    <button class="nav-tab" id="tab-add" onclick="switchPage('add')">➕ أضف إعلان</button>
+    <button class="nav-tab" id="tab-myads" onclick="switchPage('myads')">👤 إعلاناتي</button>
+    <button class="nav-tab" id="tab-vip" onclick="switchPage('vip')">💳 مكان التحويل</button>
+    <button class="nav-tab admin-secret-tab" id="tab-admin-desk" style="display:none;" onclick="switchPage('admin-desk')">👑 إدارة ومبيعات</button>
+  </div>
+</header>
+
+<div class="container" id="mainContainer">
+  <div class="page-view active" id="page-home">
+    <div class="app-install-banner" id="appInstallBanner">
+      <div class="app-banner-info">
+        <div class="app-banner-icon">📲</div>
+        <div class="app-banner-text">
+          <strong>تطبيق دليل خدمات غزة</strong>
+          <span>تصفح أسرع كالتطبيقات الرسمية على هاتفك</span>
+        </div>
+      </div>
+      <div class="app-banner-actions">
+        <button type="button" class="btn-install-pro" id="installAppBtn" onclick="installPWA()">تثبيت</button>
+        <button type="button" class="btn-dismiss-banner" onclick="dismissAppBanner()" title="إخفاء">×</button>
+      </div>
+    </div>
+
+    <div class="share-reward-banner" id="shareRewardBanner">
+      <div class="share-reward-top">
+        <div class="share-reward-info" id="shareRewardText">
+          🎁 ادعُ أصدقاءك عبر رابطك الخاص — <strong>كل 10 زوار حقيقيين = يوم تمييز مجاني</strong> في الشريط الذهبي!
+        </div>
+        <div id="shareRewardAction"><span class="share-progress-pill" id="shareCountBadge">0 / 10</span></div>
+      </div>
+      <div class="share-reward-controls">
+        <button type="button" class="btn-ref-action" onclick="setupOrCopyMyReferralLink()">🔗 انسخ رابط الإحالة الخاص بي</button>
+        <button type="button" class="btn-ref-action" onclick="refreshMyReferralCount()">🔄 تحديث رصيدي</button>
+      </div>
+    </div>
+
+    <div class="featured-box">
+      <div class="featured-header">
+        <h2>⭐ إعلانات مميزة (الشريط الذهبي)</h2>
+        <button class="btn-gold" onclick="switchPage('vip')">★ ميّز إعلانك (1₪/يوم)</button>
+      </div>
+      <div id="featured-list" class="listings-grid"><div class="empty">جاري التحميل...</div></div>
+    </div>
+
+    <div class="controls">
+      <div class="controls-row">
+        <input type="text" id="searchInput" placeholder="🔍 ابحث: شحن كهرباء، إنترنت، طحين، صيدلية..." oninput="renderListings()" />
+        <select id="areaFilter" onchange="renderListings()">
+          <option value="">جميع المناطق</option>
+          <option value="مدينة غزة">مدينة غزة</option>
+          <option value="الوسطى (دير البلح / النصيرات)">الوسطى (دير البلح / النصيرات)</option>
+          <option value="خانيونس">خانيونس</option>
+        </select>
+      </div>
+      <div class="cats" id="catFilters"></div>
+    </div>
+
+    <div class="section-title">
+      <h3 id="listCount">أحدث الإعلانات</h3>
+      <button type="button" class="btn-refresh" id="refreshBtn" onclick="manualRefreshPage()">🔄 تحديث الصفحة</button>
+    </div>
+    <div id="regular-list" class="listings-grid"><div class="empty">جاري تحميل الإعلانات...</div></div>
+  </div>
+
+  <div class="page-view" id="page-add">
+    <div class="form-card" id="addStep1Form">
+      <h2>➕ نشر خدمة أو إعلان مجاني موثق</h2>
+      <p class="sub">لضمان الأمان وعدم انتحال أرقام الآخرين، يُوثّق رقمك عبر بوت تيليجرام (تحديث آلي للحالة أو إدخال رمز التفعيل).</p>
+      <label>عنوان الخدمة أو الإعلان *</label>
+      <input type="text" id="fTitle" placeholder="مثال: نقطة شحن الأمل - شحن جوالات وبطاريات" />
+      <label>التصنيف (الخانة) *</label>
+      <select id="fCat"></select>
+      <label>المنطقة *</label>
+      <select id="fArea">
+        <option value="مدينة غزة">مدينة غزة</option>
+        <option value="الوسطى (دير البلح / النصيرات)">الوسطى (دير البلح / النصيرات)</option>
+        <option value="خانيونس">خانيونس</option>
+      </select>
+      <label>⏰ أوقات العمل *</label>
+      <select id="fWorkHoursSelect" onchange="toggleCustomHours('f')">
+        <option value="متاح 24 ساعة">متاح 24 ساعة</option>
+        <option value="يومياً من 8:00 صباحاً حتى 10:00 مساءً" selected>يومياً من 8:00 صباحاً حتى 10:00 مساءً</option>
+        <option value="فترة صباحية (8:00 ص - 3:00 م)">فترة صباحية (8:00 ص - 3:00 م)</option>
+        <option value="فترة مسائية (3:00 م - 11:00 م)">فترة مسائية (3:00 م - 11:00 م)</option>
+        <option value="custom">تحديد وقت مخصص...</option>
+      </select>
+      <input type="text" id="fWorkHoursCustom" style="display:none;" placeholder="اكتب أوقات تواجدك" />
+      <label>التفاصيل والعنوان الدقيق والأسعار *</label>
+      <textarea id="fDetails" rows="3" placeholder="اكتب العنوان بالتفصيل، المعالم القريبة، والأسعار..."></textarea>
+      <label>رقم الجوال الشخصي (المسجل في تيليجرام وواتساب) *</label>
+      <input type="tel" id="fWa" dir="ltr" placeholder="0595571070 أو +970595571070" style="text-align:right;" />
+      <button type="button" class="btn-add" style="width:100%; justify-content:center; padding:13px; font-size:1rem;" id="saveBtn" onclick="submitListingForOtp()">✈️ التالي: استلام رمز التفعيل عبر تيليجرام</button>
+    </div>
+
+    <div class="otp-verify-card" id="addStep2Verify" style="display:none;">
+      <h3 style="margin:0 0 8px;">🔐 بانتظار تأكيد الرقم (<span id="pendingPhoneDisplay" dir="ltr"></span>)</h3>
+      <div class="bot-status-box" id="botVerifyStatusBox">
+        🤖 <strong>متابعة البوت:</strong> رقم الطلب <code id="pendingBotCodeDisplay">-</code> — الحالة: <span id="botStatusLabel">بانتظار مشاركة الرقم في البوت</span>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+        <a id="waRequestCodeLink" href="https://t.me/gaza_dalil_verify_bot?start=verify" target="_blank" class="btn-tg" style="flex:1;">✈️ فتح بوت تيليجرام</a>
+        <button type="button" class="btn-ref-action" style="background:#0284c7; border:none;" onclick="checkBotVerificationNow()">🔄 فحص حالة التوثيق</button>
+      </div>
+      <label>أو أدخل رمز التفعيل (6 أرقام) الذي وصلك من البوت:</label>
+      <input type="number" id="verifyOtpInput" placeholder="اكتب الرمز المكون من 6 أرقام هنا..." />
+      <button type="button" class="btn-add" style="width:100%; justify-content:center; padding:12px; font-size:1rem; margin-bottom:8px;" id="confirmOtpBtn" onclick="confirmOtpAndPublish()">✅ تفعيل ونشر الإعلان الآن</button>
       <button type="button" style="width:100%; background:transparent; border:1px solid currentColor; color:inherit; padding:8px; border-radius:8px; cursor:pointer;" onclick="cancelOtpStep()">تعديل البيانات أو رقم الجوال</button>
     </div>
   </div>
@@ -765,8 +1168,43 @@
     alert('تم الحفظ.');
   }
 
-  async function reportListing(id, title, phone) { const reason = prompt('سبب البلاغ:'); if (!reason) return; await db.from('reports').insert([{ listing_id: id, listing_title: title, listing_phone: phone, reason }]); alert('تم إرسال البلاغ.'); }
-  async function loadReports() { const { data } = await db.from('reports').select('*').order('created_at', { ascending: false }); allReports = data || []; document.getElementById('adminReportsBox').innerHTML = allReports.length ? `<span class="admin-section-title">🚨 البلاغات (${allReports.length})</span>` + allReports.map(r => `<div class="pending-item">${escapeHTML(r.listing_title)}: ${escapeHTML(r.reason)}</div>`).join('') : 'لا توجد بلاغات.'; }
+  async function reportListing(id, title, phone) {
+    const reason = prompt('سبب البلاغ:');
+    if (!reason || !reason.trim()) return;
+    const { error } = await db.from('reports').insert([{
+      listing_id: id,
+      listing_title: title,
+      listing_phone: phone,
+      reason: reason.trim()
+    }]);
+    if (error) {
+      console.error('Report insert error:', error);
+      return alert('تعذر إرسال البلاغ: ' + error.message);
+    }
+    alert('تم إرسال البلاغ.');
+    if (isAdminAuthenticated) await loadReports();
+  }
+
+  async function loadReports() {
+    const box = document.getElementById('adminReportsBox');
+    const { data, error } = await db
+      .from('reports')
+      .select('*')
+      .order('created_at', { ascending: false });
+
+    if (error) {
+      console.error('Reports load error:', error);
+      if (box) box.innerHTML = `<span class="warn-pill">⚠️ تعذر جلب البلاغات: ${escapeHTML(error.message)}</span>`;
+      return;
+    }
+
+    allReports = data || [];
+    if (!box) return;
+    box.innerHTML = allReports.length
+      ? `<span class="admin-section-title">🚨 البلاغات (${allReports.length})</span>` +
+        allReports.map(r => `<div class="pending-item"><strong>${escapeHTML(r.listing_title || '-')}</strong>: ${escapeHTML(r.reason || '')}</div>`).join('')
+      : 'لا توجد بلاغات.';
+  }
 
   async function renderSalesLedger() {
     if (!isAdminAuthenticated) return;
