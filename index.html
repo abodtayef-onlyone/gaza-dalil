@@ -467,7 +467,8 @@
       <input type="text" id="vipRef" placeholder="مثال: 84920" onblur="checkRefDuplicateUI()" />
       <div id="vipRefCheckMsg" class="hint-text"></div>
       <label>صورة إشعار الدفع (للمراجعة السريعة)</label>
-      <input type="file" id="vipReceiptFile" accept="image/*" />
+      <input type="file" id="vipReceiptFile" accept="image/*" onchange="previewVipReceipt(event)" />
+      <img id="vipReceiptPreview" class="receipt-preview-img" style="display:none;" alt="معاينة إشعار الدفع" />
       <button type="button" class="btn-gold" style="width:100%; padding:13px; font-size:1rem;" id="vipSubmitBtn" onclick="submitVipPayment()">✅ تأكيد التحويل وإرسال الإعلان للتثبيت</button>
     </div>
   </div>
@@ -491,7 +492,8 @@
         <input type="text" id="adminWelcomeTitleInput" class="admin-field" />
         <textarea id="adminWelcomeTextInput" rows="2" class="admin-field"></textarea>
         <input type="file" id="adminWelcomeFileInput" accept="image/*" class="admin-field" style="padding:6px;" onchange="handleWelcomeImageUpload(event)" />
-        <input type="text" id="adminWelcomeImgUrlInput" class="admin-field" dir="ltr" placeholder="أو رابط صورة مباشر" />
+        <img id="adminWelcomePreview" class="receipt-preview-img" style="display:none; margin-bottom:8px;" alt="معاينة صورة الترحيب" />
+        <input type="text" id="adminWelcomeImgUrlInput" class="admin-field" dir="ltr" placeholder="أو رابط صورة مباشر" oninput="previewWelcomeUrl(this.value)" />
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button type="button" class="admin-btn-save" id="saveSiteContentBtn" onclick="saveSiteContent()">💾 حفظ</button>
           <button type="button" class="admin-btn-reset" onclick="resetWelcomeImage()">🔄 استعادة الافتراضي</button>
@@ -734,6 +736,25 @@
     document.getElementById('vipPriceDisplay').textContent = `المبلغ المطلوب تحويله: ${days} شيكل (لمدة ${days} ${days === 1 ? 'يوم' : 'أيام'})`;
   }
 
+  function previewVipReceipt(event) {
+    const file = event.target.files && event.target.files[0];
+    const img = document.getElementById('vipReceiptPreview');
+    if (!img) return;
+    if (!file) { img.src = ''; img.style.display = 'none'; return; }
+    const reader = new FileReader();
+    reader.onload = ev => { img.src = ev.target.result; img.style.display = 'block'; };
+    reader.readAsDataURL(file);
+  }
+
+  function previewWelcomeUrl(url) {
+    const img = document.getElementById('adminWelcomePreview');
+    if (!img) return;
+    const clean = (url || '').trim();
+    if (!clean) { img.src = ''; img.style.display = 'none'; return; }
+    img.src = clean;
+    img.style.display = 'block';
+  }
+
   async function checkRefDuplicateUI() {
     const ref = document.getElementById('vipRef').value.trim();
     const msgEl = document.getElementById('vipRefCheckMsg');
@@ -785,7 +806,11 @@
     }]);
     btn.disabled = false; btn.textContent = '✅ تأكيد التحويل وإرسال الإعلان للتثبيت';
     if (error) return alert('حدث خطأ: ' + error.message);
-    isFreeRewardClaim = false; document.getElementById('vipReceiptFile').value = ''; document.getElementById('vipRefCheckMsg').textContent = '';
+    isFreeRewardClaim = false;
+    document.getElementById('vipReceiptFile').value = '';
+    const vipPreview = document.getElementById('vipReceiptPreview');
+    if (vipPreview) { vipPreview.src = ''; vipPreview.style.display = 'none'; }
+    document.getElementById('vipRefCheckMsg').textContent = '';
     alert('✅ تم إرسال طلب التثبيت والإشعار للمراجعة السريعة!');
     await loadListings(); switchPage('home');
   }
@@ -1086,7 +1111,11 @@
       document.getElementById('welcomeTitleDisplay').textContent = data.welcome_title || DEFAULT_WELCOME_TITLE;
       document.getElementById('welcomeTextDisplay').textContent = data.welcome_text || DEFAULT_WELCOME_TEXT;
       document.getElementById('liveTickerText').textContent = data.ticker_text || DEFAULT_TICKER_TEXT;
-      if (data.welcome_image) document.getElementById('welcomeMediaContainer').innerHTML = `<img src="${escapeHTML(data.welcome_image)}" alt="شاشة الترحيب" />`;
+      if (data.welcome_image) {
+        document.getElementById('welcomeMediaContainer').innerHTML = `<img src="${escapeHTML(data.welcome_image)}" alt="شاشة الترحيب" />`;
+        document.getElementById('adminWelcomeImgUrlInput').value = data.welcome_image;
+        previewWelcomeUrl(data.welcome_image);
+      }
     }
     if (adminPin) {
       const { data: ok } = await db.rpc('verify_admin_pin', { p_pin: adminPin });
@@ -1096,8 +1125,21 @@
 
   async function saveThemeColor(c) { if (blockIfPreview()) return; document.documentElement.style.setProperty('--primary', c); await db.rpc('admin_change_theme', { pin: adminPin, new_color: c }); }
   async function changeAdminPassword() { if (blockIfPreview()) return; const np = document.getElementById('newAdminPinInput').value.trim(); if (np.length < 6) return; await db.rpc('admin_change_pin', { old_pin: adminPin, new_pin: np }); adminPin = np; localStorage.setItem('gaza_admin_pin', np); alert('تم التغيير.'); }
-  function handleWelcomeImageUpload(e) { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = ev => { document.getElementById('adminWelcomeImgUrlInput').value = ev.target.result; document.getElementById('welcomeMediaContainer').innerHTML = `<img src="${ev.target.result}" />`; }; r.readAsDataURL(f); }
-  function resetWelcomeImage() { document.getElementById('adminWelcomeImgUrlInput').value = ''; document.getElementById('welcomeMediaContainer').innerHTML = DEFAULT_SVG_ART; }
+  function handleWelcomeImageUpload(e) {
+    const f = e.target.files[0]; if (!f) return;
+    const r = new FileReader();
+    r.onload = ev => {
+      document.getElementById('adminWelcomeImgUrlInput').value = ev.target.result;
+      document.getElementById('welcomeMediaContainer').innerHTML = `<img src="${ev.target.result}" />`;
+      previewWelcomeUrl(ev.target.result);
+    };
+    r.readAsDataURL(f);
+  }
+  function resetWelcomeImage() {
+    document.getElementById('adminWelcomeImgUrlInput').value = '';
+    document.getElementById('welcomeMediaContainer').innerHTML = DEFAULT_SVG_ART;
+    previewWelcomeUrl('');
+  }
   async function saveSiteContent() {
     if (blockIfPreview()) return;
     await db.rpc('admin_update_site_content', {
