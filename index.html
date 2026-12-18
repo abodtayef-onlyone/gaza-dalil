@@ -1037,7 +1037,15 @@
     if (pendingOtpBox) {
       pendingOtpBox.innerHTML = pendingOtpItems.length
         ? `<span class="admin-section-title" style="color:#38bdf8;">🔐 إعلانات بانتظار توثيق البوت/الرمز (${pendingOtpItems.length}):</span>` +
-          pendingOtpItems.map(item => `<div class="pending-item"><strong>${escapeHTML(item.title)}</strong> — جوال: <span dir="ltr">${escapeHTML(item.whatsapp)}</span> | كود البوت: <code>${escapeHTML(item.bot_request_code || '-')}</code></div>`).join('')
+          pendingOtpItems.map(item => `
+            <div class="pending-item" style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+              <div>
+                <strong>${escapeHTML(item.title)}</strong> — جوال: <span dir="ltr">${escapeHTML(item.whatsapp)}</span>
+                | كود البوت: <code>${escapeHTML(item.bot_request_code || '-')}</code>
+              </div>
+              <button type="button" class="btn-sm btn-del" style="flex:0 0 auto;" onclick="deleteListing('${item.id}')">🗑️ حذف</button>
+            </div>
+          `).join('')
         : '<span style="font-size:0.82rem; color:#9ca3af;">لا توجد إعلانات بانتظار التوثيق.</span>';
     }
     const pendingBox = document.getElementById('pendingPaymentsBox');
@@ -1202,8 +1210,21 @@
     if (!box) return;
     box.innerHTML = allReports.length
       ? `<span class="admin-section-title">🚨 البلاغات (${allReports.length})</span>` +
-        allReports.map(r => `<div class="pending-item"><strong>${escapeHTML(r.listing_title || '-')}</strong>: ${escapeHTML(r.reason || '')}</div>`).join('')
+        allReports.map(r => `
+          <div class="pending-item" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <div><strong>${escapeHTML(r.listing_title || '-')}</strong>: ${escapeHTML(r.reason || '')}</div>
+            <button type="button" class="btn-sm btn-del" style="flex:0 0 auto;" onclick="deleteReport('${r.id}')">🗑️ حذف</button>
+          </div>
+        `).join('')
       : 'لا توجد بلاغات.';
+  }
+
+  async function deleteReport(id) {
+    if (blockIfPreview()) return;
+    if (!confirm('حذف هذا البلاغ؟')) return;
+    const { error } = await db.from('reports').delete().eq('id', id);
+    if (error) return alert('تعذر حذف البلاغ: ' + error.message);
+    await loadReports();
   }
 
   async function renderSalesLedger() {
