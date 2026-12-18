@@ -561,7 +561,7 @@
 
     <div class="form-card">
       <h2>⚡ نشر إعلان مباشر بدون بوت تيليجرام (للمدير)</h2>
-      <p class="sub">انشر إعلاناً موثقاً فوراً وحدد مدة بقائه في الشريط الذهبي (بعدها يختفي التمييز تلقائياً عبر العدّاد).</p>
+      <p class="sub">انشر إعلاناً موثقاً فوراً وحدد مدة بقائه في الشريط الذهبي (بعدها يختفي التمييز تلقائياً عبر العدّاد، أو اختر تثبيتاً دائماً).</p>
       <label>عنوان الخدمة أو الإعلان *</label>
       <input type="text" id="admDirectTitle" placeholder="مثال: نقطة شحن النور" />
       <label>التصنيف والمنطقة *</label>
@@ -583,6 +583,7 @@
         <option value="7" selected>أسبوع (7 أيام)</option>
         <option value="14">أسبوعان (14 يوم)</option>
         <option value="30">شهر (30 يوم)</option>
+        <option value="permanent">♾️ تثبيت دائم</option>
       </select>
       <label>التفاصيل *</label>
       <textarea id="admDirectDetails" rows="3" placeholder="اكتب التفاصيل الكاملة..."></textarea>
@@ -665,8 +666,6 @@
   let pendingBotCode = '';
   let isFreeRewardClaim = false;
   let verifiedReferralVisits = 0;
-  let adminReportsLoaded = false;
-  let adminSalesLoaded = false;
 
   function toEnglishDigits(str) { return String(str || '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)); }
   function escapeHTML(str) { return String(str || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])); }
@@ -690,7 +689,7 @@
   }
 
   function formatRemainingTime(untilIso) {
-    if (!untilIso) return 'مثبت';
+    if (!untilIso) return 'مثبت دائم';
     const diffMs = new Date(untilIso).getTime() - Date.now();
     if (diffMs <= 0) return 'منتهي';
     const totalMins = Math.floor(diffMs / 60000);
@@ -936,13 +935,15 @@
     const category = document.getElementById('admDirectCat').value;
     const area = document.getElementById('admDirectArea').value;
     const workHours = document.getElementById('admDirectHours').value.trim() || 'متاح 24 ساعة';
-    const durationDays = parseInt(document.getElementById('admDirectDurationDays').value || '0', 10);
+    const rawDuration = document.getElementById('admDirectDurationDays').value;
+    const isPermanent = rawDuration === 'permanent';
+    const durationDays = isPermanent ? 0 : parseInt(rawDuration || '0', 10);
     const details = document.getElementById('admDirectDetails').value.trim();
     const normalizedPhone = validateAndNormalizePhone(document.getElementById('admDirectPhone').value);
     if (!title || !details || !normalizedPhone) return alert('يرجى تعبئة العنوان والتفاصيل ورقم الجوال.');
 
-    const isFeatured = durationDays > 0;
-    const featuredUntil = isFeatured ? new Date(Date.now() + durationDays * 86400000).toISOString() : null;
+    const isFeatured = isPermanent || durationDays > 0;
+    const featuredUntil = isPermanent ? null : (durationDays > 0 ? new Date(Date.now() + durationDays * 86400000).toISOString() : null);
     const autoPin = String(Math.floor(100000 + Math.random() * 900000));
 
     const { error } = await db.from('listings').insert([{
@@ -982,9 +983,66 @@
     if (isListingFeaturedNow(item)) {
       await db.rpc('admin_set_featured_duration', { row_id: id, pin: adminPin, p_days: 0 });
     } else {
-      const days = Math.max(1, parseInt(toEnglishDigits(prompt('مدة التثبيت بالأيام:', '7') || '7'), 10));
-      await db.rpc('admin_set_featured_duration', { row_id: id, pin: adminPin, p_days: days });
+      const choice = prompt('مدة التثبيت بالأيام (أو اكتب "دائم" للتثبيت الدائم):', '7');
+      if (choice === null) return;
+      const cleanChoice = choice.trim().toLowerCase();
+      if (cleanChoice === 'دائم' || cleanChoice === 'permanent' || cleanChoice === '∞') {
+        const { error } = await db.rpc('admin_set_featured_duration', { row_id: id, pin: adminPin, p_days: 99999 });
+        if (!error) {
+          await db.from('listings').update({ featured_until: null, is_featured: true }).eq('id', id);
+        }
+      } else {
+        const days = Math.max(1, parseInt(toEnglishDigits(choice) || '7', 10));
+        await db.rpc('admin_set_featured_duration', { row_id: id, pin: adminPin, p_days: days });
+      }
     }
+    await loadListings();
+  }
+
+  function toggleAdminEditBox(id) {
+    if (blockIfPreview()) return;
+    const box = document.getElementById('admin-edit-' + id);
+    if (!box) return;
+    if (box.style.display === 'block') { box.style.display = 'none'; return; }
+    if (!box.dataset.ready) {
+      const item = allListings.find(x => String(x.id) === String(id));
+      if (!item) return;
+      const catOptions = allCategories.map(c => `<option value="${escapeHTML(c.name)}" ${c.name === item.category ? 'selected' : ''}>${escapeHTML(c.name)}</option>`).join('');
+      const areaOptions = ALLOWED_AREAS.map(a => `<option value="${a}" ${a === item.area ? 'selected' : ''}>${a}</option>`).join('');
+      box.innerHTML = `
+        <label>عنوان الإعلان</label>
+        <input type="text" id="adm-title-${item.id}" value="${escapeHTML(item.title)}" />
+        <label>التصنيف</label>
+        <select id="adm-cat-${item.id}">${catOptions}</select>
+        <label>المنطقة</label>
+        <select id="adm-area-${item.id}">${areaOptions}</select>
+        <label>أوقات العمل</label>
+        <input type="text" id="adm-hours-${item.id}" value="${escapeHTML(item.work_hours || '')}" />
+        <label>التفاصيل</label>
+        <textarea id="adm-details-${item.id}" rows="3">${escapeHTML(item.details)}</textarea>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="btn-sm" style="background:#10b981; color:#fff;" onclick="saveAdminEdit('${item.id}')">💾 حفظ التعديل</button>
+          <button type="button" class="btn-sm" style="background:#4b5563; color:#fff;" onclick="toggleAdminEditBox('${item.id}')">إلغاء</button>
+        </div>
+      `;
+      box.dataset.ready = '1';
+    }
+    box.style.display = 'block';
+  }
+
+  async function saveAdminEdit(id) {
+    if (blockIfPreview()) return;
+    const title = document.getElementById('adm-title-' + id).value.trim();
+    const category = document.getElementById('adm-cat-' + id).value;
+    const area = document.getElementById('adm-area-' + id).value;
+    const workHours = document.getElementById('adm-hours-' + id).value.trim() || 'غير محدد';
+    const details = document.getElementById('adm-details-' + id).value.trim();
+    if (!title || !details) return alert('لا يمكن ترك العنوان أو التفاصيل فارغة.');
+    const { data, error } = await db.rpc('admin_update_listing', {
+      row_id: id, pin: adminPin, p_title: title, p_category: category, p_area: area, p_details: details, p_work_hours: workHours
+    });
+    if (error || !data) return alert('تعذر حفظ التعديلات.');
+    alert('✅ تم تعديل الإعلان بنجاح!');
     await loadListings();
   }
 
@@ -993,7 +1051,7 @@
     const msg = encodeURIComponent(`مرحباً، رأيت إعلانك "${item.title}" في دليل خدمات غزة`);
     const hoursBadge = (item.work_hours && item.work_hours !== 'غير محدد') ? `<span class="badge badge-time">⏰ ${escapeHTML(item.work_hours)}</span>` : '';
     const isFeatNow = isListingFeaturedNow(item);
-    const countdownBadge = (isFeatNow && item.featured_until) ? `<span class="countdown-tag">⏳ ${escapeHTML(formatRemainingTime(item.featured_until))}</span>` : '';
+    const countdownBadge = isFeatNow ? `<span class="countdown-tag">⏳ ${escapeHTML(formatRemainingTime(item.featured_until))}</span>` : '';
     const showAdminControls = isAdminAuthenticated || isPreviewMode;
     return `
       <div class="card ${isFeatNow ? 'is-featured' : ''}">
@@ -1023,8 +1081,10 @@
           ${showAdminControls ? `
             <div class="admin-actions">
               <button type="button" class="btn-sm btn-feat-toggle" onclick="toggleFeatured('${item.id}')">${isFeatNow ? '⬇️ إلغاء التمييز' : '⭐ تمييز بمدة'}</button>
+              <button type="button" class="btn-sm btn-edit" onclick="toggleAdminEditBox('${item.id}')">✏️ تعديل</button>
               <button type="button" class="btn-sm btn-del" onclick="deleteListing('${item.id}')">🗑️ حذف</button>
             </div>
+            <div class="admin-edit-box" id="admin-edit-${item.id}"></div>
           ` : ''}
         </div>
       </div>
