@@ -480,8 +480,11 @@
         <button type="button" class="btn-admin-logout" onclick="logoutAdmin()">🔒 قفل وخروج</button>
       </div>
       <div class="admin-section" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-        <span style="font-size:0.86rem; font-weight:bold; color:#34d399;">💾 النسخ الاحتياطي:</span>
-        <button type="button" class="admin-btn-save" onclick="exportListingsCSV()">📥 تحميل نسخة احتياطية (CSV)</button>
+        <span style="font-size:0.86rem; font-weight:bold; color:#34d399;">💾 النسخ الاحتياطي والتحديث:</span>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn-refresh" id="adminRefreshBtn" onclick="refreshAdminPanel()">🔄 تحديث البيانات</button>
+          <button type="button" class="admin-btn-save" onclick="exportListingsCSV()">📥 تحميل نسخة احتياطية (CSV)</button>
+        </div>
       </div>
       <div class="admin-section" id="adminReportsBox"></div>
       <div class="admin-section" id="pendingOtpBox"></div>
@@ -1080,7 +1083,12 @@
     const activeListings = allListings.filter(i => i.is_active !== false);
     const featured = activeListings.filter(isListingFeaturedNow);
     document.getElementById('featured-list').innerHTML = featured.length ? featured.map(createCardHTML).join('') : '<div class="empty">☆ لا توجد إعلانات مميزة حالياً.</div>';
-    const filtered = activeListings.filter(i => (!q || i.title.toLowerCase().includes(q) || i.details.toLowerCase().includes(q)) && (!area || i.area === area) && (!selectedCat || i.category === selectedCat));
+    const filtered = activeListings.filter(i =>
+      !isListingFeaturedNow(i) &&
+      (!q || i.title.toLowerCase().includes(q) || i.details.toLowerCase().includes(q)) &&
+      (!area || i.area === area) &&
+      (!selectedCat || i.category === selectedCat)
+    );
     document.getElementById('listCount').textContent = `أحدث الإعلانات (${filtered.length})`;
     document.getElementById('regular-list').innerHTML = filtered.length ? filtered.map(createCardHTML).join('') : '<div class="empty">لا توجد إعلانات مطابقة.</div>';
   }
@@ -1331,7 +1339,41 @@
     if (navigator.share) { try { await navigator.share({ title: item.title, text: txt }); return; } catch (e) {} }
     await navigator.clipboard.writeText(txt); alert('تم النسخ.');
   }
-  async function manualRefreshPage() { await Promise.all([loadAppSettings(), loadCategories(), loadListings(), refreshMyReferralCount(true)]); }
+  async function manualRefreshPage() {
+    const btn = document.getElementById('refreshBtn');
+    if (btn) { btn.disabled = true; btn.textContent = '⏳ جاري التحديث...'; }
+    try {
+      await Promise.all([loadAppSettings(), loadCategories(), loadListings(), refreshMyReferralCount(true)]);
+      if (btn) btn.textContent = '✅ تم التحديث';
+    } catch (e) {
+      console.error('Refresh error:', e);
+      if (btn) btn.textContent = '⚠️ فشل التحديث';
+      alert('تعذر تحديث البيانات، حاول مرة أخرى.');
+    } finally {
+      setTimeout(() => {
+        if (btn) { btn.disabled = false; btn.textContent = '🔄 تحديث الصفحة'; }
+      }, 1500);
+    }
+  }
+
+  async function refreshAdminPanel() {
+    const btn = document.getElementById('adminRefreshBtn');
+    if (btn) { btn.disabled = true; btn.textContent = '⏳ جاري التحديث...'; }
+    try {
+      const tasks = [loadCategories(), loadListings(), loadReports()];
+      if (isAdminAuthenticated) tasks.push(renderSalesLedger());
+      await Promise.all(tasks);
+      if (btn) btn.textContent = '✅ تم التحديث';
+    } catch (e) {
+      console.error('Admin refresh error:', e);
+      if (btn) btn.textContent = '⚠️ فشل التحديث';
+      alert('تعذر تحديث بيانات الإدارة.');
+    } finally {
+      setTimeout(() => {
+        if (btn) { btn.disabled = false; btn.textContent = '🔄 تحديث البيانات'; }
+      }, 1500);
+    }
+  }
 
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
   let deferredPrompt;
