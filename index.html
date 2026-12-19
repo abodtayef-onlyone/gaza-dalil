@@ -2,172 +2,1435 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>استراحة قصيرة | دليل خدمات غزة</title>
-  <meta name="theme-color" content="#0f2438" />
-  <link rel="icon" type="image/png" href="icon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>دليل خدمات غزة | المنصة الرسمية للخدمات الموثقة</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0b1120" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon.png" />
+  <link rel="apple-touch-icon" href="icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
-      --bg: #f2ece1;
-      --card: #faf6ef;
-      --navy: #0f2438;
-      --gold: #b8862d;
-      --gold-soft: rgba(184, 134, 45, 0.16);
-      --muted: #52606d;
-      --border: rgba(15, 36, 56, 0.14);
+      color-scheme: dark;
+      --primary: #0b1120;
+      --gold: #d97706;
+      --gold-bg: #292112;
+      --gold-border: #b45309;
+      --bg: #0b1120;
+      --card: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #334155;
+      --input-bg: #0f172a;
+      --badge-bg: #334155;
+      --badge-text: #e2e8f0;
     }
+
+    body.light-mode {
+      color-scheme: light;
+      --gold-bg: #fffbeb;
+      --gold-border: #f59e0b;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --input-bg: #ffffff;
+      --badge-bg: #e2e8f0;
+      --badge-text: #1e293b;
+    }
+
+    body.light-mode .pay-method-btn.active { background: #eff6ff; border-color: #2563eb; color: #1d4ed8; }
+    body.light-mode .jpay-num { background: #ffffff; border-color: #bfdbfe; }
+    body.light-mode .jpay-num strong { color: #1d4ed8; }
+    body.light-mode .price-summary { background: #fef3c7; color: #92400e; }
+    body.light-mode .nav-tab.active { color: #0f172a; }
+    body.light-mode .featured-header h2 { color: #d97706; }
+    body.light-mode .btn-share { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+    body.light-mode .form-card h2 { color: var(--primary); }
+    body.light-mode .otp-verify-card { background: #fffbeb; border-color: #f59e0b; color: #78350f; }
+    body.light-mode .jpay-box { background: #eff6ff; border-color: #93c5fd; color: #1e3a8a; }
 
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
 
-    body {
-      margin: 0;
-      min-height: 100dvh;
-      background:
-        radial-gradient(circle at top, rgba(184, 134, 45, 0.14), transparent 55%),
-        var(--bg);
-      color: var(--navy);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      text-align: center;
+    html { margin: 0; padding: 0; width: 100%; overflow-y: auto; scroll-behavior: smooth; background-color: #0b1120; }
+    body { margin: 0; padding: 0 0 28px 0; width: 100%; overflow-x: hidden; background-color: var(--bg); color: var(--text); min-height: 100dvh; transition: background-color 0.25s, color 0.25s; }
+    html::after { content: ""; position: fixed; inset: 0; background-color: var(--bg); z-index: -1; pointer-events: none; }
+
+    .preview-banner { display: none; background: #7c3aed; color: #fff; text-align: center; padding: 7px 12px; font-size: 0.8rem; font-weight: bold; border-bottom: 1px solid rgba(255,255,255,0.25); }
+
+    .welcome-screen { position: fixed; inset: 0; background: linear-gradient(160deg, #0b1120 0%, #050811 100%); color: #fff; z-index: 100; display: none; flex-direction: column; align-items: center; justify-content: center; padding: 20px; text-align: center; overflow-y: auto; }
+    .welcome-card { max-width: 460px; width: 100%; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 20px; padding: 22px 18px; box-shadow: 0 12px 30px rgba(0,0,0,0.3); }
+    .welcome-card h1 { margin: 0 0 6px; font-size: 1.55rem; color: #fde68a; }
+    .welcome-card p { margin: 0 0 14px; font-size: 0.92rem; line-height: 1.6; color: #e5e7eb; white-space: pre-line; }
+    .gaza-art-box { border-radius: 14px; overflow: hidden; border: 2px solid #fde68a; margin: 12px 0 16px; box-shadow: 0 6px 18px rgba(0,0,0,0.25); }
+    .gaza-art-box img { width: 100%; max-height: 220px; object-fit: cover; display: block; }
+    .btn-next-welcome { width: 100%; background: #f59e0b; color: #111827; border: none; padding: 14px; border-radius: 12px; font-size: 1.08rem; font-weight: bold; cursor: pointer; }
+
+    header { background: var(--primary); color: #fff; padding: 18px 14px 0; text-align: center; position: sticky; top: 0; z-index: 30; box-shadow: 0 2px 10px rgba(0,0,0,0.18); width: 100%; }
+    .header-top { display: flex; justify-content: space-between; align-items: center; max-width: 980px; margin: 4px auto 10px; gap: 8px; }
+    header h1 { margin: 0; font-size: 1.18rem; text-align: right; white-space: nowrap; user-select: none; cursor: default; display: flex; align-items: center; gap: 6px; }
+    .header-tools { display: flex; align-items: center; gap: 6px; }
+    .dark-toggle-btn { background: rgba(0, 0, 0, 0.28); color: #fde68a; border: 1px solid rgba(255, 255, 255, 0.25); padding: 6px 12px; border-radius: 10px; font-size: 0.8rem; font-weight: bold; cursor: pointer; white-space: nowrap; }
+
+    .status-clock-row { display: flex; align-items: stretch; gap: 8px; max-width: 980px; margin: 0 auto 12px; }
+    .news-ticker-box { flex: 1; min-width: 0; background: rgba(0, 0, 0, 0.28); border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 10px; padding: 5px 10px; display: flex; align-items: center; gap: 8px; overflow: hidden; }
+    .ticker-badge { background: #dc2626; color: #fff; font-size: 0.72rem; font-weight: bold; padding: 2px 8px; border-radius: 6px; white-space: nowrap; flex-shrink: 0; }
+    .ticker-marquee { flex: 1; overflow: hidden; white-space: nowrap; contain: layout paint; direction: rtl; }
+    .ticker-marquee span { display: inline-block; padding-inline-start: 100%; font-size: 0.82rem; font-weight: 600; color: #fef08a; animation: aljazeeraScroll 22s linear infinite; will-change: transform; }
+    @keyframes aljazeeraScroll { 0% { transform: translateX(0%); } 100% { transform: translateX(100%); } }
+
+    .live-clock { background: rgba(0, 0, 0, 0.28); border: 1px solid rgba(255, 255, 255, 0.22); padding: 5px 10px; border-radius: 10px; font-size: 0.74rem; line-height: 1.25; text-align: left; white-space: nowrap; flex-shrink: 0; display: flex; flex-direction: column; justify-content: center; }
+    .live-clock strong { color: #fde68a; display: block; font-size: 0.82rem; direction: ltr; }
+
+    .nav-tabs { display: flex; gap: 6px; max-width: 980px; margin: 2px auto 0; overflow-x: auto; scrollbar-width: none; }
+    .nav-tabs::-webkit-scrollbar { display: none; }
+    .nav-tab { flex: 1; background: rgba(255,255,255,0.14); color: #fff; border: none; padding: 10px 8px; border-radius: 10px 10px 0 0; font-size: 0.84rem; font-weight: bold; cursor: pointer; white-space: nowrap; transition: background 0.2s; }
+    .nav-tab.active { background: var(--bg); color: #34d399; }
+    .nav-tab.admin-secret-tab { background: rgba(245, 158, 11, 0.28); color: #fde68a; border: 1px solid rgba(251, 191, 36, 0.45); border-bottom: none; }
+    .nav-tab.admin-secret-tab.active { background: var(--bg); color: #d97706; }
+
+    .container { width: 100%; max-width: 980px; margin: 0 auto; padding: 16px; }
+    .page-view { display: none; width: 100%; }
+    .page-view.active { display: block; }
+
+    .app-install-banner { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 10px 14px; margin-bottom: 14px; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08); }
+    .app-banner-info { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .app-banner-icon { width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg, #0f6b46, #064e3b); color: #fde68a; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+    .app-banner-text strong { display: block; font-size: 0.92rem; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .app-banner-text span { display: block; font-size: 0.76rem; color: var(--muted); }
+    .app-banner-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .btn-install-pro { background: linear-gradient(135deg, #0f6b46, #16a34a); color: #fff; border: none; border-radius: 10px; padding: 8px 14px; font-size: 0.82rem; font-weight: bold; cursor: pointer; white-space: nowrap; }
+    .btn-dismiss-banner { background: transparent; color: var(--muted); border: none; font-size: 20px; line-height: 1; cursor: pointer; padding: 4px 6px; }
+
+    .listings-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 768px) {
+      .listings-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+      .controls-row { display: grid; grid-template-columns: 2fr 1fr; gap: 10px; }
+      .controls-row input, .controls-row select { margin-bottom: 10px; }
     }
 
-    .offline-card {
-      width: 100%;
-      max-width: 440px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 26px;
-      padding: 30px 22px 26px;
-      box-shadow: 0 18px 45px rgba(15, 36, 56, 0.1);
-    }
+    .share-reward-banner { background: linear-gradient(135deg, #1e3a8a, #1d4ed8); color: #fff; border-radius: 14px; padding: 13px 16px; margin-bottom: 16px; box-shadow: 0 4px 12px rgba(29, 78, 216, 0.22); }
+    .share-reward-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .share-reward-info { font-size: 0.85rem; line-height: 1.5; }
+    .share-reward-info strong { color: #fde047; }
+    .share-progress-pill { background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.35); padding: 5px 12px; border-radius: 20px; font-weight: bold; font-size: 0.82rem; white-space: nowrap; flex-shrink: 0; }
+    .share-reward-controls { display: flex; gap: 8px; margin-top: 9px; flex-wrap: wrap; }
+    .btn-ref-action { background: rgba(255,255,255,0.18); color: #fff; border: 1px solid rgba(255,255,255,0.35); padding: 6px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: bold; cursor: pointer; }
+    .btn-claim-free { background: #f59e0b; color: #111827; border: none; padding: 7px 14px; border-radius: 8px; font-weight: bold; font-size: 0.84rem; cursor: pointer; white-space: nowrap; }
 
-    .logo-wrap {
-      width: 112px;
-      height: 112px;
-      margin: 0 auto 18px;
-      border-radius: 28px;
-      background: var(--bg);
-      border: 1.5px solid rgba(184, 134, 45, 0.35);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      box-shadow: 0 8px 24px rgba(15, 36, 56, 0.08);
-    }
+    .admin-panel { display: none; background: #1f2937; color: #fff; border-radius: 14px; padding: 16px; margin-bottom: 18px; border: 2px solid #f59e0b; }
+    .admin-panel.visible { display: block; }
+    .admin-panel-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .admin-panel h3 { margin: 0; font-size: 1.08rem; color: #fbbf24; }
+    .btn-admin-logout { background: #dc2626; color: #fff; border: none; padding: 6px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: bold; cursor: pointer; }
+    .admin-section { background: #111827; border-radius: 10px; padding: 12px; margin-bottom: 10px; border: 1px solid #374151; }
+    .admin-section-title { font-size: 0.88rem; font-weight: bold; color: #93c5fd; margin-bottom: 8px; display: block; }
+    .admin-row { display: flex; gap: 8px; align-items: center; }
+    .admin-row input { flex: 1; padding: 8px 10px; border-radius: 8px; border: none; font-size: 0.88rem; margin-bottom: 0; background: #fff; color: #111827; }
+    .admin-row button { background: #f59e0b; color: #111827; border: none; padding: 9px 12px; border-radius: 8px; font-weight: bold; cursor: pointer; white-space: nowrap; font-size: 0.84rem; }
+    .admin-field { width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid #4b5563; font-size: 0.88rem; margin-bottom: 8px; background: #fff; color: #111827; }
+    .admin-btn-save { background: #10b981; color: #fff; border: none; padding: 9px 14px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 0.85rem; }
+    .admin-btn-reset { background: #4b5563; color: #fff; border: none; padding: 9px 12px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 0.82rem; }
+    .color-swatches { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 6px; }
+    .swatch-btn { width: 32px; height: 32px; border-radius: 50%; border: 2px solid #fff; cursor: pointer; }
+    .admin-cat-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .admin-cat-tag { background: #374151; padding: 5px 10px; border-radius: 20px; font-size: 0.82rem; display: flex; align-items: center; gap: 6px; }
+    .admin-cat-tag button { background: #ef4444; color: #fff; border: none; border-radius: 50%; width: 18px; height: 18px; font-size: 0.72rem; cursor: pointer; line-height: 1; }
+    .pending-item { border-bottom: 1px solid #374151; padding: 10px 0; font-size: 0.85rem; }
+    .pending-item:last-child { border-bottom: none; }
+    .receipt-preview-img { max-width: 220px; max-height: 180px; border-radius: 8px; border: 1px solid #4b5563; margin-top: 6px; display: block; }
+    .warn-pill { display: inline-block; background: #7f1d1d; color: #fecaca; border: 1px solid #ef4444; padding: 2px 8px; border-radius: 6px; font-size: 0.76rem; font-weight: bold; margin-top: 4px; }
+    .ok-pill { display: inline-block; background: #064e3b; color: #a7f3d0; border: 1px solid #10b981; padding: 2px 8px; border-radius: 6px; font-size: 0.76rem; font-weight: bold; margin-top: 4px; }
 
-    .logo-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .admin-edit-box { display: none; background: #111827; border: 1px solid #3b82f6; border-radius: 10px; padding: 12px; margin-top: 10px; color: #f3f4f6; }
+    .admin-edit-box label { color: #93c5fd; font-size: 0.8rem; margin-bottom: 4px; }
+    .admin-edit-box input, .admin-edit-box select, .admin-edit-box textarea { background: #1f2937; color: #fff; border: 1px solid #4b5563; padding: 8px; margin-bottom: 8px; font-size: 0.88rem; }
 
-    .tag {
-      display: inline-block;
-      background: var(--gold-soft);
-      color: var(--gold);
-      border: 1px solid rgba(184, 134, 45, 0.35);
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      margin-bottom: 12px;
-    }
+    .profit-summary-box { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
+    .profit-stat-card { background: linear-gradient(135deg, #065f46, #047857); color: #fff; border-radius: 12px; padding: 14px; text-align: center; }
+    .profit-stat-card.gold-stat { background: linear-gradient(135deg, #b45309, #d97706); }
+    .profit-stat-card span { display: block; font-size: 0.8rem; opacity: 0.92; }
+    .profit-stat-card strong { display: block; font-size: 1.4rem; margin-top: 4px; }
+    .sales-table-wrap { overflow-x: auto; margin-top: 12px; }
+    .sales-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    .sales-table th, .sales-table td { border: 1px solid var(--border); padding: 8px 6px; text-align: right; }
+    .sales-table th { background: var(--badge-bg); color: var(--text); }
 
-    h1 {
-      margin: 0 0 10px;
-      font-size: 1.45rem;
-      color: var(--navy);
-      letter-spacing: -0.2px;
-    }
+    .featured-box { background: var(--gold-bg); border: 2px solid var(--gold-border); border-radius: 14px; padding: 15px; margin-bottom: 16px; }
+    .featured-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; flex-wrap: wrap; }
+    .featured-header h2 { margin: 0; font-size: 1.05rem; color: #fbbf24; }
+    .btn-gold { background: var(--gold); color: #fff; border: none; padding: 8px 12px; border-radius: 8px; font-weight: bold; font-size: 0.84rem; cursor: pointer; white-space: nowrap; }
 
-    p {
-      margin: 0 0 22px;
-      font-size: 0.96rem;
-      line-height: 1.75;
-      color: var(--muted);
-    }
+    .controls { background: var(--card); padding: 14px; border-radius: 14px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); margin-bottom: 16px; }
+    .controls input, .controls select { width: 100%; padding: 10px 12px; border: 1px solid var(--border); background: var(--input-bg); color: var(--text); border-radius: 8px; font-size: 0.95rem; margin-bottom: 10px; }
+    .cats { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; }
+    .cat-btn { background: var(--badge-bg); color: var(--badge-text); border: 1px solid var(--border); padding: 6px 14px; border-radius: 20px; font-size: 0.86rem; white-space: nowrap; cursor: pointer; }
+    .cat-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); font-weight: bold; }
 
-    .actions {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+    .section-title { display: flex; justify-content: space-between; align-items: center; margin: 14px 0; }
+    .section-title h3 { margin: 0; font-size: 1.08rem; }
+    .btn-add { background: #0f6b46; color: #fff; border: none; padding: 9px 15px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 6px; }
+    .btn-refresh { background: var(--primary); color: #fff; border: 1px solid var(--border); padding: 7px 13px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 5px; }
 
-    .btn-retry {
-      width: 100%;
-      border: none;
-      border-radius: 14px;
-      padding: 13px 16px;
-      font-size: 0.98rem;
-      font-weight: 700;
-      cursor: pointer;
-      background: linear-gradient(135deg, var(--navy), #1d3f5e);
-      color: #f2ece1;
-      transition: transform 0.15s ease, opacity 0.2s ease;
-    }
+    .card { background: var(--card); border-radius: 14px; padding: 15px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); border-right: 4px solid #334155; word-wrap: break-word; display: flex; flex-direction: column; justify-content: space-between; }
+    .card.is-featured { border-right-color: var(--gold); }
+    .card-title { font-weight: bold; font-size: 1.06rem; margin: 0 0 8px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .verified-tag { background: #dcfce7; color: #15803d; font-size: 0.74rem; padding: 3px 8px; border-radius: 12px; font-weight: bold; white-space: nowrap; flex-shrink: 0; }
+    .countdown-tag { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; font-size: 0.74rem; padding: 3px 8px; border-radius: 12px; font-weight: bold; white-space: nowrap; }
+    .badges { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+    .badge { background: var(--badge-bg); color: var(--badge-text); padding: 4px 9px; border-radius: 6px; font-size: 0.79rem; }
+    .badge-area { background: #dcfce7; color: #166534; font-weight: 600; }
+    .badge-time { background: #e0f2fe; color: #0369a1; font-weight: 600; }
+    .card-details { margin: 0 0 12px; font-size: 0.93rem; line-height: 1.55; color: var(--text); opacity: 0.92; white-space: pre-line; flex: 1; }
 
-    .btn-retry:active { transform: scale(0.98); }
+    .card-footer-actions { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 8px; padding-top: 10px; border-top: 1px solid var(--border); flex-wrap: wrap; }
+    .card-secondary-actions { display: flex; align-items: center; gap: 6px; }
+    .btn-wa { display: inline-flex; align-items: center; justify-content: center; gap: 5px; background: #16a34a; color: #fff; text-decoration: none; padding: 7px 12px; border-radius: 8px; font-weight: bold; font-size: 0.81rem; white-space: nowrap; }
+    .btn-share { background: #172554; color: #93c5fd; border: 1px solid #1e40af; padding: 6px 10px; border-radius: 8px; font-size: 0.78rem; font-weight: bold; cursor: pointer; white-space: nowrap; }
+    .btn-report { background: transparent; color: var(--muted); border: 1px solid var(--border); padding: 6px 10px; border-radius: 8px; font-size: 0.78rem; cursor: pointer; white-space: nowrap; }
+    .btn-tg { display: block; text-align: center; background: #229ED9; color: #fff; text-decoration: none; padding: 11px; border-radius: 8px; font-weight: bold; font-size: 0.95rem; }
 
-    .btn-home {
-      width: 100%;
-      text-decoration: none;
-      border-radius: 14px;
-      padding: 12px 16px;
-      font-size: 0.92rem;
-      font-weight: 700;
-      background: transparent;
-      color: var(--gold);
-      border: 1.5px solid rgba(184, 134, 45, 0.45);
-    }
+    .form-card { background: var(--card); border-radius: 14px; padding: 20px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); margin-bottom: 16px; max-width: 680px; margin-left: auto; margin-right: auto; }
+    .form-card h2 { margin: 0 0 8px; font-size: 1.18rem; color: #34d399; }
+    .form-card p.sub { margin: 0 0 14px; font-size: 0.86rem; color: var(--muted); line-height: 1.55; }
+    label { display: block; font-size: 0.86rem; font-weight: bold; margin-bottom: 5px; color: var(--text); }
+    input, select, textarea { width: 100%; padding: 10px 12px; margin-bottom: 12px; border: 1px solid var(--border); background: var(--input-bg); color: var(--text); border-radius: 8px; font-size: 0.95rem; }
+    .hint-text { font-size: 0.79rem; color: var(--muted); margin-top: -8px; margin-bottom: 12px; }
 
-    .status-note {
-      margin-top: 16px;
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
+    .otp-verify-card { background: #292112; border: 2px solid #d97706; border-radius: 14px; padding: 18px; margin-bottom: 16px; color: #fde68a; max-width: 680px; margin-left: auto; margin-right: auto; }
+    .bot-status-box { background: rgba(15, 23, 42, 0.75); border: 1px solid #38bdf8; border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; font-size: 0.84rem; color: #e0f2fe; }
+
+    .pay-methods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .pay-method-btn { background: var(--input-bg); border: 2px solid var(--border); border-radius: 10px; padding: 10px 6px; text-align: center; font-size: 0.82rem; font-weight: bold; cursor: pointer; color: var(--text); }
+    .pay-method-btn.active { background: #172554; border-color: #3b82f6; color: #dbeafe; }
+
+    .jpay-box { background: #172554; border: 2px solid #3b82f6; border-radius: 12px; padding: 14px; margin-bottom: 14px; color: #dbeafe; }
+    .jpay-num { display: flex; justify-content: space-between; align-items: center; background: #0f172a; padding: 10px 12px; border-radius: 8px; border: 1px solid #1e40af; margin: 8px 0; }
+    .jpay-num strong { font-size: 1.1rem; color: #93c5fd; letter-spacing: 0.5px; }
+    .btn-copy { background: #2563eb; color: #fff; border: none; padding: 6px 12px; border-radius: 6px; font-size: 0.82rem; font-weight: bold; cursor: pointer; }
+    .price-summary { background: #451a03; color: #fde68a; padding: 10px; border-radius: 8px; font-weight: bold; text-align: center; margin-bottom: 12px; font-size: 1rem; }
+
+    .admin-actions { display: flex; gap: 6px; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); flex-wrap: wrap; }
+    .btn-sm { flex: 1; padding: 8px 6px; border: none; border-radius: 6px; font-size: 0.8rem; font-weight: bold; cursor: pointer; min-width: 72px; }
+    .btn-feat-toggle { background: #fef3c7; color: #b45309; }
+    .btn-edit { background: #dbeafe; color: #1e40af; }
+    .btn-del { background: #fee2e2; color: #b91c1c; }
+
+    .site-footer { text-align: center; padding: 16px 12px; font-size: 0.82rem; color: var(--muted); border-top: 1px solid var(--border); margin-top: 24px; }
+    .floating-support-btn { position: fixed; bottom: 18px; right: 18px; width: 50px; height: 50px; border-radius: 50%; background: #16a34a; color: #fff; display: flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 0 4px 14px rgba(22, 163, 74, 0.45); z-index: 40; border: 2px solid #fff; }
+    .empty { text-align: center; color: var(--muted); padding: 20px; font-size: 0.92rem; grid-column: 1 / -1; }
+
+    .ios-modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.65); z-index: 99999; align-items: center; justify-content: center; padding: 16px; }
+    .ios-modal-box { background: var(--card); color: var(--text); width: 100%; max-width: 360px; border-radius: 18px; padding: 22px 20px; text-align: center; border: 1px solid var(--border); direction: rtl; }
+    .ios-modal-box h3 { margin: 0 0 8px; font-size: 1.15rem; color: var(--gold); }
+    .ios-modal-box p { margin: 0 0 14px; font-size: 0.88rem; line-height: 1.6; color: var(--muted); }
+    .ios-modal-close { background: linear-gradient(135deg, #f59e0b, #d97706); color: #ffffff; border: none; border-radius: 12px; padding: 11px 20px; font-size: 0.95rem; font-weight: bold; cursor: pointer; width: 100%; }
   </style>
 </head>
 <body>
-  <main class="offline-card">
-    <div class="logo-wrap">
-      <img src="icon.png" alt="شعار دليل غزة" />
-    </div>
-    <span class="tag">هدنة إشارة مؤقتة</span>
-    <h1>الخط أخذ نفساً قصيراً</h1>
-    <p>
-      الخدمة ما زالت في مكانها، لكن الشبكة تحتاج ثواني لتلتقط أنفاسها. أول ما يرجع الإرسال، نرجّعك مباشرة إلى خدمات غزة.
-    </p>
-    <div class="actions">
-      <button type="button" class="btn-retry" id="retryBtn" onclick="retryConnection()">🔄 أعد المحاولة الآن</button>
-      <a class="btn-home" href="./">🏠 العودة إلى الدليل المحفوظ</a>
-    </div>
-    <div class="status-note" id="statusNote">نراقب عودة الاتصال تلقائياً...</div>
-  </main>
-
   <script>
-    function retryConnection() {
-      const btn = document.getElementById('retryBtn');
-      const note = document.getElementById('statusNote');
-      btn.disabled = true;
-      btn.textContent = '⏳ جاري فحص الخط...';
-      if (navigator.onLine) {
-        location.replace('./');
-        return;
+    (function () {
+      try {
+        if (localStorage.getItem('gaza_dark_mode') === '0') document.body.classList.add('light-mode');
+      } catch (e) {}
+    })();
+  </script>
+
+<div class="welcome-screen" id="welcomeScreen">
+  <div class="welcome-card">
+    <h1 id="welcomeTitleDisplay">أهلاً بك في دليل خدمات غزة</h1>
+    <p id="welcomeTextDisplay">منصتك الشاملة للوصول السريع إلى نقاط الشحن، الإنترنت، المواد الغذائية، الصيدليات، والخدمات الحية في غزة والوسطى وخانيونس.</p>
+    <div class="gaza-art-box" id="welcomeMediaContainer">
+      <svg viewBox="0 0 400 220" width="100%" height="205" xmlns="http://www.w3.org/2000/svg" style="display:block;">
+        <defs>
+          <linearGradient id="gazaSunset" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1e3a8a"/>
+            <stop offset="40%" stop-color="#b45309"/>
+            <stop offset="75%" stop-color="#f59e0b"/>
+            <stop offset="100%" stop-color="#fde68a"/>
+          </linearGradient>
+          <linearGradient id="gazaSea" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0284c7"/>
+            <stop offset="100%" stop-color="#0f766e"/>
+          </linearGradient>
+        </defs>
+        <rect x="0" y="0" width="400" height="145" fill="url(#gazaSunset)" />
+        <circle cx="200" cy="118" r="34" fill="#fef08a" opacity="0.92" />
+        <rect x="0" y="138" width="400" height="52" fill="url(#gazaSea)" />
+        <path d="M 0 182 Q 200 172 400 185 L 400 220 L 0 220 Z" fill="#064e3b" />
+        <rect x="0" y="192" width="400" height="28" fill="rgba(0,0,0,0.45)" />
+        <text x="200" y="210" text-anchor="middle" fill="#fde68a" font-size="12.5" font-weight="bold">غزة العزّة — بحرها، نخيلها، وأهلها الطيبون</text>
+      </svg>
+    </div>
+    <button type="button" class="btn-next-welcome" onclick="dismissWelcomeScreen()">التالي — دخول الدليل ⬅️</button>
+  </div>
+</div>
+
+<div class="preview-banner" id="previewBanner">👁️ أنت تتصفح البرنامج في وضع المعاينة (للقراءة فقط)</div>
+
+<header>
+  <div class="header-top">
+    <h1 id="secretAdminTrigger" onclick="handleSecretHeaderTap()">دليل خدمات غزة</h1>
+    <div class="header-tools">
+      <button type="button" class="dark-toggle-btn" id="darkToggleBtn" onclick="toggleDarkMode()">☀️ نهاري</button>
+    </div>
+  </div>
+
+  <div class="status-clock-row">
+    <div class="news-ticker-box">
+      <span class="ticker-badge">📢 تنويه</span>
+      <div class="ticker-marquee">
+        <span id="liveTickerText">أهلاً بكم في دليل خدمات غزة — أضف خدمتك مجاناً ووثّق رقمك فوراً عبر تيليجرام</span>
+      </div>
+    </div>
+    <div class="live-clock">
+      <strong id="clockTime">--:--:--</strong>
+      <span id="clockDate">جاري ضبط الوقت...</span>
+    </div>
+  </div>
+
+  <div class="nav-tabs">
+    <button class="nav-tab active" id="tab-home" onclick="switchPage('home')">🏠 الدليل</button>
+    <button class="nav-tab" id="tab-add" onclick="switchPage('add')">➕ أضف إعلان</button>
+    <button class="nav-tab" id="tab-myads" onclick="switchPage('myads')">👤 إعلاناتي</button>
+    <button class="nav-tab" id="tab-vip" onclick="switchPage('vip')">💳 مكان التحويل</button>
+    <button class="nav-tab admin-secret-tab" id="tab-admin-desk" style="display:none;" onclick="switchPage('admin-desk')">👑 إدارة ومبيعات</button>
+  </div>
+</header>
+
+<div class="container" id="mainContainer">
+  <div class="page-view active" id="page-home">
+    <div class="app-install-banner" id="appInstallBanner">
+      <div class="app-banner-info">
+        <div class="app-banner-icon">📲</div>
+        <div class="app-banner-text">
+          <strong>تطبيق دليل خدمات غزة</strong>
+          <span>تصفح أسرع كالتطبيقات الرسمية على هاتفك</span>
+        </div>
+      </div>
+      <div class="app-banner-actions">
+        <button type="button" class="btn-install-pro" id="installAppBtn" onclick="installPWA()">تثبيت</button>
+        <button type="button" class="btn-dismiss-banner" onclick="dismissAppBanner()" title="إخفاء">×</button>
+      </div>
+    </div>
+
+    <div class="share-reward-banner" id="shareRewardBanner">
+      <div class="share-reward-top">
+        <div class="share-reward-info" id="shareRewardText">
+          🎁 ادعُ أصدقاءك عبر رابطك الخاص — <strong>كل 10 زوار حقيقيين = يوم تمييز مجاني</strong> في الشريط الذهبي!
+        </div>
+        <div id="shareRewardAction"><span class="share-progress-pill" id="shareCountBadge">0 / 10</span></div>
+      </div>
+      <div class="share-reward-controls">
+        <button type="button" class="btn-ref-action" onclick="setupOrCopyMyReferralLink()">🔗 انسخ رابط الإحالة الخاص بي</button>
+        <button type="button" class="btn-ref-action" onclick="refreshMyReferralCount()">🔄 تحديث رصيدي</button>
+      </div>
+    </div>
+
+    <div class="featured-box">
+      <div class="featured-header">
+        <h2>⭐ إعلانات مميزة (الشريط الذهبي)</h2>
+        <button class="btn-gold" onclick="switchPage('vip')">★ ميّز إعلانك (1₪/يوم)</button>
+      </div>
+      <div id="featured-list" class="listings-grid"><div class="empty">جاري التحميل...</div></div>
+    </div>
+
+    <div class="controls">
+      <div class="controls-row">
+        <input type="text" id="searchInput" placeholder="🔍 ابحث: شحن كهرباء، إنترنت، طحين، صيدلية..." oninput="renderListings()" />
+        <select id="areaFilter" onchange="renderListings()">
+          <option value="">جميع المناطق</option>
+          <option value="مدينة غزة">مدينة غزة</option>
+          <option value="الوسطى (دير البلح / النصيرات)">الوسطى (دير البلح / النصيرات)</option>
+          <option value="خانيونس">خانيونس</option>
+        </select>
+      </div>
+      <div class="cats" id="catFilters"></div>
+    </div>
+
+    <div class="section-title">
+      <h3 id="listCount">أحدث الإعلانات</h3>
+      <button type="button" class="btn-refresh" id="refreshBtn" onclick="manualRefreshPage()">🔄 تحديث الصفحة</button>
+    </div>
+    <div id="regular-list" class="listings-grid"><div class="empty">جاري تحميل الإعلانات...</div></div>
+  </div>
+
+  <div class="page-view" id="page-add">
+    <div class="form-card" id="addStep1Form">
+      <h2>➕ نشر خدمة أو إعلان مجاني موثق</h2>
+      <p class="sub">لضمان الأمان وعدم انتحال أرقام الآخرين، يُوثّق رقمك عبر بوت تيليجرام (تحديث آلي للحالة أو إدخال رمز التفعيل).</p>
+      <label>عنوان الخدمة أو الإعلان *</label>
+      <input type="text" id="fTitle" placeholder="مثال: نقطة شحن الأمل - شحن جوالات وبطاريات" />
+      <label>التصنيف (الخانة) *</label>
+      <select id="fCat"></select>
+      <label>المنطقة *</label>
+      <select id="fArea">
+        <option value="مدينة غزة">مدينة غزة</option>
+        <option value="الوسطى (دير البلح / النصيرات)">الوسطى (دير البلح / النصيرات)</option>
+        <option value="خانيونس">خانيونس</option>
+      </select>
+      <label>⏰ أوقات العمل *</label>
+      <select id="fWorkHoursSelect" onchange="toggleCustomHours('f')">
+        <option value="متاح 24 ساعة">متاح 24 ساعة</option>
+        <option value="يومياً من 8:00 صباحاً حتى 10:00 مساءً" selected>يومياً من 8:00 صباحاً حتى 10:00 مساءً</option>
+        <option value="فترة صباحية (8:00 ص - 3:00 م)">فترة صباحية (8:00 ص - 3:00 م)</option>
+        <option value="فترة مسائية (3:00 م - 11:00 م)">فترة مسائية (3:00 م - 11:00 م)</option>
+        <option value="custom">تحديد وقت مخصص...</option>
+      </select>
+      <input type="text" id="fWorkHoursCustom" style="display:none;" placeholder="اكتب أوقات تواجدك" />
+      <label>التفاصيل والعنوان الدقيق والأسعار *</label>
+      <textarea id="fDetails" rows="3" placeholder="اكتب العنوان بالتفصيل، المعالم القريبة، والأسعار..."></textarea>
+      <label>رقم الجوال الشخصي (المسجل في تيليجرام وواتساب) *</label>
+      <input type="tel" id="fWa" dir="ltr" placeholder="0595571070 أو +970595571070" style="text-align:right;" />
+      <button type="button" class="btn-add" style="width:100%; justify-content:center; padding:13px; font-size:1rem;" id="saveBtn" onclick="submitListingForOtp()">✈️ التالي: استلام رمز التفعيل عبر تيليجرام</button>
+    </div>
+
+    <div class="otp-verify-card" id="addStep2Verify" style="display:none;">
+      <h3 style="margin:0 0 8px;">🔐 بانتظار تأكيد الرقم (<span id="pendingPhoneDisplay" dir="ltr"></span>)</h3>
+      <div class="bot-status-box" id="botVerifyStatusBox">
+        🤖 <strong>متابعة البوت:</strong> رقم الطلب <code id="pendingBotCodeDisplay">-</code> — الحالة: <span id="botStatusLabel">بانتظار مشاركة الرقم في البوت</span>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+        <a id="waRequestCodeLink" href="https://t.me/gaza_dalil_verify_bot?start=verify" target="_blank" class="btn-tg" style="flex:1;">✈️ فتح بوت تيليجرام</a>
+        <button type="button" class="btn-ref-action" style="background:#0284c7; border:none;" onclick="checkBotVerificationNow()">🔄 فحص حالة التوثيق</button>
+      </div>
+      <label>أو أدخل رمز التفعيل (6 أرقام) الذي وصلك من البوت:</label>
+      <input type="number" id="verifyOtpInput" placeholder="اكتب الرمز المكون من 6 أرقام هنا..." />
+      <button type="button" class="btn-add" style="width:100%; justify-content:center; padding:12px; font-size:1rem; margin-bottom:8px;" id="confirmOtpBtn" onclick="confirmOtpAndPublish()">✅ تفعيل ونشر الإعلان الآن</button>
+      <button type="button" style="width:100%; background:transparent; border:1px solid currentColor; color:inherit; padding:8px; border-radius:8px; cursor:pointer;" onclick="cancelOtpStep()">تعديل البيانات أو رقم الجوال</button>
+    </div>
+  </div>
+
+  <div class="page-view" id="page-myads">
+    <div class="form-card">
+      <h2>👤 إدارة إعلاناتي (تعديل أو حذف)</h2>
+      <p class="sub">أدخل رقم جوالك الشخصي والرمز السري (6 أرقام) لتعديل أو حذف إعلانك.</p>
+      <label>رقم الجوال المسجل في الإعلان</label>
+      <input type="tel" id="myPhoneInput" dir="ltr" style="text-align:right;" placeholder="0595571070" />
+      <label>الرمز السري للإعلان (6 أرقام)</label>
+      <input type="password" id="myPinInput" placeholder="أدخل الرمز السري..." />
+      <button type="button" class="btn-add" style="width:100%; justify-content:center; padding:11px;" onclick="searchMyAds()">🔍 عرض إعلاناتي</button>
+    </div>
+    <div id="myAdsResults"></div>
+  </div>
+
+  <div class="page-view" id="page-vip">
+    <div class="form-card">
+      <h2>💳 مكان التحويل — تثبيت إعلان في الشريط الذهبي</h2>
+      <p class="sub">التكلفة: <strong>1 شيكل لليوم الواحد</strong>. ارفع صورة إشعار التحويل وأدخل رقم المرجع ليظهر في قائمة المراجعة السريعة.</p>
+      <label>اختر وسيلة التحويل:</label>
+      <div class="pay-methods">
+        <div class="pay-method-btn active" id="pm-jpay" onclick="selectPayMethod('Jawwal Pay')">📱 جوال باي<br/><small>Jawwal Pay</small></div>
+        <div class="pay-method-btn" id="pm-bop" onclick="selectPayMethod('بنك فلسطين')">🏦 بنك فلسطين<br/><small>تطبيق بنكي</small></div>
+        <div class="pay-method-btn" id="pm-palpay" onclick="selectPayMethod('PalPay بال باي')">💳 بال باي<br/><small>PalPay محفظتي</small></div>
+      </div>
+      <div class="jpay-box" id="vipPaymentInstructionsBox">
+        <div style="font-weight:bold; margin-bottom:6px;" id="payMethodTitle">📱 بيانات التحويل عبر محفظة Jawwal Pay:</div>
+        <div style="font-size:0.88rem; line-height:1.5;" id="payMethodDesc">حوّل المبلغ الإجمالي إلى الرقم التالي:</div>
+        <div class="jpay-num">
+          <strong id="jpayWalletNum">0595571070</strong>
+          <button type="button" class="btn-copy" onclick="copyWalletNumber()">📋 نسخ الرقم</button>
+        </div>
+      </div>
+      <label>عدد أيام التثبيت (1 شيكل / يوم)</label>
+      <input type="number" id="vipDays" value="3" min="1" max="60" oninput="updateVipPrice()" />
+      <div class="price-summary" id="vipPriceDisplay">المبلغ المطلوب تحويله: 3 شيكل (لمدة 3 أيام)</div>
+      <label>عنوان الإعلان المميز *</label>
+      <input type="text" id="vipTitle" placeholder="مثال: شركة النور للصرافة والكاش" />
+      <label>التصنيف والمنطقة *</label>
+      <div style="display:flex; gap:8px;">
+        <select id="vipCat"></select>
+        <select id="vipArea">
+          <option value="مدينة غزة">مدينة غزة</option>
+          <option value="الوسطى (دير البلح / النصيرات)">الوسطى</option>
+          <option value="خانيونس">خانيونس</option>
+        </select>
+      </div>
+      <label>⏰ أوقات العمل *</label>
+      <select id="vipWorkHoursSelect" onchange="toggleCustomHours('vip')">
+        <option value="متاح 24 ساعة">متاح 24 ساعة</option>
+        <option value="يومياً من 8:00 صباحاً حتى 10:00 مساءً" selected>يومياً من 8:00 صباحاً حتى 10:00 مساءً</option>
+        <option value="فترة صباحية (8:00 ص - 3:00 م)">فترة صباحية (8:00 ص - 3:00 م)</option>
+        <option value="فترة مسائية (3:00 م - 11:00 م)">فترة مسائية (3:00 م - 11:00 م)</option>
+        <option value="custom">تحديد وقت مخصص...</option>
+      </select>
+      <input type="text" id="vipWorkHoursCustom" style="display:none;" placeholder="اكتب أوقات العمل بالتفصيل..." />
+      <label>تفاصيل الإعلان *</label>
+      <textarea id="vipDetails" rows="3" placeholder="اكتب تفاصيل العرض، العنوان، والأسعار..."></textarea>
+      <label>رقم جوالك *</label>
+      <input type="tel" id="vipPhone" dir="ltr" style="text-align:right;" placeholder="0595571070" />
+      <label>رقم الحوالة المرجعي (اختياري — فريد غير مكرر)</label>
+      <input type="text" id="vipRef" placeholder="مثال: 84920" onblur="checkRefDuplicateUI()" />
+      <div id="vipRefCheckMsg" class="hint-text"></div>
+      <label>صورة إشعار الدفع (للمراجعة السريعة)</label>
+      <input type="file" id="vipReceiptFile" accept="image/*" onchange="previewVipReceipt(event)" />
+      <img id="vipReceiptPreview" class="receipt-preview-img" style="display:none;" alt="معاينة إشعار الدفع" />
+      <button type="button" class="btn-gold" style="width:100%; padding:13px; font-size:1rem;" id="vipSubmitBtn" onclick="submitVipPayment()">✅ تأكيد التحويل وإرسال الإعلان للتثبيت</button>
+    </div>
+  </div>
+
+  <div class="page-view" id="page-admin-desk">
+    <div class="admin-panel" id="adminPanel">
+      <div class="admin-panel-header">
+        <h3 id="adminPanelHeading">👑 لوحة تحكم المدير</h3>
+        <button type="button" class="btn-admin-logout" onclick="logoutAdmin()">🔒 قفل وخروج</button>
+      </div>
+      <div class="admin-section" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <span style="font-size:0.86rem; font-weight:bold; color:#34d399;">💾 النسخ الاحتياطي والتحديث:</span>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn-refresh" id="adminRefreshBtn" onclick="refreshAdminPanel()">🔄 تحديث البيانات</button>
+          <button type="button" class="admin-btn-save" onclick="exportListingsCSV()">📥 تحميل نسخة احتياطية (CSV)</button>
+        </div>
+      </div>
+      <div class="admin-section" id="adminReportsBox"></div>
+      <div class="admin-section" id="pendingOtpBox"></div>
+      <div class="admin-section" id="pendingPaymentsBox"></div>
+      <div class="admin-section">
+        <span class="admin-section-title">📢 شريط الحالة + شاشة الترحيب:</span>
+        <input type="text" id="adminTickerInput" class="admin-field" />
+        <input type="text" id="adminWelcomeTitleInput" class="admin-field" />
+        <textarea id="adminWelcomeTextInput" rows="2" class="admin-field"></textarea>
+        <input type="file" id="adminWelcomeFileInput" accept="image/*" class="admin-field" style="padding:6px;" onchange="handleWelcomeImageUpload(event)" />
+        <img id="adminWelcomePreview" class="receipt-preview-img" style="display:none; margin-bottom:8px;" alt="معاينة صورة الترحيب" />
+        <input type="text" id="adminWelcomeImgUrlInput" class="admin-field" dir="ltr" placeholder="أو رابط صورة مباشر" oninput="previewWelcomeUrl(this.value)" />
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="admin-btn-save" id="saveSiteContentBtn" onclick="saveSiteContent()">💾 حفظ</button>
+          <button type="button" class="admin-btn-reset" onclick="resetWelcomeImage()">🔄 استعادة الافتراضي</button>
+        </div>
+      </div>
+      <div class="admin-section">
+        <span class="admin-section-title">🎨 لون الموقع:</span>
+        <div class="color-swatches">
+          <button class="swatch-btn" style="background:#0b1120" onclick="saveThemeColor('#0b1120')"></button>
+          <button class="swatch-btn" style="background:#0f6b46" onclick="saveThemeColor('#0f6b46')"></button>
+          <button class="swatch-btn" style="background:#1d4ed8" onclick="saveThemeColor('#1d4ed8')"></button>
+          <button class="swatch-btn" style="background:#b91c1c" onclick="saveThemeColor('#b91c1c')"></button>
+          <input type="color" id="customColorPicker" value="#0b1120" style="width:42px; height:32px; padding:0; margin:0; border:none; cursor:pointer;" onchange="saveThemeColor(this.value)" />
+        </div>
+      </div>
+      <div class="admin-section">
+        <span class="admin-section-title">🔑 تغيير كلمة مرور الإدارة:</span>
+        <div class="admin-row">
+          <input type="password" id="newAdminPinInput" placeholder="كلمة المرور الجديدة..." />
+          <button onclick="changeAdminPassword()">حفظ</button>
+        </div>
+      </div>
+      <div class="admin-section">
+        <span class="admin-section-title">🏷️ إدارة الخانات:</span>
+        <div class="admin-row">
+          <input type="text" id="newCatInput" placeholder="اسم خانة جديدة..." />
+          <button onclick="addNewCategory()">+ إضافة</button>
+        </div>
+        <div class="admin-cat-list" id="adminCatList"></div>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <h2>⚡ نشر إعلان مباشر بدون بوت تيليجرام (للمدير)</h2>
+      <p class="sub">انشر إعلاناً موثقاً فوراً وحدد مدة بقائه في الشريط الذهبي (أو اختر تثبيتاً دائماً).</p>
+      <label>عنوان الخدمة أو الإعلان *</label>
+      <input type="text" id="admDirectTitle" placeholder="مثال: نقطة شحن النور" />
+      <label>التصنيف والمنطقة *</label>
+      <div style="display:flex; gap:8px;">
+        <select id="admDirectCat"></select>
+        <select id="admDirectArea">
+          <option value="مدينة غزة">مدينة غزة</option>
+          <option value="الوسطى (دير البلح / النصيرات)">الوسطى</option>
+          <option value="خانيونس">خانيونس</option>
+        </select>
+      </div>
+      <label>⏰ أوقات العمل *</label>
+      <input type="text" id="admDirectHours" value="يومياً من 8:00 صباحاً حتى 10:00 مساءً" />
+      <label>مدة التثبيت الموثق في الشريط الذهبي:</label>
+      <select id="admDirectDurationDays">
+        <option value="0">بدون تثبيت (إعلان عادي موثق فقط)</option>
+        <option value="1">1 يوم (24 ساعة)</option>
+        <option value="3">3 أيام</option>
+        <option value="7" selected>أسبوع (7 أيام)</option>
+        <option value="14">أسبوعان (14 يوم)</option>
+        <option value="30">شهر (30 يوم)</option>
+        <option value="permanent">♾️ تثبيت دائم</option>
+      </select>
+      <label>التفاصيل *</label>
+      <textarea id="admDirectDetails" rows="3" placeholder="اكتب التفاصيل الكاملة..."></textarea>
+      <label>رقم الجوال *</label>
+      <input type="tel" id="admDirectPhone" dir="ltr" style="text-align:right;" placeholder="0595571070" />
+      <button type="button" class="btn-add" style="width:100%; justify-content:center; padding:12px; font-size:1rem;" id="admDirectSubmitBtn" onclick="publishDirectAdminAd()">✅ نشر الإعلان في الدليل فوراً</button>
+    </div>
+
+    <div class="form-card" id="adminSalesSection">
+      <h2>💰 دفتر المبيعات والأرباح</h2>
+      <div class="profit-summary-box">
+        <div class="profit-stat-card"><span>إجمالي المبيعات</span><strong id="totalProfitDisplay">0 ₪</strong></div>
+        <div class="profit-stat-card gold-stat"><span>عدد العمليات</span><strong id="totalSalesCountDisplay">0</strong></div>
+      </div>
+      <label>اسم الزبون أو المشروع *</label>
+      <input type="text" id="saleCustomerInput" />
+      <div style="display:flex; gap:8px;">
+        <div style="flex:1;"><label>المبلغ (شيكل) *</label><input type="number" id="saleAmountInput" min="0" /></div>
+        <div style="flex:1;">
+          <label>طريقة الدفع</label>
+          <select id="saleMethodInput">
+            <option value="Jawwal Pay">جوال باي</option>
+            <option value="بنك فلسطين">بنك فلسطين</option>
+            <option value="PalPay بال باي">بال باي</option>
+            <option value="نقداً (كاش)">نقداً (كاش)</option>
+          </select>
+        </div>
+      </div>
+      <label>ملاحظات</label>
+      <input type="text" id="saleNoteInput" />
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn-add" style="flex:1; justify-content:center; padding:11px;" onclick="addSaleRecord()">➕ تسجيل عملية بيع</button>
+        <button type="button" class="btn-gold" style="padding:11px 14px;" onclick="exportSalesCSV()">📥 تصدير (CSV)</button>
+      </div>
+      <div class="sales-table-wrap">
+        <table class="sales-table">
+          <thead><tr><th>الزبون</th><th>المبلغ</th><th>الوسيلة</th><th>التفاصيل</th><th>حذف</th></tr></thead>
+          <tbody id="salesTableBody"><tr><td colspan="5" style="text-align:center; color:var(--muted);">لا توجد مبيعات مسجلة بعد.</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">جميع الحقوق محفوظة © 2026 <strong>دليل خدمات غزة</strong></footer>
+</div>
+
+<div id="iosInstallModal" class="ios-modal-overlay" onclick="if(event.target===this) closeIosModal()">
+  <div class="ios-modal-box">
+    <h3>📲 تثبيت دليل خدمات غزة</h3>
+    <p>اضغط زر المشاركة ثم اختر <strong>إضافة إلى الشاشة الرئيسية</strong>.</p>
+    <button type="button" class="ios-modal-close" onclick="closeIosModal()">فهمت، إغلاق</button>
+  </div>
+</div>
+
+<a class="floating-support-btn" href="https://wa.me/970595571070" target="_blank" title="الدعم الفني">💬</a>
+
+<script>
+  const SUPABASE_URL = 'https://erbxplknolkjcbtdtklm.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_QqCIJ4FIrgr29-BKMriE9A_Kg-JbzfP';
+  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  const DEFAULT_WELCOME_TITLE = 'أهلاً بك في دليل خدمات غزة';
+  const DEFAULT_WELCOME_TEXT = 'منصتك الشاملة للوصول السريع إلى نقاط الشحن، الإنترنت، المواد الغذائية، الصيدليات، والخدمات الحية في غزة والوسطى وخانيونس.';
+  const DEFAULT_TICKER_TEXT = 'أهلاً بكم في دليل خدمات غزة — أضف خدمتك مجاناً ووثّق رقمك فوراً عبر تيليجرام';
+  const DEFAULT_SVG_ART = document.getElementById('welcomeMediaContainer').innerHTML;
+  const ALLOWED_AREAS = ['مدينة غزة', 'الوسطى (دير البلح / النصيرات)', 'خانيونس'];
+
+  let allListings = [], allCategories = [], allReports = [], cloudSalesList = [];
+  let selectedCat = '', adminPin = localStorage.getItem('gaza_admin_pin') || '';
+  let isAdminAuthenticated = false, isPreviewMode = false, selectedPayMethod = 'Jawwal Pay';
+  let pendingVerifyPhone = '', pendingBotCode = '', isFreeRewardClaim = false, verifiedReferralVisits = 0;
+
+  function toEnglishDigits(str) { return String(str || '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)); }
+  function escapeHTML(str) { return String(str || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])); }
+  function validateAndNormalizePhone(rawInput) {
+    if (!rawInput) return null;
+    let digits = toEnglishDigits(rawInput).replace(/\D/g, '');
+    if (/^05[69]\d{7}$/.test(digits)) return digits;
+    if (/^(970|972)5[69]\d{7}$/.test(digits)) return '0' + digits.slice(3);
+    return null;
+  }
+  function formatWa(num) {
+    let clean = toEnglishDigits(num).replace(/\D/g, '');
+    if (clean.startsWith('05')) clean = '970' + clean.substring(1);
+    return clean;
+  }
+  function isListingFeaturedNow(item) {
+    if (!item.is_featured) return false;
+    if (!item.featured_until) return true;
+    return new Date(item.featured_until).getTime() > Date.now();
+  }
+  function formatRemainingTime(untilIso) {
+    if (!untilIso) return 'مثبت دائم';
+    const diffMs = new Date(untilIso).getTime() - Date.now();
+    if (diffMs <= 0) return 'منتهي';
+    const totalMins = Math.floor(diffMs / 60000);
+    const days = Math.floor(totalMins / (60 * 24));
+    const hours = Math.floor((totalMins % (60 * 24)) / 60);
+    const mins = totalMins % 60;
+    if (days > 0) return `متبقي ${days}ي ${hours}س`;
+    if (hours > 0) return `متبقي ${hours}س ${mins}د`;
+    return `متبقي ${mins}د`;
+  }
+
+  function initPreviewMode() {
+    if (new URLSearchParams(window.location.search).get('preview') === 'admin') {
+      isPreviewMode = true; document.getElementById('previewBanner').style.display = 'block'; updateAdminUI();
+    }
+  }
+  function blockIfPreview() {
+    if (isPreviewMode && !isAdminAuthenticated) { alert('👁️ وضع المعاينة للقراءة فقط.'); return true; }
+    return false;
+  }
+
+  let secretTapCount = 0, secretTapTimer = null;
+  function handleSecretHeaderTap() {
+    secretTapCount++; clearTimeout(secretTapTimer);
+    secretTapTimer = setTimeout(() => { secretTapCount = 0; }, 1500);
+    if (secretTapCount >= 5) { secretTapCount = 0; handleAdminAuth(); }
+  }
+
+  function initDailyWelcomeScreen() {
+    const todayStr = new Date().toISOString().slice(0, 10);
+    if (localStorage.getItem('gaza_welcome_seen_date') !== todayStr) document.getElementById('welcomeScreen').style.display = 'flex';
+  }
+  function dismissWelcomeScreen() {
+    localStorage.setItem('gaza_welcome_seen_date', new Date().toISOString().slice(0, 10));
+    document.getElementById('welcomeScreen').style.display = 'none';
+  }
+  initDailyWelcomeScreen();
+
+  function applySavedDarkMode() {
+    const isLight = localStorage.getItem('gaza_dark_mode') === '0';
+    document.body.classList.toggle('light-mode', isLight);
+    const btn = document.getElementById('darkToggleBtn');
+    if (btn) btn.textContent = isLight ? '🌙 ليلي' : '☀️ نهاري';
+  }
+  function toggleDarkMode() {
+    const isLight = !document.body.classList.contains('light-mode');
+    document.body.classList.toggle('light-mode', isLight);
+    localStorage.setItem('gaza_dark_mode', isLight ? '0' : '1');
+    applySavedDarkMode();
+  }
+  applySavedDarkMode();
+
+  function updateLiveClock() {
+    const now = new Date();
+    document.getElementById('clockTime').textContent = now.toLocaleTimeString('en-US', { timeZone: 'Asia/Gaza', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true });
+    document.getElementById('clockDate').textContent = now.toLocaleDateString('ar-PS', { timeZone: 'Asia/Gaza', weekday: 'short', day: 'numeric', month: 'short' });
+  }
+  setInterval(updateLiveClock, 1000); updateLiveClock();
+  setInterval(() => { if (allListings.length) renderListings(); }, 60000);
+
+  function switchPage(pageId) {
+    document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('page-' + pageId)?.classList.add('active');
+    document.getElementById('tab-' + pageId)?.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (pageId === 'admin-desk' && (isAdminAuthenticated || isPreviewMode)) { loadReports(); if (isAdminAuthenticated) renderSalesLedger(); }
+  }
+
+  function toggleCustomHours(prefix) {
+    const sel = document.getElementById(prefix + 'WorkHoursSelect').value;
+    document.getElementById(prefix + 'WorkHoursCustom').style.display = (sel === 'custom') ? 'block' : 'none';
+  }
+  function getSelectedWorkHours(prefix) {
+    const sel = document.getElementById(prefix + 'WorkHoursSelect').value;
+    return (sel === 'custom') ? (document.getElementById(prefix + 'WorkHoursCustom').value.trim() || 'غير محدد') : sel;
+  }
+
+  function selectPayMethod(method) {
+    selectedPayMethod = method;
+    document.querySelectorAll('.pay-method-btn').forEach(b => b.classList.remove('active'));
+    const titleEl = document.getElementById('payMethodTitle');
+    const descEl = document.getElementById('payMethodDesc');
+    const numEl = document.getElementById('jpayWalletNum');
+    if (method === 'بنك فلسطين') {
+      document.getElementById('pm-bop').classList.add('active');
+      if (titleEl) titleEl.textContent = '🏦 بيانات التحويل عبر بنك فلسطين:';
+      if (descEl) descEl.textContent = 'حوّل المبلغ الإجمالي إلى الحساب/الرقم المعتمد التالي:';
+      if (numEl) numEl.textContent = '0595571070';
+    } else if (method === 'PalPay بال باي') {
+      document.getElementById('pm-palpay').classList.add('active');
+      if (titleEl) titleEl.textContent = '💳 بيانات التحويل عبر محفظة PalPay:';
+      if (descEl) descEl.textContent = 'حوّل المبلغ الإجمالي إلى محفظة بال باي التالية:';
+      if (numEl) numEl.textContent = '0595571070';
+    } else {
+      document.getElementById('pm-jpay').classList.add('active');
+      if (titleEl) titleEl.textContent = '📱 بيانات التحويل عبر محفظة Jawwal Pay:';
+      if (descEl) descEl.textContent = 'حوّل المبلغ الإجمالي إلى الرقم التالي:';
+      if (numEl) numEl.textContent = '0595571070';
+    }
+  }
+  function copyWalletNumber() { navigator.clipboard.writeText(document.getElementById('jpayWalletNum').textContent); alert('تم نسخ الرقم.'); }
+  function updateVipPrice() {
+    if (isFreeRewardClaim) return;
+    const days = Math.max(1, parseInt(toEnglishDigits(document.getElementById('vipDays').value) || '1', 10));
+    document.getElementById('vipPriceDisplay').textContent = `المبلغ المطلوب تحويله: ${days} شيكل (لمدة ${days} ${days === 1 ? 'يوم' : 'أيام'})`;
+  }
+
+  function previewVipReceipt(event) {
+    const file = event.target.files && event.target.files[0];
+    const img = document.getElementById('vipReceiptPreview');
+    if (!img) return;
+    if (!file) { img.src = ''; img.style.display = 'none'; return; }
+    const reader = new FileReader();
+    reader.onload = ev => { img.src = ev.target.result; img.style.display = 'block'; };
+    reader.readAsDataURL(file);
+  }
+  function previewWelcomeUrl(url) {
+    const img = document.getElementById('adminWelcomePreview');
+    if (!img) return;
+    const clean = (url || '').trim();
+    if (!clean) { img.src = ''; img.style.display = 'none'; return; }
+    img.src = clean; img.style.display = 'block';
+  }
+
+  async function checkRefDuplicateUI() {
+    const ref = document.getElementById('vipRef').value.trim();
+    const msgEl = document.getElementById('vipRefCheckMsg');
+    if (!ref) { msgEl.textContent = ''; return; }
+    const { data: exists } = await db.rpc('check_duplicate_payment_ref', { p_ref: ref });
+    msgEl.innerHTML = exists ? '<span class="warn-pill">⚠️ تنبيه: رقم الحوالة هذا مستخدم مسبقاً في النظام!</span>' : '<span class="ok-pill">✔ رقم المرجع غير مكرر</span>';
+  }
+  async function uploadReceiptImage(file) {
+    if (!file) return '';
+    const ext = (file.name.split('.').pop() || 'jpg').toLowerCase();
+    const path = `receipts/${Date.now()}_${Math.random().toString(36).slice(2, 8)}.${ext}`;
+    const { error } = await db.storage.from('payment-receipts').upload(path, file, { upsert: false });
+    if (error) return '';
+    const { data } = db.storage.from('payment-receipts').getPublicUrl(path);
+    return data?.publicUrl || '';
+  }
+  async function submitVipPayment() {
+    const days = isFreeRewardClaim ? 1 : Math.max(1, parseInt(toEnglishDigits(document.getElementById('vipDays').value) || '1', 10));
+    const amount = isFreeRewardClaim ? 0 : days;
+    const methodLabel = isFreeRewardClaim ? '🎁 مكافأة 10 زيارات حقيقية' : selectedPayMethod;
+    const title = document.getElementById('vipTitle').value.trim();
+    const category = document.getElementById('vipCat').value;
+    const area = document.getElementById('vipArea').value;
+    const workHours = getSelectedWorkHours('vip');
+    const details = document.getElementById('vipDetails').value.trim();
+    const normalizedPhone = validateAndNormalizePhone(document.getElementById('vipPhone').value);
+    const ref = document.getElementById('vipRef').value.trim();
+    const receiptFile = document.getElementById('vipReceiptFile').files[0];
+    if (!title || !details || !normalizedPhone) return alert('يرجى تعبئة جميع الحقول المطلوبة.');
+    if (!isFreeRewardClaim && ref) {
+      const { data: dup } = await db.rpc('check_duplicate_payment_ref', { p_ref: ref });
+      if (dup) return alert('⚠️ رقم الحوالة مستخدم مسبقاً.');
+    }
+    const btn = document.getElementById('vipSubmitBtn');
+    btn.disabled = true; btn.textContent = 'جاري الرفع والإرسال...';
+    const receiptUrl = await uploadReceiptImage(receiptFile);
+    if (isFreeRewardClaim) {
+      const { data: claimedOk } = await db.rpc('claim_referral_reward', { p_phone: normalizedPhone });
+      if (!claimedOk) { btn.disabled = false; return alert('لم يكتمل رصيد الزيارات المؤكدة.'); }
+    }
+    const { error } = await db.from('listings').insert([{
+      title, category, area, details, work_hours: workHours, whatsapp: normalizedPhone,
+      is_featured: false, is_verified: true, is_active: true,
+      owner_pin: String(Math.floor(100000 + Math.random() * 900000)),
+      payment_status: 'pending_jpay', payment_method: methodLabel,
+      payment_days: days, payment_amount: amount, payment_ref: ref || null, receipt_url: receiptUrl || null
+    }]);
+    btn.disabled = false; btn.textContent = '✅ تأكيد التحويل وإرسال الإعلان للتثبيت';
+    if (error) return alert('حدث خطأ: ' + error.message);
+    isFreeRewardClaim = false;
+    document.getElementById('vipReceiptFile').value = '';
+    const vipPreview = document.getElementById('vipReceiptPreview');
+    if (vipPreview) { vipPreview.src = ''; vipPreview.style.display = 'none'; }
+    document.getElementById('vipRefCheckMsg').textContent = '';
+    alert('✅ تم إرسال طلب التثبيت والإشعار للمراجعة السريعة!');
+    await loadListings(); switchPage('home');
+  }
+
+  async function submitListingForOtp() {
+    const title = document.getElementById('fTitle').value.trim();
+    const category = document.getElementById('fCat').value;
+    const area = document.getElementById('fArea').value;
+    const workHours = getSelectedWorkHours('f');
+    const details = document.getElementById('fDetails').value.trim();
+    const normalizedPhone = validateAndNormalizePhone(document.getElementById('fWa').value);
+    if (!title || !details || !normalizedPhone) return alert('يرجى تعبئة العنوان والتفاصيل ورقم الجوال الصحيح.');
+    const secretOtpPin = String(Math.floor(100000 + Math.random() * 900000));
+    const botCode = 'GZ-' + Math.floor(1000 + Math.random() * 9000);
+    const btn = document.getElementById('saveBtn');
+    btn.disabled = true; btn.textContent = 'جاري التجهيز...';
+    const { error } = await db.from('listings').insert([{
+      title, category, area, details, work_hours: workHours, whatsapp: normalizedPhone,
+      is_featured: false, is_verified: false, is_active: false, owner_pin: secretOtpPin,
+      payment_status: 'free', bot_request_code: botCode
+    }]);
+    btn.disabled = false; btn.textContent = '✈️ التالي: استلام رمز التفعيل عبر تيليجرام';
+    if (error) return alert('تعذر تسجيل الطلب: ' + error.message);
+    pendingVerifyPhone = normalizedPhone; pendingBotCode = botCode;
+    document.getElementById('pendingPhoneDisplay').textContent = normalizedPhone;
+    document.getElementById('pendingBotCodeDisplay').textContent = botCode;
+    document.getElementById('botStatusLabel').textContent = 'بانتظار مشاركة الرقم في البوت';
+    document.getElementById('waRequestCodeLink').href = `https://t.me/gaza_dalil_verify_bot?start=${encodeURIComponent(botCode)}`;
+    document.getElementById('addStep1Form').style.display = 'none';
+    document.getElementById('addStep2Verify').style.display = 'block';
+    await loadListings();
+  }
+  async function checkBotVerificationNow() {
+    if (!pendingVerifyPhone || !pendingBotCode) return;
+    const { data, error } = await db.rpc('check_bot_verification_status', { p_phone: pendingVerifyPhone, p_request_code: pendingBotCode });
+    const row = Array.isArray(data) ? data[0] : data;
+    if (!error && row?.verified) {
+      document.getElementById('botStatusLabel').textContent = 'تم التوثيق من البوت ✅';
+      alert(`🎉 تم توثيق ونشر إعلانك تلقائياً عبر البوت! رمز الإدارة: ${row.owner_pin}`);
+      cancelOtpStep(); await loadListings(); switchPage('home');
+    } else {
+      document.getElementById('botStatusLabel').textContent = 'لم يتم التأكيد من البوت بعد (يمكنك إدخال الرمز يدوياً)';
+    }
+  }
+  async function confirmOtpAndPublish() {
+    const enteredPin = toEnglishDigits(document.getElementById('verifyOtpInput').value.trim());
+    if (enteredPin.length < 4) return alert('أدخل الرمز المكون من 6 أرقام.');
+    const { data: isOk, error } = await db.rpc('verify_and_activate_listing', { p_phone: pendingVerifyPhone, p_pin: enteredPin });
+    if (error || !isOk) return alert('❌ الرمز المدخل غير صحيح.');
+    alert('🎉 تم تفعيل ونشر إعلانك بنجاح!');
+    cancelOtpStep(); await loadListings(); switchPage('home');
+  }
+  function cancelOtpStep() {
+    document.getElementById('addStep2Verify').style.display = 'none';
+    document.getElementById('addStep1Form').style.display = 'block';
+  }
+
+  async function publishDirectAdminAd() {
+    if (blockIfPreview()) return;
+    const title = document.getElementById('admDirectTitle').value.trim();
+    const category = document.getElementById('admDirectCat').value;
+    const area = document.getElementById('admDirectArea').value;
+    const workHours = document.getElementById('admDirectHours').value.trim() || 'متاح 24 ساعة';
+    const rawDuration = document.getElementById('admDirectDurationDays').value;
+    const isPermanent = rawDuration === 'permanent';
+    const durationDays = isPermanent ? 0 : parseInt(rawDuration || '0', 10);
+    const details = document.getElementById('admDirectDetails').value.trim();
+    const normalizedPhone = validateAndNormalizePhone(document.getElementById('admDirectPhone').value);
+    if (!title || !details || !normalizedPhone) return alert('يرجى تعبئة العنوان والتفاصيل ورقم الجوال.');
+    const isFeatured = isPermanent || durationDays > 0;
+    const featuredUntil = isPermanent ? null : (durationDays > 0 ? new Date(Date.now() + durationDays * 86400000).toISOString() : null);
+    const autoPin = String(Math.floor(100000 + Math.random() * 900000));
+    const { error } = await db.from('listings').insert([{
+      title, category, area, details, work_hours: workHours, whatsapp: normalizedPhone,
+      is_featured: isFeatured, featured_until: featuredUntil, is_verified: true, is_active: true,
+      owner_pin: autoPin, payment_status: isFeatured ? 'approved_jpay' : 'free', payment_days: durationDays
+    }]);
+    if (error) return alert('خطأ أثناء النشر: ' + error.message);
+    alert(`✅ تم النشر! الرمز السري: ${autoPin}`);
+    await loadListings(); switchPage('home');
+  }
+  async function approvePaymentWithDays(id, defaultDays) {
+    if (blockIfPreview()) return;
+    const input = prompt('كم يوم تثبيت في الشريط الذهبي؟', String(defaultDays || 1));
+    if (input === null) return;
+    const days = Math.max(1, parseInt(toEnglishDigits(input) || '1', 10));
+    const { data, error } = await db.rpc('admin_approve_payment_with_days', { row_id: id, pin: adminPin, p_days: days });
+    if (error || !data) return alert('تعذر الاعتماد.');
+    alert(`✅ تم التثبيت لمدة ${days} يوم.`); await loadListings();
+  }
+  async function rejectPayment(id) {
+    if (blockIfPreview()) return;
+    if (!confirm('رفض طلب التثبيت هذا؟')) return;
+    await db.rpc('admin_reject_payment', { row_id: id, pin: adminPin }); await loadListings();
+  }
+  async function toggleFeatured(id) {
+    if (blockIfPreview()) return;
+    const item = allListings.find(x => String(x.id) === String(id));
+    if (!item) return;
+    if (isListingFeaturedNow(item)) {
+      await db.rpc('admin_set_featured_duration', { row_id: id, pin: adminPin, p_days: 0 });
+    } else {
+      const choice = prompt('مدة التثبيت بالأيام (أو اكتب "دائم" للتثبيت الدائم):', '7');
+      if (choice === null) return;
+      const cleanChoice = choice.trim().toLowerCase();
+      if (cleanChoice === 'دائم' || cleanChoice === 'permanent' || cleanChoice === '∞') {
+        const { error } = await db.rpc('admin_set_featured_duration', { row_id: id, pin: adminPin, p_days: 99999 });
+        if (!error) await db.from('listings').update({ featured_until: null, is_featured: true }).eq('id', id);
+      } else {
+        const days = Math.max(1, parseInt(toEnglishDigits(choice) || '7', 10));
+        await db.rpc('admin_set_featured_duration', { row_id: id, pin: adminPin, p_days: days });
       }
-      note.textContent = 'لا يزال الاتصال متوقفاً؛ جرّب تبديل البيانات أو الواي فاي.';
-      setTimeout(() => {
-        btn.disabled = false;
-        btn.textContent = '🔄 أعد المحاولة الآن';
-      }, 1200);
+    }
+    await loadListings();
+  }
+  function toggleAdminEditBox(id) {
+    if (blockIfPreview()) return;
+    const box = document.getElementById('admin-edit-' + id);
+    if (!box) return;
+    if (box.style.display === 'block') { box.style.display = 'none'; return; }
+    if (!box.dataset.ready) {
+      const item = allListings.find(x => String(x.id) === String(id));
+      if (!item) return;
+      const catOptions = allCategories.map(c => `<option value="${escapeHTML(c.name)}" ${c.name === item.category ? 'selected' : ''}>${escapeHTML(c.name)}</option>`).join('');
+      const areaOptions = ALLOWED_AREAS.map(a => `<option value="${a}" ${a === item.area ? 'selected' : ''}>${a}</option>`).join('');
+      box.innerHTML = `
+        <label>عنوان الإعلان</label>
+        <input type="text" id="adm-title-${item.id}" value="${escapeHTML(item.title)}" />
+        <label>التصنيف</label>
+        <select id="adm-cat-${item.id}">${catOptions}</select>
+        <label>المنطقة</label>
+        <select id="adm-area-${item.id}">${areaOptions}</select>
+        <label>أوقات العمل</label>
+        <input type="text" id="adm-hours-${item.id}" value="${escapeHTML(item.work_hours || '')}" />
+        <label>التفاصيل</label>
+        <textarea id="adm-details-${item.id}" rows="3">${escapeHTML(item.details)}</textarea>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="btn-sm" style="background:#10b981; color:#fff;" onclick="saveAdminEdit('${item.id}')">💾 حفظ التعديل</button>
+          <button type="button" class="btn-sm" style="background:#4b5563; color:#fff;" onclick="toggleAdminEditBox('${item.id}')">إلغاء</button>
+        </div>
+      `;
+      box.dataset.ready = '1';
+    }
+    box.style.display = 'block';
+  }
+  async function saveAdminEdit(id) {
+    if (blockIfPreview()) return;
+    const title = document.getElementById('adm-title-' + id).value.trim();
+    const category = document.getElementById('adm-cat-' + id).value;
+    const area = document.getElementById('adm-area-' + id).value;
+    const workHours = document.getElementById('adm-hours-' + id).value.trim() || 'غير محدد';
+    const details = document.getElementById('adm-details-' + id).value.trim();
+    if (!title || !details) return alert('لا يمكن ترك العنوان أو التفاصيل فارغة.');
+    const { data, error } = await db.rpc('admin_update_listing', {
+      row_id: id, pin: adminPin, p_title: title, p_category: category, p_area: area, p_details: details, p_work_hours: workHours
+    });
+    if (error || !data) return alert('تعذر حفظ التعديلات.');
+    alert('✅ تم تعديل الإعلان بنجاح!');
+    await loadListings();
+  }
+
+  function createCardHTML(item) {
+    const waNum = formatWa(item.whatsapp);
+    const msg = encodeURIComponent(`مرحباً، رأيت إعلانك "${item.title}" في دليل خدمات غزة`);
+    const hoursBadge = (item.work_hours && item.work_hours !== 'غير محدد') ? `<span class="badge badge-time">⏰ ${escapeHTML(item.work_hours)}</span>` : '';
+    const isFeatNow = isListingFeaturedNow(item);
+    const countdownBadge = isFeatNow ? `<span class="countdown-tag">⏳ ${escapeHTML(formatRemainingTime(item.featured_until))}</span>` : '';
+    const showAdminControls = isAdminAuthenticated || isPreviewMode;
+    return `
+      <div class="card ${isFeatNow ? 'is-featured' : ''}">
+        <div>
+          <div class="card-title">
+            <span>${escapeHTML(item.title)}</span>
+            <div style="display:flex; gap:4px; flex-wrap:wrap; justify-content:flex-end;">
+              ${countdownBadge}
+              ${item.is_verified ? '<span class="verified-tag">✔ رقم موثق</span>' : ''}
+            </div>
+          </div>
+          <div class="badges">
+            <span class="badge badge-area">📍 ${escapeHTML(item.area)}</span>
+            <span class="badge">🏷️ ${escapeHTML(item.category)}</span>
+            ${hoursBadge}
+          </div>
+          <p class="card-details">${escapeHTML(item.details)}</p>
+        </div>
+        <div>
+          <div class="card-footer-actions">
+            <a class="btn-wa" href="https://wa.me/${waNum}?text=${msg}" target="_blank">💬 واتساب (${escapeHTML(item.whatsapp)})</a>
+            <div class="card-secondary-actions">
+              <button type="button" class="btn-share" onclick="shareListing('${item.id}')">🔗 مشاركة</button>
+              <button type="button" class="btn-report" onclick="reportListing('${item.id}', '${escapeHTML(item.title).replace(/'/g, "\\'")}', '${escapeHTML(item.whatsapp).replace(/'/g, "\\'")}')">🚨 إبلاغ</button>
+            </div>
+          </div>
+          ${showAdminControls ? `
+            <div class="admin-actions">
+              <button type="button" class="btn-sm btn-feat-toggle" onclick="toggleFeatured('${item.id}')">${isFeatNow ? '⬇️ إلغاء التمييز' : '⭐ تمييز بمدة'}</button>
+              <button type="button" class="btn-sm btn-edit" onclick="toggleAdminEditBox('${item.id}')">✏️ تعديل</button>
+              <button type="button" class="btn-sm btn-del" onclick="deleteListing('${item.id}')">🗑️ حذف</button>
+            </div>
+            <div class="admin-edit-box" id="admin-edit-${item.id}"></div>
+          ` : ''}
+        </div>
+      </div>
+    `;
+  }
+
+  function renderListings() {
+    const q = document.getElementById('searchInput').value.trim().toLowerCase();
+    const area = document.getElementById('areaFilter').value;
+    const pendingOtpBox = document.getElementById('pendingOtpBox');
+    const pendingOtpItems = allListings.filter(i => i.payment_status === 'free' && i.is_active === false);
+    if (pendingOtpBox) {
+      pendingOtpBox.innerHTML = pendingOtpItems.length
+        ? `<span class="admin-section-title" style="color:#38bdf8;">🔐 إعلانات بانتظار توثيق البوت/الرمز (${pendingOtpItems.length}):</span>` +
+          pendingOtpItems.map(item => `
+            <div class="pending-item" style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+              <div>
+                <strong>${escapeHTML(item.title)}</strong> — جوال: <span dir="ltr">${escapeHTML(item.whatsapp)}</span>
+                | كود البوت: <code>${escapeHTML(item.bot_request_code || '-')}</code>
+              </div>
+              <button type="button" class="btn-sm btn-del" style="flex:0 0 auto;" onclick="deleteListing('${item.id}')">🗑️ حذف</button>
+            </div>
+          `).join('')
+        : '<span style="font-size:0.82rem; color:#9ca3af;">لا توجد إعلانات بانتظار التوثيق.</span>';
+    }
+    const pendingBox = document.getElementById('pendingPaymentsBox');
+    const pendingItems = allListings.filter(i => i.payment_status === 'pending_jpay');
+    if (pendingItems.length) {
+      const refCounts = {};
+      allListings.forEach(x => { if (x.payment_ref) refCounts[x.payment_ref.trim().toLowerCase()] = (refCounts[x.payment_ref.trim().toLowerCase()] || 0) + 1; });
+      pendingBox.innerHTML = `<span class="admin-section-title" style="color:#fbbf24;">💳 مراجعة سريعة لطلبات التثبيت (${pendingItems.length}):</span>` +
+        pendingItems.map(p => {
+          const refKey = (p.payment_ref || '').trim().toLowerCase();
+          const isDup = refKey && refCounts[refKey] > 1;
+          const amountMatches = Number(p.payment_amount || 0) === Number(p.payment_days || 0);
+          return `
+            <div class="pending-item">
+              <div><strong>${escapeHTML(p.title)}</strong> — ${escapeHTML(p.payment_method || 'جوال باي')} | <strong>${p.payment_amount}₪</strong> (${p.payment_days} يوم)</div>
+              <div>جوال: ${escapeHTML(p.whatsapp)} | المرجع: <strong>${escapeHTML(p.payment_ref || '-')}</strong></div>
+              <div>
+                ${isDup ? '<span class="warn-pill">⚠️ مرجع مكرر</span>' : '<span class="ok-pill">✔ مرجع فريد</span>'}
+                ${amountMatches ? '<span class="ok-pill">✔ المبلغ مطابق للأيام</span>' : '<span class="warn-pill">⚠️ راجع المبلغ</span>'}
+              </div>
+              ${p.receipt_url ? `<a href="${escapeHTML(p.receipt_url)}" target="_blank"><img class="receipt-preview-img" src="${escapeHTML(p.receipt_url)}" alt="إشعار الدفع" /></a>` : '<div style="color:#9ca3af; font-size:0.78rem;">لم يتم رفع صورة إشعار.</div>'}
+              <div style="display:flex; gap:6px; margin-top:8px;">
+                <button type="button" class="btn-sm" style="background:#10b981; color:#fff;" onclick="approvePaymentWithDays('${p.id}', ${p.payment_days || 1})">✅ اعتماد وتفعيل</button>
+                <button type="button" class="btn-sm btn-del" onclick="rejectPayment('${p.id}')">❌ رفض</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+    } else {
+      pendingBox.innerHTML = '<span style="font-size:0.82rem; color:#9ca3af;">لا توجد طلبات تثبيت معلقة.</span>';
+    }
+    const activeListings = allListings.filter(i => i.is_active !== false);
+    const featured = activeListings.filter(isListingFeaturedNow);
+    document.getElementById('featured-list').innerHTML = featured.length ? featured.map(createCardHTML).join('') : '<div class="empty">☆ لا توجد إعلانات مميزة حالياً.</div>';
+    const filtered = activeListings.filter(i =>
+      !isListingFeaturedNow(i) &&
+      (!q || i.title.toLowerCase().includes(q) || i.details.toLowerCase().includes(q)) &&
+      (!area || i.area === area) &&
+      (!selectedCat || i.category === selectedCat)
+    );
+    document.getElementById('listCount').textContent = `أحدث الإعلانات (${filtered.length})`;
+    document.getElementById('regular-list').innerHTML = filtered.length ? filtered.map(createCardHTML).join('') : '<div class="empty">لا توجد إعلانات مطابقة.</div>';
+  }
+
+  async function loadCategories() {
+    const { data } = await db.from('categories').select('*').order('created_at', { ascending: true });
+    allCategories = (data && data.length) ? data : [
+      { id: '1', name: 'نقاط الشحن والإنترنت' }, { id: '2', name: 'المواد الغذائية والأسعار' },
+      { id: '3', name: 'الصحة والصيدليات' }, { id: '4', name: 'خدمات عامة ونقل' }
+    ];
+    renderCategories();
+  }
+  function renderCategories() {
+    document.getElementById('catFilters').innerHTML = `<button class="cat-btn ${selectedCat === '' ? 'active' : ''}" onclick="setCat('')">الكل</button>` +
+      allCategories.map(c => `<button class="cat-btn ${selectedCat === c.name ? 'active' : ''}" onclick="setCat('${escapeHTML(c.name)}')">${escapeHTML(c.name)}</button>`).join('');
+    const opts = allCategories.map(c => `<option value="${escapeHTML(c.name)}">${escapeHTML(c.name)}</option>`).join('');
+    ['fCat', 'vipCat', 'admDirectCat'].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = opts; });
+    document.getElementById('adminCatList').innerHTML = allCategories.map(c => `<span class="admin-cat-tag">${escapeHTML(c.name)} <button onclick="deleteCategory('${c.id}', '${escapeHTML(c.name)}')">×</button></span>`).join('');
+  }
+  function setCat(cat) { selectedCat = cat; renderCategories(); renderListings(); }
+  async function addNewCategory() { if (blockIfPreview()) return; const name = document.getElementById('newCatInput').value.trim(); if (!name) return; await db.rpc('admin_add_category', { cat_name: name, pin: adminPin }); document.getElementById('newCatInput').value = ''; await loadCategories(); }
+  async function deleteCategory(id, name) { if (blockIfPreview()) return; await db.rpc('admin_delete_category', { cat_id: id, pin: adminPin }); if (selectedCat === name) selectedCat = ''; await loadCategories(); renderListings(); }
+
+  async function loadListings() {
+    const { data, error } = await db.from('listings').select('*').order('created_at', { ascending: false });
+    if (!error) { allListings = data || []; renderListings(); }
+  }
+  async function deleteListing(id) { if (blockIfPreview()) return; if (!confirm('حذف نهائي؟')) return; await db.rpc('admin_delete_listing', { row_id: id, pin: adminPin }); await loadListings(); }
+
+  async function handleAdminAuth() {
+    if (isAdminAuthenticated) { logoutAdmin(); return; }
+    const pin = prompt('أدخل الرمز السري للإدارة:');
+    if (pin === null) return;
+    const { data: ok } = await db.rpc('verify_admin_pin', { p_pin: pin });
+    if (ok) { adminPin = pin; isAdminAuthenticated = true; localStorage.setItem('gaza_admin_pin', pin); updateAdminUI(); renderListings(); switchPage('admin-desk'); }
+    else alert('الرمز غير صحيح.');
+  }
+  function logoutAdmin() { localStorage.removeItem('gaza_admin_pin'); adminPin = ''; isAdminAuthenticated = false; updateAdminUI(); switchPage('home'); }
+  function updateAdminUI() {
+    const show = isAdminAuthenticated || isPreviewMode;
+    document.getElementById('adminPanel').classList.toggle('visible', show);
+    document.getElementById('tab-admin-desk').style.display = show ? 'inline-block' : 'none';
+  }
+
+  async function loadAppSettings() {
+    const { data } = await db.from('app_settings').select('*').eq('id', 1).single();
+    if (data) {
+      if (data.theme_color) document.documentElement.style.setProperty('--primary', data.theme_color);
+      document.getElementById('welcomeTitleDisplay').textContent = data.welcome_title || DEFAULT_WELCOME_TITLE;
+      document.getElementById('welcomeTextDisplay').textContent = data.welcome_text || DEFAULT_WELCOME_TEXT;
+      document.getElementById('liveTickerText').textContent = data.ticker_text || DEFAULT_TICKER_TEXT;
+      document.getElementById('adminTickerInput').value = data.ticker_text || DEFAULT_TICKER_TEXT;
+      document.getElementById('adminWelcomeTitleInput').value = data.welcome_title || DEFAULT_WELCOME_TITLE;
+      document.getElementById('adminWelcomeTextInput').value = data.welcome_text || DEFAULT_WELCOME_TEXT;
+      if (data.welcome_image) {
+        document.getElementById('welcomeMediaContainer').innerHTML = `<img src="${escapeHTML(data.welcome_image)}" alt="شاشة الترحيب" />`;
+        document.getElementById('adminWelcomeImgUrlInput').value = data.welcome_image;
+        previewWelcomeUrl(data.welcome_image);
+      }
+    }
+    if (adminPin) {
+      const { data: ok } = await db.rpc('verify_admin_pin', { p_pin: adminPin });
+      if (ok) { isAdminAuthenticated = true; updateAdminUI(); }
+    }
+  }
+
+  async function saveThemeColor(c) { if (blockIfPreview()) return; document.documentElement.style.setProperty('--primary', c); await db.rpc('admin_change_theme', { pin: adminPin, new_color: c }); }
+  async function changeAdminPassword() { if (blockIfPreview()) return; const np = document.getElementById('newAdminPinInput').value.trim(); if (np.length < 6) return; await db.rpc('admin_change_pin', { old_pin: adminPin, new_pin: np }); adminPin = np; localStorage.setItem('gaza_admin_pin', np); alert('تم التغيير.'); }
+  function handleWelcomeImageUpload(e) {
+    const f = e.target.files[0]; if (!f) return;
+    const r = new FileReader();
+    r.onload = ev => {
+      document.getElementById('adminWelcomeImgUrlInput').value = ev.target.result;
+      document.getElementById('welcomeMediaContainer').innerHTML = `<img src="${ev.target.result}" />`;
+      previewWelcomeUrl(ev.target.result);
+    };
+    r.readAsDataURL(f);
+  }
+  function resetWelcomeImage() {
+    document.getElementById('adminWelcomeImgUrlInput').value = '';
+    document.getElementById('welcomeMediaContainer').innerHTML = DEFAULT_SVG_ART;
+    previewWelcomeUrl('');
+  }
+  async function saveSiteContent() {
+    if (blockIfPreview()) return;
+    await db.rpc('admin_update_site_content', {
+      pin: adminPin,
+      p_welcome_title: document.getElementById('adminWelcomeTitleInput').value.trim() || DEFAULT_WELCOME_TITLE,
+      p_welcome_text: document.getElementById('adminWelcomeTextInput').value.trim() || DEFAULT_WELCOME_TEXT,
+      p_welcome_image: document.getElementById('adminWelcomeImgUrlInput').value.trim(),
+      p_ticker_text: document.getElementById('adminTickerInput').value.trim() || DEFAULT_TICKER_TEXT
+    });
+    alert('تم الحفظ.');
+  }
+
+  async function reportListing(id, title, phone) {
+    const reason = prompt('سبب البلاغ:');
+    if (!reason || !reason.trim()) return;
+    const { error } = await db.from('reports').insert([{
+      listing_id: id,
+      listing_title: title,
+      listing_phone: phone,
+      reason: reason.trim()
+    }]);
+    if (error) {
+      console.error('Report insert error:', error);
+      return alert('تعذر إرسال البلاغ: ' + error.message);
+    }
+    alert('تم إرسال البلاغ.');
+    if (isAdminAuthenticated) await loadReports();
+  }
+
+  async function loadReports() {
+    const box = document.getElementById('adminReportsBox');
+    const { data, error } = await db
+      .from('reports')
+      .select('*')
+      .order('created_at', { ascending: false });
+
+    if (error) {
+      console.error('Reports load error:', error);
+      if (box) box.innerHTML = `<span class="warn-pill">⚠️ تعذر جلب البلاغات: ${escapeHTML(error.message)}</span>`;
+      return;
     }
 
-    window.addEventListener('online', () => {
-      document.getElementById('statusNote').textContent = 'رجع الاتصال! جاري فتح الدليل...';
-      setTimeout(() => location.replace('./'), 500);
+    allReports = data || [];
+    if (!box) return;
+    box.innerHTML = allReports.length
+      ? `<span class="admin-section-title">🚨 البلاغات (${allReports.length})</span>` +
+        allReports.map(r => `
+          <div class="pending-item" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <div><strong>${escapeHTML(r.listing_title || '-')}</strong>: ${escapeHTML(r.reason || '')}</div>
+            <button type="button" class="btn-sm btn-del" style="flex:0 0 auto;" onclick="deleteReport('${r.id}')">🗑️ حذف</button>
+          </div>
+        `).join('')
+      : 'لا توجد بلاغات.';
+  }
+
+  async function deleteReport(id) {
+    if (blockIfPreview()) return;
+    if (!confirm('حذف هذا البلاغ؟')) return;
+    const { error } = await db.from('reports').delete().eq('id', id);
+    if (error) return alert('تعذر حذف البلاغ: ' + error.message);
+    await loadReports();
+  }
+
+  async function renderSalesLedger() {
+    if (!isAdminAuthenticated) return;
+    const { data } = await db.rpc('admin_get_sales', { pin: adminPin });
+    cloudSalesList = data || [];
+    document.getElementById('totalProfitDisplay').textContent = cloudSalesList.reduce((s, x) => s + (parseFloat(x.amount) || 0), 0) + ' ₪';
+    document.getElementById('totalSalesCountDisplay').textContent = cloudSalesList.length;
+    document.getElementById('salesTableBody').innerHTML = cloudSalesList.length ? cloudSalesList.map(s => `<tr><td>${escapeHTML(s.customer)}</td><td>${escapeHTML(s.amount)} ₪</td><td>${escapeHTML(s.method)}</td><td>${escapeHTML(s.note || '-')}</td><td><button class="btn-sm btn-del" onclick="deleteSaleRecord('${s.id}')">🗑️</button></td></tr>`).join('') : '<tr><td colspan="5" style="text-align:center;">لا توجد مبيعات.</td></tr>';
+  }
+  async function addSaleRecord() {
+    if (blockIfPreview()) return;
+    const customer = document.getElementById('saleCustomerInput').value.trim();
+    const amount = parseFloat(toEnglishDigits(document.getElementById('saleAmountInput').value));
+    if (!customer || isNaN(amount)) return;
+    await db.rpc('admin_add_sale', { pin: adminPin, p_customer: customer, p_amount: amount, p_method: document.getElementById('saleMethodInput').value, p_note: document.getElementById('saleNoteInput').value.trim() });
+    await renderSalesLedger();
+  }
+  async function deleteSaleRecord(id) { if (blockIfPreview()) return; await db.rpc('admin_delete_sale', { pin: adminPin, sale_id: id }); await renderSalesLedger(); }
+  function exportSalesCSV() {
+    const csv = ['الزبون,المبلغ,الوسيلة,ملاحظات', ...cloudSalesList.map(s => `"${s.customer}","${s.amount}","${s.method}","${s.note || ''}"`)].join('\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' })); a.download = 'sales.csv'; a.click();
+  }
+  function exportListingsCSV() {
+    const csv = ['العنوان,التصنيف,المنطقة,الجوال', ...allListings.map(i => `"${i.title}","${i.category}","${i.area}","${i.whatsapp}"`)].join('\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' })); a.download = 'listings.csv'; a.click();
+  }
+
+  async function searchMyAds() {
+    const phone = validateAndNormalizePhone(document.getElementById('myPhoneInput').value);
+    const pin = toEnglishDigits(document.getElementById('myPinInput').value.trim());
+    const mine = allListings.filter(i => validateAndNormalizePhone(i.whatsapp) === phone && i.owner_pin === pin);
+    document.getElementById('myAdsResults').innerHTML = mine.length
+      ? mine.map(i => `
+          <div class="form-card">
+            <strong>${escapeHTML(i.title)}</strong>
+            <p class="sub" style="margin:6px 0 10px;">${escapeHTML(i.details)}</p>
+            <div style="display:flex; gap:8px;">
+              <button type="button" class="btn-sm btn-edit" onclick="editUserAd('${i.id}','${escapeHTML(i.whatsapp)}','${escapeHTML(pin)}')">✏️ تعديل</button>
+              <button type="button" class="btn-sm btn-del" onclick="deleteUserAd('${i.id}','${escapeHTML(i.whatsapp)}','${escapeHTML(pin)}')">حذف</button>
+            </div>
+          </div>
+        `).join('')
+      : '<div class="form-card empty">لا توجد نتائج.</div>';
+  }
+  async function editUserAd(id, phone, pin) {
+    const item = allListings.find(x => String(x.id) === String(id));
+    if (!item) return;
+    const title = prompt('العنوان الجديد:', item.title);
+    if (title === null || !title.trim()) return;
+    const details = prompt('التفاصيل الجديدة:', item.details);
+    if (details === null || !details.trim()) return;
+    const workHours = prompt('أوقات العمل:', item.work_hours || 'غير محدد') || 'غير محدد';
+    const { error } = await db.rpc('user_update_listing', {
+      p_id: id, p_phone: phone, p_pin: pin, p_title: title.trim(), p_details: details.trim(), p_work_hours: workHours.trim()
     });
-  </script>
+    if (error) return alert('تعذر التعديل: ' + error.message);
+    alert('✅ تم تحديث إعلانك.');
+    await loadListings(); searchMyAds();
+  }
+  async function deleteUserAd(id, phone, pin) { await db.rpc('user_delete_listing', { p_id: id, p_phone: phone, p_pin: pin }); await loadListings(); searchMyAds(); }
+
+  function getSavedMyRefPhone() { return localStorage.getItem('gaza_my_ref_phone') || ''; }
+  async function trackIncomingReferralVisit() {
+    const raw = new URLSearchParams(window.location.search).get('ref');
+    const refPhone = validateAndNormalizePhone(raw);
+    if (!refPhone || getSavedMyRefPhone() === refPhone) return;
+    if (localStorage.getItem('gaza_visited_ref_' + refPhone)) return;
+    await db.from('referral_visits').insert([{ referrer_phone: refPhone, visitor_token: 'v_' + Math.random().toString(36).slice(2) }]);
+    localStorage.setItem('gaza_visited_ref_' + refPhone, '1');
+  }
+  async function refreshMyReferralCount(silent = false) {
+    const myPhone = getSavedMyRefPhone();
+    const actionEl = document.getElementById('shareRewardAction');
+    const btn = document.querySelector('#shareRewardBanner .share-reward-controls button:nth-child(2)');
+
+    if (!myPhone) {
+      if (!silent) alert('احفظ رقم جوالك أولاً عبر "انسخ رابط الإحالة الخاص بي" لمتابعة رصيدك.');
+      return;
+    }
+
+    if (btn && !silent) {
+      btn.disabled = true;
+      btn.textContent = '⏳ جاري التحديث...';
+    }
+
+    try {
+      const { count, error } = await db
+        .from('referral_visits')
+        .select('*', { count: 'exact', head: true })
+        .eq('referrer_phone', myPhone)
+        .eq('is_claimed', false);
+
+      if (error) {
+        console.error('Referral count error:', error);
+        if (!silent) alert('تعذر تحديث الرصيد: ' + error.message);
+        return;
+      }
+
+      verifiedReferralVisits = count || 0;
+      if (actionEl) {
+        actionEl.innerHTML = verifiedReferralVisits >= 10
+          ? '<button type="button" class="btn-claim-free" onclick="claimFreeVipDay()">🎁 استلم يومك المجاني</button>'
+          : `<span class="share-progress-pill" id="shareCountBadge">${verifiedReferralVisits} / 10</span>`;
+      }
+      if (!silent) alert(`رصيدك الحالي: ${verifiedReferralVisits} / 10`);
+    } catch (e) {
+      console.error('Referral refresh exception:', e);
+      if (!silent) alert('حدث خطأ أثناء الاتصال بالخادم.');
+    } finally {
+      if (btn && !silent) {
+        btn.disabled = false;
+        btn.textContent = '🔄 تحديث رصيدي';
+      }
+    }
+  }
+  async function setupOrCopyMyReferralLink() {
+    let myPhone = getSavedMyRefPhone();
+    if (!myPhone) {
+      const p = validateAndNormalizePhone(prompt('أدخل رقم جوالك (059/056):'));
+      if (!p) return;
+      myPhone = p; localStorage.setItem('gaza_my_ref_phone', myPhone);
+    }
+    const url = `${location.origin}${location.pathname}?ref=${encodeURIComponent(myPhone)}`;
+    await navigator.clipboard.writeText(url);
+    alert('تم نسخ رابط الإحالة.');
+  }
+  function claimFreeVipDay() {
+    isFreeRewardClaim = true; switchPage('vip');
+    document.getElementById('vipDays').value = 1;
+    document.getElementById('vipPhone').value = getSavedMyRefPhone();
+    document.getElementById('vipRef').value = 'REWARD-' + getSavedMyRefPhone();
+    document.getElementById('vipPriceDisplay').textContent = '🎁 مكافأة مجانية (0 شيكل)';
+  }
+  async function shareListing(id) {
+    const item = allListings.find(x => String(x.id) === String(id));
+    if (!item) return;
+    const txt = `${item.title} - ${item.area} - ${item.whatsapp}`;
+    if (navigator.share) { try { await navigator.share({ title: item.title, text: txt }); return; } catch (e) {} }
+    await navigator.clipboard.writeText(txt); alert('تم النسخ.');
+  }
+  async function manualRefreshPage() {
+    const btn = document.getElementById('refreshBtn');
+    if (btn) { btn.disabled = true; btn.textContent = '⏳ جاري التحديث...'; }
+    try {
+      await Promise.all([loadAppSettings(), loadCategories(), loadListings(), refreshMyReferralCount(true)]);
+      if (btn) btn.textContent = '✅ تم التحديث';
+    } catch (e) {
+      console.error('Refresh error:', e);
+      if (btn) btn.textContent = '⚠️ فشل التحديث';
+      alert('تعذر تحديث البيانات، حاول مرة أخرى.');
+    } finally {
+      setTimeout(() => {
+        if (btn) { btn.disabled = false; btn.textContent = '🔄 تحديث الصفحة'; }
+      }, 1500);
+    }
+  }
+
+  async function refreshAdminPanel() {
+    const btn = document.getElementById('adminRefreshBtn');
+    if (btn) { btn.disabled = true; btn.textContent = '⏳ جاري التحديث...'; }
+    try {
+      const tasks = [loadCategories(), loadListings(), loadReports()];
+      if (isAdminAuthenticated) tasks.push(renderSalesLedger());
+      await Promise.all(tasks);
+      if (btn) btn.textContent = '✅ تم التحديث';
+    } catch (e) {
+      console.error('Admin refresh error:', e);
+      if (btn) btn.textContent = '⚠️ فشل التحديث';
+      alert('تعذر تحديث بيانات الإدارة.');
+    } finally {
+      setTimeout(() => {
+        if (btn) { btn.disabled = false; btn.textContent = '🔄 تحديث البيانات'; }
+      }, 1500);
+    }
+  }
+
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+  let deferredPrompt;
+  function checkStandaloneMode() {
+    const standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    const dismissed = localStorage.getItem('gaza_app_banner_dismissed') === '1';
+    const el = document.getElementById('appInstallBanner');
+    if (el) el.style.display = (standalone || dismissed) ? 'none' : 'flex';
+  }
+  function dismissAppBanner() { localStorage.setItem('gaza_app_banner_dismissed', '1'); document.getElementById('appInstallBanner').style.display = 'none'; }
+  function openIosModal() { document.getElementById('iosInstallModal').style.display = 'flex'; }
+  function closeIosModal() { document.getElementById('iosInstallModal').style.display = 'none'; }
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; checkStandaloneMode(); });
+  async function installPWA() {
+    if (deferredPrompt) { deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; checkStandaloneMode(); }
+    else if (/iphone|ipad|ipod/i.test(navigator.userAgent)) openIosModal();
+    else alert('من قائمة المتصفح اختر "تثبيت التطبيق".');
+  }
+
+  initPreviewMode();
+  trackIncomingReferralVisit().then(() => refreshMyReferralCount(true));
+  loadAppSettings(); loadCategories(); loadListings(); checkStandaloneMode();
+</script>
 </body>
 </html>
