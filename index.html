@@ -124,9 +124,10 @@
 
     .admin-panel { display: none; background: #1f2937; color: #fff; border-radius: 14px; padding: 16px; margin-bottom: 18px; border: 2px solid #f59e0b; }
     .admin-panel.visible { display: block; }
-    .admin-panel-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .admin-panel-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; flex-wrap: wrap; }
     .admin-panel h3 { margin: 0; font-size: 1.08rem; color: #fbbf24; }
     .btn-admin-logout { background: #dc2626; color: #fff; border: none; padding: 6px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: bold; cursor: pointer; }
+    .btn-preview-toggle { background: #7c3aed; color: #fff; border: none; padding: 6px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: bold; cursor: pointer; }
     .admin-section { background: #111827; border-radius: 10px; padding: 12px; margin-bottom: 10px; border: 1px solid #374151; }
     .admin-section-title { font-size: 0.88rem; font-weight: bold; color: #93c5fd; margin-bottom: 8px; display: block; }
     .admin-row { display: flex; gap: 8px; align-items: center; }
@@ -327,7 +328,7 @@
       </div>
       <div class="share-reward-controls">
         <button type="button" class="btn-ref-action" onclick="setupOrCopyMyReferralLink()">🔗 انسخ رابط الإحالة الخاص بي</button>
-        <button type="button" class="btn-ref-action" onclick="refreshMyReferralCount()">🔄 تحديث رصيدي</button>
+        <button type="button" class="btn-ref-action" id="refreshRefBtn" onclick="refreshMyReferralCount()">🔄 تحديث رصيدي</button>
       </div>
     </div>
 
@@ -477,7 +478,10 @@
     <div class="admin-panel" id="adminPanel">
       <div class="admin-panel-header">
         <h3 id="adminPanelHeading">👑 لوحة تحكم المدير</h3>
-        <button type="button" class="btn-admin-logout" onclick="logoutAdmin()">🔒 قفل وخروج</button>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" class="btn-preview-toggle" id="previewToggleBtn" onclick="togglePreviewMode()">👁️ معاينة</button>
+          <button type="button" class="btn-admin-logout" onclick="logoutAdmin()">🔒 قفل وخروج</button>
+        </div>
       </div>
       <div class="admin-section" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
         <span style="font-size:0.86rem; font-weight:bold; color:#34d399;">💾 النسخ الاحتياطي والتحديث:</span>
@@ -660,8 +664,17 @@
 
   function initPreviewMode() {
     if (new URLSearchParams(window.location.search).get('preview') === 'admin') {
-      isPreviewMode = true; document.getElementById('previewBanner').style.display = 'block'; updateAdminUI();
+      isPreviewMode = true;
+      document.getElementById('previewBanner').style.display = 'block';
+      updateAdminUI();
     }
+  }
+  function togglePreviewMode() {
+    isPreviewMode = !isPreviewMode;
+    document.getElementById('previewBanner').style.display = isPreviewMode ? 'block' : 'none';
+    const btn = document.getElementById('previewToggleBtn');
+    if (btn) btn.textContent = isPreviewMode ? '👁️ إيقاف المعاينة' : '👁️ معاينة';
+    renderListings();
   }
   function blockIfPreview() {
     if (isPreviewMode && !isAdminAuthenticated) { alert('👁️ وضع المعاينة للقراءة فقط.'); return true; }
@@ -1126,11 +1139,13 @@
     if (ok) { adminPin = pin; isAdminAuthenticated = true; localStorage.setItem('gaza_admin_pin', pin); updateAdminUI(); renderListings(); switchPage('admin-desk'); }
     else alert('الرمز غير صحيح.');
   }
-  function logoutAdmin() { localStorage.removeItem('gaza_admin_pin'); adminPin = ''; isAdminAuthenticated = false; updateAdminUI(); switchPage('home'); }
+  function logoutAdmin() { localStorage.removeItem('gaza_admin_pin'); adminPin = ''; isAdminAuthenticated = false; isPreviewMode = false; document.getElementById('previewBanner').style.display = 'none'; updateAdminUI(); switchPage('home'); }
   function updateAdminUI() {
     const show = isAdminAuthenticated || isPreviewMode;
     document.getElementById('adminPanel').classList.toggle('visible', show);
     document.getElementById('tab-admin-desk').style.display = show ? 'inline-block' : 'none';
+    const btn = document.getElementById('previewToggleBtn');
+    if (btn) btn.textContent = isPreviewMode ? '👁️ إيقاف المعاينة' : '👁️ معاينة';
   }
 
   async function loadAppSettings() {
@@ -1307,7 +1322,7 @@
   async function refreshMyReferralCount(silent = false) {
     const myPhone = getSavedMyRefPhone();
     const actionEl = document.getElementById('shareRewardAction');
-    const btn = document.querySelector('#shareRewardBanner .share-reward-controls button:nth-child(2)');
+    const btn = document.getElementById('refreshRefBtn');
 
     if (!myPhone) {
       if (!silent) alert('احفظ رقم جوالك أولاً عبر "انسخ رابط الإحالة الخاص بي" لمتابعة رصيدك.');
