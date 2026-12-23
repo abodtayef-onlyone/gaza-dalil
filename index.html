@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="robots" content="noindex, nofollow, noai, noimageai" />
+  <meta name="googlebot" content="noindex, nofollow" />
   <title>دليل خدمات غزة | المنصة الرسمية للخدمات الموثقة</title>
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#0b1120" />
@@ -230,6 +232,9 @@
     .ios-modal-box h3 { margin: 0 0 8px; font-size: 1.15rem; color: var(--gold); }
     .ios-modal-box p { margin: 0 0 14px; font-size: 0.88rem; line-height: 1.6; color: var(--muted); }
     .ios-modal-close { background: linear-gradient(135deg, #f59e0b, #d97706); color: #ffffff; border: none; border-radius: 12px; padding: 11px 20px; font-size: 0.95rem; font-weight: bold; cursor: pointer; width: 100%; }
+
+    .front-preview-box { margin-top: 10px; background: #0b1120; border: 1px solid #4b5563; border-radius: 12px; padding: 12px; }
+    .front-preview-box .gaza-art-box { margin: 8px 0 0; max-width: 360px; }
   </style>
 </head>
 <body>
@@ -479,8 +484,15 @@
       <div class="admin-panel-header">
         <h3 id="adminPanelHeading">👑 لوحة تحكم المدير</h3>
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          <button type="button" class="btn-preview-toggle" id="previewToggleBtn" onclick="togglePreviewMode()">👁️ معاينة</button>
+          <button type="button" class="btn-preview-toggle" id="frontPreviewToggleBtn" onclick="toggleFrontImagePreview()">🖼️ معاينة صورة الواجهة</button>
           <button type="button" class="btn-admin-logout" onclick="logoutAdmin()">🔒 قفل وخروج</button>
+        </div>
+      </div>
+      <div class="admin-section" id="frontImagePreviewBox" style="display:none;">
+        <span class="admin-section-title">🖼️ معاينة صورة الواجهة قبل الاعتماد:</span>
+        <div class="front-preview-box">
+          <div id="frontPreviewTitle" style="font-weight:bold; color:#fde68a; font-size:0.95rem;"></div>
+          <div class="gaza-art-box" id="frontPreviewMedia"></div>
         </div>
       </div>
       <div class="admin-section" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
@@ -669,12 +681,26 @@
       updateAdminUI();
     }
   }
-  function togglePreviewMode() {
-    isPreviewMode = !isPreviewMode;
-    document.getElementById('previewBanner').style.display = isPreviewMode ? 'block' : 'none';
-    const btn = document.getElementById('previewToggleBtn');
-    if (btn) btn.textContent = isPreviewMode ? '👁️ إيقاف المعاينة' : '👁️ معاينة';
-    renderListings();
+  function renderFrontImagePreview() {
+    const box = document.getElementById('frontImagePreviewBox');
+    const media = document.getElementById('frontPreviewMedia');
+    const titleEl = document.getElementById('frontPreviewTitle');
+    if (!box || !media) return;
+    const url = (document.getElementById('adminWelcomeImgUrlInput')?.value || '').trim();
+    const title = (document.getElementById('adminWelcomeTitleInput')?.value || DEFAULT_WELCOME_TITLE).trim();
+    if (titleEl) titleEl.textContent = title;
+    media.innerHTML = url
+      ? `<img src="${escapeHTML(url)}" alt="معاينة صورة الواجهة" />`
+      : DEFAULT_SVG_ART;
+  }
+  function toggleFrontImagePreview() {
+    const box = document.getElementById('frontImagePreviewBox');
+    const btn = document.getElementById('frontPreviewToggleBtn');
+    if (!box) return;
+    const shouldShow = box.style.display !== 'block';
+    box.style.display = shouldShow ? 'block' : 'none';
+    if (shouldShow) renderFrontImagePreview();
+    if (btn) btn.textContent = shouldShow ? '✖️ إخفاء معاينة الواجهة' : '🖼️ معاينة صورة الواجهة';
   }
   function blockIfPreview() {
     if (isPreviewMode && !isAdminAuthenticated) { alert('👁️ وضع المعاينة للقراءة فقط.'); return true; }
@@ -781,8 +807,9 @@
     const img = document.getElementById('adminWelcomePreview');
     if (!img) return;
     const clean = (url || '').trim();
-    if (!clean) { img.src = ''; img.style.display = 'none'; return; }
-    img.src = clean; img.style.display = 'block';
+    if (!clean) { img.src = ''; img.style.display = 'none'; }
+    else { img.src = clean; img.style.display = 'block'; }
+    if (document.getElementById('frontImagePreviewBox')?.style.display === 'block') renderFrontImagePreview();
   }
 
   async function checkRefDuplicateUI() {
@@ -1144,8 +1171,6 @@
     const show = isAdminAuthenticated || isPreviewMode;
     document.getElementById('adminPanel').classList.toggle('visible', show);
     document.getElementById('tab-admin-desk').style.display = show ? 'inline-block' : 'none';
-    const btn = document.getElementById('previewToggleBtn');
-    if (btn) btn.textContent = isPreviewMode ? '👁️ إيقاف المعاينة' : '👁️ معاينة';
   }
 
   async function loadAppSettings() {
